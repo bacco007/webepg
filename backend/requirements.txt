@@ -125,7 +125,7 @@ python-dotenv==1.2.2
     #   webepg-backend
 python-multipart==0.0.32
     # via fastapi
-pytz==2026.2
+pytz==2026.6
     # via webepg-backend
 pyyaml==6.0.3
     # via
