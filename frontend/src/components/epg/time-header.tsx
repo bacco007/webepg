@@ -11,7 +11,7 @@ export function TimeHeader({ hourWidth }: TimeHeaderProps) {
   const hours = Array.from({ length: 24 }, (_, i) => i);
 
   return (
-    <div className="sticky top-0 z-10 border-b bg-card">
+    <div className="bg-card sticky top-0 z-10 border-b">
       <div className="flex h-12" style={{ width: `${hourWidth * 24}px` }}>
         {hours.map((hour) => {
           const time = new Date();

@@ -1,18 +1,20 @@
 "use client";
 
+import type {
+  ColumnDef,
+  ColumnFiltersState,
+  GroupingState,
+  SortingState,
+  VisibilityState,
+} from "@tanstack/react-table";
 import {
-  type ColumnDef,
-  type ColumnFiltersState,
   flexRender,
-  type GroupingState,
   getCoreRowModel,
   getExpandedRowModel,
   getFilteredRowModel,
   getGroupedRowModel,
   getSortedRowModel,
-  type SortingState,
   useReactTable,
-  type VisibilityState,
 } from "@tanstack/react-table";
 import {
   ArrowDown,
@@ -192,34 +194,34 @@ function isTimeshiftChannel(channelName: string): boolean {
 
 // Define the Channel interface that all pages will use
 export interface Channel {
-  channel_number: string;
-  channel_name: string;
-  channel_names: {
-    real: string;
-  };
   channel_group: string;
   channel_logo: {
     light: string;
     dark: string;
   };
+  channel_name: string;
+  channel_names: {
+    real: string;
+  };
+  channel_number: string;
+  channel_slug: string;
   other_data: {
     channel_type: string;
     channel_specs: string;
   };
-  channel_slug: string;
 }
 
 // Define the props for the ChannelDataTable component
 interface ChannelDataTableProps {
-  title: string;
-  fetchUrl: string;
   dataExtractor?: (data: unknown) => Channel[];
-  initialSorting?: SortingState;
   defaultColumnVisibility?: VisibilityState;
+  fetchUrl: string;
+  initialSorting?: SortingState;
   renderCustomActions?: () => React.ReactNode;
-  showChannelTypeFilter?: boolean;
   showChannelGroupFilter?: boolean;
   showChannelSpecsFilter?: boolean;
+  showChannelTypeFilter?: boolean;
+  title: string;
 }
 
 // Default column definitions that will be used across all tables
@@ -264,7 +266,7 @@ const defaultColumns: ColumnDef<Channel>[] = [
         return null;
       }
       return (
-        <div className="flex items-center justify-center text-muted-foreground text-sm">
+        <div className="text-muted-foreground flex items-center justify-center text-sm">
           {row.original.channel_names.real}
         </div>
       );
@@ -292,7 +294,7 @@ const defaultColumns: ColumnDef<Channel>[] = [
         <div className="flex items-center justify-center">
           <HoverCard>
             <HoverCardTrigger asChild>
-              <div className="group flex size-14 cursor-pointer items-center justify-center rounded-lg border border-border bg-muted/30 p-2 shadow-sm transition-all duration-200 hover:scale-110 hover:border-primary/50 hover:shadow-md">
+              <div className="group border-border bg-muted/30 hover:border-primary/50 flex size-14 cursor-pointer items-center justify-center rounded-lg border p-2 shadow-sm transition-all duration-200 hover:scale-110 hover:shadow-md">
                 {row.original.channel_logo.light ? (
                   <img
                     alt={`${row.original.channel_name} logo`}
@@ -305,7 +307,7 @@ const defaultColumns: ColumnDef<Channel>[] = [
                     src={row.original.channel_logo.light || "/placeholder.svg"}
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-muted-foreground text-xs">
+                  <div className="text-muted-foreground flex h-full w-full items-center justify-center text-xs">
                     No logo
                   </div>
                 )}
@@ -330,11 +332,11 @@ const defaultColumns: ColumnDef<Channel>[] = [
                     src={row.original.channel_logo.light || "/placeholder.svg"}
                   />
                 ) : (
-                  <div className="flex h-40 w-40 items-center justify-center rounded-lg border border-border bg-muted/30 text-muted-foreground text-sm">
+                  <div className="border-border bg-muted/30 text-muted-foreground flex h-40 w-40 items-center justify-center rounded-lg border text-sm">
                     No logo
                   </div>
                 )}
-                <p className="font-medium text-sm">
+                <p className="text-sm font-medium">
                   {row.original.channel_name}
                 </p>
               </div>
@@ -359,7 +361,7 @@ const defaultColumns: ColumnDef<Channel>[] = [
       return (
         <div className="flex items-center justify-center gap-2">
           <Link
-            className="font-semibold text-foreground transition-all duration-150 hover:scale-105 hover:text-primary hover:underline"
+            className="text-foreground hover:text-primary font-semibold transition-all duration-150 hover:scale-105 hover:underline"
             href={`/channel/${row.original.channel_slug}`}
           >
             {channelName}
@@ -367,7 +369,7 @@ const defaultColumns: ColumnDef<Channel>[] = [
           {isTimeshift && (
             <Badge
               className={cn(
-                "border font-medium text-xs transition-all duration-150 hover:scale-105 hover:shadow-sm",
+                "border text-xs font-medium transition-all duration-150 hover:scale-105 hover:shadow-sm",
                 "border-red-200 bg-red-100 text-red-800 dark:border-red-800 dark:bg-red-900/30 dark:text-red-300"
               )}
               variant="outline"
@@ -423,7 +425,7 @@ const defaultColumns: ColumnDef<Channel>[] = [
         return (
           <div className="flex items-center justify-center gap-2">
             <button
-              className="flex items-center gap-1.5 font-semibold transition-colors hover:text-primary"
+              className="hover:text-primary flex items-center gap-1.5 font-semibold transition-colors"
               onClick={row.getToggleExpandedHandler()}
               type="button"
             >
@@ -936,7 +938,7 @@ export function ChannelDataTable({
         <tr>
           <td className="h-32 text-center" colSpan={defaultColumns.length}>
             <div className="flex flex-col items-center gap-3 py-8">
-              <p className="font-medium text-base text-muted-foreground">
+              <p className="text-muted-foreground text-base font-medium">
                 No results found
               </p>
               <p className="text-muted-foreground text-sm">
@@ -1183,7 +1185,7 @@ export function ChannelDataTable({
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredData.length} of {totalCount} channels
         </div>
       </SidebarFooter>
@@ -1201,7 +1203,7 @@ export function ChannelDataTable({
     return (
       <div className="flex h-full items-center justify-center">
         <Card className="p-6">
-          <h2 className="mb-4 font-bold text-destructive text-xl">Error</h2>
+          <h2 className="text-destructive mb-4 text-xl font-bold">Error</h2>
           <p>{error}</p>
           <Button className="mt-4" onClick={fetchChannels}>
             <RotateCw className="mr-2 h-4 w-4" />
@@ -1223,18 +1225,18 @@ export function ChannelDataTable({
         <div className="flex-1 overflow-auto">
           <div className="relative">
             <table className="w-full border-collapse">
-              <thead className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
+              <thead className="bg-background/95 supports-backdrop-filter:bg-background/80 sticky top-0 z-10 backdrop-blur">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <tr
-                    className="border-border border-b bg-muted/30"
+                    className="border-border bg-muted/30 border-b"
                     key={headerGroup.id}
                   >
                     {headerGroup.headers.map((header) => (
                       <th
                         className={cn(
-                          "h-12 px-4 text-left font-semibold text-foreground text-sm transition-colors",
+                          "text-foreground h-12 px-4 text-left text-sm font-semibold transition-colors",
                           header.column.getCanSort() &&
-                            "cursor-pointer select-none hover:bg-muted/50"
+                            "hover:bg-muted/50 cursor-pointer select-none"
                         )}
                         key={header.id}
                         onClick={header.column.getToggleSortingHandler()}

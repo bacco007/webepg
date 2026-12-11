@@ -25,7 +25,10 @@ const NUMERIC_REGEX = /^\d+$/;
 
 interface Channel {
   channel_id: string;
-  channel_slug: string;
+  channel_logo: {
+    light: string;
+    dark: string;
+  };
   channel_name: string;
   channel_names: {
     real: string;
@@ -33,10 +36,7 @@ interface Channel {
     location: string;
   };
   channel_number: string;
-  channel_logo: {
-    light: string;
-    dark: string;
-  };
+  channel_slug: string;
 }
 
 interface ChannelDropdownProps {

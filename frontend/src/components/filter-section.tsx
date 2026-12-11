@@ -11,15 +11,15 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface FilterSectionProps {
-  title: string;
-  options: string[];
+  children?: React.ReactNode;
+  counts: Record<string, number>;
   filters: string[];
   onFilterChange: (value: string) => void;
-  searchValue: string;
   onSearchChange: (value: string) => void;
-  counts: Record<string, number>;
+  options: string[];
+  searchValue: string;
   showSearch?: boolean;
-  children?: React.ReactNode;
+  title: string;
 }
 
 export function FilterSection({
@@ -41,16 +41,16 @@ export function FilterSection({
 
   return (
     <Collapsible className="border-b" onOpenChange={setIsOpen} open={isOpen}>
-      <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 hover:bg-muted/10">
+      <CollapsibleTrigger className="hover:bg-muted/10 flex w-full items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-muted-foreground text-sm">
+          <span className="text-muted-foreground text-sm font-medium">
             {title}
           </span>
         </div>
         {isOpen ? (
-          <ChevronUp className="size-4 text-muted-foreground" />
+          <ChevronUp className="text-muted-foreground size-4" />
         ) : (
-          <ChevronDown className="size-4 text-muted-foreground" />
+          <ChevronDown className="text-muted-foreground size-4" />
         )}
       </CollapsibleTrigger>
       <CollapsibleContent className="px-4 pb-3">
@@ -72,12 +72,12 @@ export function FilterSection({
             <div className="space-y-1">
               {filteredOptions.map((option) => (
                 <label
-                  className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted/10"
+                  className="hover:bg-muted/10 flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm"
                   key={option}
                 >
                   <input
                     checked={filters.includes(option)}
-                    className="size-4 rounded border-input"
+                    className="border-input size-4 rounded"
                     onChange={() => onFilterChange(option)}
                     type="checkbox"
                   />

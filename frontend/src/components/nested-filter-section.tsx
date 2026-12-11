@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 
 export interface NestedFilterSectionProps {
   data: Record<string, { count: number; subgroups: Record<string, number> }>;
-  selectedGroups: string[];
-  selectedSubgroups: string[];
   onGroupToggle: (group: string) => void;
   onSubgroupToggle: (group: string, subgroup: string) => void;
+  selectedGroups: string[];
+  selectedSubgroups: string[];
   title: string;
 }
 
@@ -29,12 +29,12 @@ export function NestedFilterSection({
   return (
     <div className="border-b last:border-b-0">
       <div className="flex w-full items-center justify-between px-4 py-3">
-        <span className="font-medium text-sm">{title}</span>
+        <span className="text-sm font-medium">{title}</span>
       </div>
       <div className="px-2 pb-3">
         <div className="thin-scrollbar max-h-[300px] space-y-1 overflow-y-auto pr-1">
           {Object.entries(data).length === 0 && (
-            <div className="py-2 text-center text-muted-foreground text-sm">
+            <div className="text-muted-foreground py-2 text-center text-sm">
               No options available
             </div>
           )}
@@ -43,7 +43,7 @@ export function NestedFilterSection({
               <div
                 aria-expanded={!!openGroups[group]}
                 className={cn(
-                  "flex w-full cursor-pointer items-center justify-between rounded px-2 py-1 text-left hover:bg-muted/10",
+                  "hover:bg-muted/10 flex w-full cursor-pointer items-center justify-between rounded px-2 py-1 text-left",
                   selectedGroups.includes(group) && "bg-muted/20"
                 )}
                 onClick={() => handleGroupClick(group)}
@@ -62,26 +62,26 @@ export function NestedFilterSection({
                     onCheckedChange={() => onGroupToggle(group)}
                     onClick={(e) => e.stopPropagation()}
                   />
-                  <span className="font-medium text-sm">{group}</span>
+                  <span className="text-sm font-medium">{group}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-muted-foreground text-xs">{count}</span>
                   {Object.keys(subgroups).length > 0 &&
                     (openGroups[group] ? (
-                      <ChevronUp className="size-4 text-muted-foreground" />
+                      <ChevronUp className="text-muted-foreground size-4" />
                     ) : (
-                      <ChevronDown className="size-4 text-muted-foreground" />
+                      <ChevronDown className="text-muted-foreground size-4" />
                     ))}
                 </div>
               </div>
               {openGroups[group] && Object.keys(subgroups).length > 0 && (
-                <div className="ml-6 border-muted/30 border-l pl-3">
+                <div className="border-muted/30 ml-6 border-l pl-3">
                   {Object.entries(subgroups).map(([subgroup, subCount]) => (
                     <label
                       className={cn(
                         "flex cursor-pointer items-center justify-between py-1",
                         selectedSubgroups.includes(subgroup) &&
-                          "rounded bg-muted/10"
+                          "bg-muted/10 rounded"
                       )}
                       key={subgroup}
                     >

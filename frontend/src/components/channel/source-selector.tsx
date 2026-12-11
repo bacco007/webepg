@@ -3,15 +3,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 interface Source {
-  id: string;
   group: string;
-  subgroup: string;
+  id: string;
   location: string;
-  url: string;
   logo: {
     light: string;
     dark: string;
   };
+  subgroup: string;
+  url: string;
 }
 
 interface GroupedSources {
@@ -19,11 +19,11 @@ interface GroupedSources {
 }
 
 interface FilterSectionProps {
-  title: string;
   children: React.ReactNode;
+  count: number;
   isOpen: boolean;
   onToggle: () => void;
-  count: number;
+  title: string;
 }
 
 function FilterSection({
@@ -36,18 +36,18 @@ function FilterSection({
   return (
     <div className="border-b">
       <div
-        className="flex w-full cursor-pointer items-center justify-between px-4 py-3 hover:bg-muted/10"
+        className="hover:bg-muted/10 flex w-full cursor-pointer items-center justify-between px-4 py-3"
         onClick={onToggle}
       >
         <div className="flex items-center gap-2">
-          <span className="font-medium text-sm">{title}</span>
+          <span className="text-sm font-medium">{title}</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="text-muted-foreground text-xs">{count}</span>
           {isOpen ? (
-            <ChevronUp className="size-4 text-muted-foreground" />
+            <ChevronUp className="text-muted-foreground size-4" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground" />
+            <ChevronDown className="text-muted-foreground size-4" />
           )}
         </div>
       </div>
@@ -63,8 +63,8 @@ function FilterSection({
 }
 
 interface SourceSearchProps {
-  searchTerm: string;
   onSearchChange: (term: string) => void;
+  searchTerm: string;
 }
 
 export function SourceSearch({
@@ -77,7 +77,7 @@ export function SourceSearch({
 
   return (
     <div className="relative">
-      <Search className="absolute top-2.5 left-2 size-4 text-muted-foreground" />
+      <Search className="text-muted-foreground absolute top-2.5 left-2 size-4" />
       <Input
         aria-label="Search locations"
         className="pl-8 text-sm"
@@ -101,11 +101,11 @@ export function SourceSearch({
 }
 
 interface SourceListProps {
-  sources: Source[];
-  selectedSource: string;
   onSourceSelect: (source: Source) => void;
-  openGroups: { [key: string]: boolean };
   onToggleGroup: (group: string) => void;
+  openGroups: { [key: string]: boolean };
+  selectedSource: string;
+  sources: Source[];
 }
 
 export function SourceList({
@@ -141,7 +141,7 @@ export function SourceList({
               onClick={() => onSourceSelect(source)}
               variant={selectedSource === source.id ? "secondary" : "ghost"}
             >
-              <span className="truncate whitespace-normal text-left">
+              <span className="truncate text-left whitespace-normal">
                 {source.location}
               </span>
             </Button>
@@ -153,13 +153,13 @@ export function SourceList({
 }
 
 interface SourceSelectorProps {
-  sources: Source[];
-  selectedSource: string;
-  onSourceSelect: (source: Source) => void;
-  searchTerm: string;
   onSearchChange: (term: string) => void;
-  openGroups: { [key: string]: boolean };
+  onSourceSelect: (source: Source) => void;
   onToggleGroup: (group: string) => void;
+  openGroups: { [key: string]: boolean };
+  searchTerm: string;
+  selectedSource: string;
+  sources: Source[];
 }
 
 export function SourceSelector({
@@ -181,7 +181,7 @@ export function SourceSelector({
         selectedSource={selectedSource}
         sources={sources}
       />
-      <div className="text-center text-muted-foreground text-xs">
+      <div className="text-muted-foreground text-center text-xs">
         {sources.length} locations available
       </div>
     </>

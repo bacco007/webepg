@@ -47,7 +47,7 @@ function StationEvents({ events }: { events: FtaStationEvent[] }) {
   }
   return (
     <div className="px-4">
-      <p className="font-medium text-sm">Events</p>
+      <p className="text-sm font-medium">Events</p>
       <ul className="mt-1 space-y-2">
         {events.map((event) => (
           <li className="text-sm" key={event.id}>
@@ -69,7 +69,7 @@ function StationLinks({ links }: { links: FtaStationLink[] }) {
   }
   return (
     <div className="px-4">
-      <p className="font-medium text-sm">Links</p>
+      <p className="text-sm font-medium">Links</p>
       <ul className="mt-1 space-y-2">
         {links.map((link) => (
           <li className="text-sm" key={link.id}>
@@ -136,7 +136,7 @@ export function FtaDetailSheet({
   return (
     <aside
       aria-label={`${station.id} history`}
-      className="relative flex h-full min-h-0 w-96 shrink-0 flex-col gap-4 overflow-hidden border-border border-l bg-background text-sm"
+      className="border-border bg-background relative flex h-full min-h-0 w-96 shrink-0 flex-col gap-4 overflow-hidden border-l text-sm"
     >
       <Button
         className="absolute top-4 right-4"
@@ -149,15 +149,15 @@ export function FtaDetailSheet({
         <span className="sr-only">Close</span>
       </Button>
       <div className="flex flex-col gap-1.5 p-4 pr-10">
-        <h2 className="font-medium text-foreground">{station.id}</h2>
+        <h2 className="text-foreground font-medium">{station.id}</h2>
         <p className="text-muted-foreground">{stationPlace(station)}</p>
       </div>
-      <p className="px-4 text-muted-foreground">
+      <p className="text-muted-foreground px-4">
         {`${station.spans.length} affiliations`}
         {latest ? ` · latest name ${latest.name}` : ""}
       </p>
       {station.note ? (
-        <p className="px-4 text-muted-foreground">{station.note}</p>
+        <p className="text-muted-foreground px-4">{station.note}</p>
       ) : null}
       <StationEvents events={station.events} />
       <StationLinks links={links} />
@@ -188,15 +188,15 @@ export function FtaDetailSheet({
                   <Badge variant="outline">Overlaps</Badge>
                 ) : null}
               </div>
-              <p className="mt-1 text-muted-foreground">{span.genre}</p>
+              <p className="text-muted-foreground mt-1">{span.genre}</p>
               <p className="mt-1">{formatSpanRange(span)}</p>
               {span.owner ? (
-                <p className="mt-1 text-muted-foreground">
+                <p className="text-muted-foreground mt-1">
                   Owner: {span.owner}
                 </p>
               ) : null}
               {span.notes ? (
-                <p className="mt-1 text-muted-foreground">{span.notes}</p>
+                <p className="text-muted-foreground mt-1">{span.notes}</p>
               ) : null}
             </li>
           );

@@ -2,12 +2,13 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TableCell, TableHead, TableRow } from "@/components/ui/table";
 import { ChannelRow } from "./channel-row";
-import { type ChannelData, ZONES } from "./types";
+import type { ChannelData } from "./types";
+import { ZONES } from "./types";
 
 interface NetworkGroupProps {
-  network: string;
   channels: Record<string, Record<string, ChannelData>>;
   isCollapsed: boolean;
+  network: string;
   onToggleCollapse: (network: string) => void;
 }
 
@@ -25,7 +26,7 @@ export function NetworkGroup({
   return (
     <>
       <TableRow
-        className="cursor-pointer bg-muted/50 hover:bg-muted/70"
+        className="bg-muted/50 hover:bg-muted/70 cursor-pointer"
         onClick={() => onToggleCollapse(network)}
       >
         <TableCell
@@ -47,7 +48,7 @@ export function NetworkGroup({
       {!isCollapsed && (
         <>
           <TableRow>
-            <TableHead className="border bg-muted">Channel</TableHead>
+            <TableHead className="bg-muted border">Channel</TableHead>
             {ZONES.flatMap((zone) =>
               zone.states.map((state) => (
                 <TableHead

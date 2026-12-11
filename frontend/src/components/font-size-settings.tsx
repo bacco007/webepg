@@ -92,7 +92,7 @@ export function FontSizeSettings() {
               htmlFor={key}
             >
               <div className="flex items-center space-x-3">
-                <Icon className="h-4 w-4 text-muted-foreground" />
+                <Icon className="text-muted-foreground h-4 w-4" />
                 <div>
                   <p className="font-medium">{label}</p>
                   <p className="text-muted-foreground text-sm">{description}</p>

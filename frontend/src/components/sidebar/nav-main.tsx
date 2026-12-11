@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronRight, type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -94,13 +95,13 @@ export function NavMain({
                     sideOffset={10}
                   >
                     <div className="py-2">
-                      <div className="border-b px-3 py-2 font-medium text-sm">
+                      <div className="border-b px-3 py-2 text-sm font-medium">
                         {item.title}
                       </div>
                       <div className="mt-2">
                         {item.items.map((subItem) => (
                           <a
-                            className="flex items-center gap-2 px-3 py-2 text-sm transition-colors hover:bg-muted"
+                            className="hover:bg-muted flex items-center gap-2 px-3 py-2 text-sm transition-colors"
                             href={subItem.url}
                             key={subItem.title}
                           >

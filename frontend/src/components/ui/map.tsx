@@ -13,7 +13,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import type { CheckboxItem } from "@radix-ui/react-dropdown-menu"
+import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import type {
     Circle,
     CircleMarker,
@@ -161,7 +161,10 @@ interface MapTileLayerOption {
 }
 
 interface MapLayerGroupOption
-    extends Pick<React.ComponentProps<typeof CheckboxItem>, "disabled"> {
+    extends Pick<
+        React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>,
+        "disabled"
+    > {
     name: string
 }
 

@@ -41,22 +41,22 @@ import type {
 import type { AdditionalDataChannel } from "@/types/additional-data";
 
 interface AdditionalDataFormDialogProps {
-  open: boolean;
+  channels?: AdditionalDataChannel[];
+  isXmlepg?: boolean;
+  loading?: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (
     sourceId: string,
     channels: AdditionalDataChannel[],
     isXmlepg: boolean
   ) => Promise<void>;
+  open: boolean;
   sourceId?: string;
-  isXmlepg?: boolean;
-  channels?: AdditionalDataChannel[];
-  loading?: boolean;
 }
 
 interface FormData {
-  sourceId: string;
   isXmlepg: boolean;
+  sourceId: string;
 }
 
 /**
@@ -165,7 +165,7 @@ export function AdditionalDataFormDialog({
       return;
     }
     const isXmlepgValue =
-      initialSourceId !== undefined ? (initialIsXmlepg ?? false) : false;
+      initialSourceId === undefined ? false : (initialIsXmlepg ?? false);
     form.reset({
       isXmlepg: isXmlepgValue,
       sourceId: initialSourceId ?? "",
@@ -189,14 +189,14 @@ export function AdditionalDataFormDialog({
 
   const handleChannelSubmit = (data: CreateChannelRequest): Promise<void> => {
     const channelData = convertToAdditionalDataChannel(data);
-    if (editingChannelIndex !== null) {
+    if (editingChannelIndex === null) {
+      setChannels((prev) => [...prev, channelData]);
+    } else {
       setChannels((prev) => {
         const updated = [...prev];
         updated[editingChannelIndex] = channelData;
         return updated;
       });
-    } else {
-      setChannels((prev) => [...prev, channelData]);
     }
     setShowChannelDialog(false);
     setEditingChannelIndex(null);
@@ -319,7 +319,7 @@ export function AdditionalDataFormDialog({
                       </Button>
                     </div>
                     {channels.length === 0 ? (
-                      <div className="rounded-lg border-2 border-dashed p-8 text-center text-muted-foreground">
+                      <div className="text-muted-foreground rounded-lg border-2 border-dashed p-8 text-center">
                         No channels added. Click "Add Channel" to get started.
                       </div>
                     ) : (

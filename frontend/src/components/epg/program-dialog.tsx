@@ -34,9 +34,9 @@ const getHeaderStyling = (status: ProgramStatus) => {
 };
 
 interface ProgramDialogProps {
+  onOpenChange?: (open: boolean) => void;
   program: Program;
   trigger: React.ReactNode;
-  onOpenChange?: (open: boolean) => void;
 }
 
 export function ProgramDialog({
@@ -99,7 +99,7 @@ export function ProgramDialog({
           <div
             className={cn("relative border-b p-4", getHeaderStyling(status))}
           >
-            <DialogClose className="absolute top-2 right-2 rounded-full p-1 opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+            <DialogClose className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-2 right-2 rounded-full p-1 opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:pointer-events-none">
               <X className="h-4 w-4" />
               <span className="sr-only">Close</span>
             </DialogClose>
@@ -109,7 +109,7 @@ export function ProgramDialog({
                 <div className="flex items-center gap-1">
                   {status === "now-playing" && (
                     <Badge
-                      className="bg-white px-2 py-0.5 font-bold text-[10px] text-[hsl(var(--primary))]"
+                      className="bg-white px-2 py-0.5 text-[10px] font-bold text-[hsl(var(--primary))]"
                       variant="secondary"
                     >
                       NOW PLAYING
@@ -117,7 +117,7 @@ export function ProgramDialog({
                   )}
                   {isPremiere && (
                     <Badge
-                      className="bg-white px-2 py-0.5 font-bold text-[10px] text-[hsl(var(--program-premiere))]"
+                      className="bg-white px-2 py-0.5 text-[10px] font-bold text-[hsl(var(--program-premiere))]"
                       variant="secondary"
                     >
                       PREMIERE
@@ -125,7 +125,7 @@ export function ProgramDialog({
                   )}
                   {isNew && !isPremiere && (
                     <Badge
-                      className="bg-white px-2 py-0.5 font-bold text-[10px] text-[hsl(var(--program-new))]"
+                      className="bg-white px-2 py-0.5 text-[10px] font-bold text-[hsl(var(--program-new))]"
                       variant="secondary"
                     >
                       NEW
@@ -133,19 +133,19 @@ export function ProgramDialog({
                   )}
                 </div>
                 {/* Update the title display */}
-                <h4 className="font-bold text-xl leading-tight">
+                <h4 className="text-xl leading-tight font-bold">
                   {decodeHtml(program.title)}
                 </h4>
                 {/* Update the subtitle display */}
                 {hasValidSubtitle && (
-                  <p className="font-medium text-sm opacity-90">
+                  <p className="text-sm font-medium opacity-90">
                     {decodeHtml(program.subtitle || "")}
                   </p>
                 )}
               </div>
               {program.rating && program.rating !== "N/A" && (
                 <Badge
-                  className="border-2 bg-white px-2 py-1 font-bold text-[hsl(var(--foreground))] text-xs"
+                  className="border-2 bg-white px-2 py-1 text-xs font-bold text-[hsl(var(--foreground))]"
                   variant="outline"
                 >
                   {program.rating}
@@ -155,7 +155,7 @@ export function ProgramDialog({
           </div>
 
           {/* Content */}
-          <div className="space-y-4 bg-card p-4">
+          <div className="bg-card space-y-4 p-4">
             {/* Time and duration */}
             <div className="flex flex-wrap gap-3">
               <div className="flex items-center gap-1.5 text-sm">
@@ -181,7 +181,7 @@ export function ProgramDialog({
 
             {/* Progress bar for currently airing */}
             {status === "now-playing" && progressPercentage > 0 && (
-              <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
                 <div
                   className="h-full bg-[hsl(var(--primary))]"
                   style={{ width: `${progressPercentage}%` }}
@@ -193,7 +193,7 @@ export function ProgramDialog({
             {/* Update the description display */}
             {program.description && program.description !== "N/A" && (
               <div className="border-t pt-2">
-                <p className="text-[hsl(var(--foreground))] text-sm">
+                <p className="text-sm text-[hsl(var(--foreground))]">
                   {decodeHtml(program.description || "")}
                 </p>
               </div>
@@ -203,7 +203,7 @@ export function ProgramDialog({
             {program.channel && (
               <div className="flex items-center gap-2 border-t pt-2">
                 <Circle className="h-4 w-4 text-[hsl(var(--primary))]" />
-                <span className="font-medium text-sm">{program.channel}</span>
+                <span className="text-sm font-medium">{program.channel}</span>
               </div>
             )}
           </div>

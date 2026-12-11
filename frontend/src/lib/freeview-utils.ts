@@ -2,28 +2,28 @@
 const CHANNEL_NUMBER_REGEX = /^(\d+)([a-zA-Z]*)$/;
 
 interface Channel {
-  guidelink: string;
-  channel_id: string;
-  channel_slug: string;
-  channel_name: string;
-  channel_url: string;
-  channel_number: string;
   channel_group: string;
-  chlogo: string;
-  program_count: number;
+  channel_id: string;
   channel_logo: {
     light: string;
     dark: string;
   };
+  channel_name: string;
   channel_names: {
     clean: string;
     location: string;
     real: string;
   };
+  channel_number: string;
+  channel_slug: string;
+  channel_url: string;
+  chlogo: string;
+  guidelink: string;
   other_data: {
     channel_type: string;
     channel_specs: string;
   };
+  program_count: number;
 }
 
 type UniqueChannel = Omit<Channel, "channel_number"> & {
@@ -32,15 +32,15 @@ type UniqueChannel = Omit<Channel, "channel_number"> & {
 };
 
 interface Source {
-  id: string;
   group: string;
-  subgroup: string;
+  id: string;
   location: string;
-  url: string;
   logo: {
     light: string;
     dark: string;
   };
+  subgroup: string;
+  url: string;
 }
 
 /**

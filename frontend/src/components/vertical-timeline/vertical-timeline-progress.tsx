@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 import type { FormattedTimelineEvent } from "@/lib/vertical-timeline-utils";
 
 interface VerticalTimelineProgressProps {
+  className?: string;
   events: FormattedTimelineEvent[];
   scrollContainerRef: React.RefObject<HTMLElement | null>;
-  className?: string;
 }
 
 export function VerticalTimelineProgress({
@@ -461,10 +461,10 @@ export function VerticalTimelineProgress({
     >
       {/* Year range display */}
       {!showPlaceholder && currentYearRange && (
-        <div className="flex items-center justify-between text-muted-foreground text-xs">
+        <div className="text-muted-foreground flex items-center justify-between text-xs">
           {/* <span className="font-medium">{yearRange.earliest}</span> */}
           <span className="font-medium">&nbsp;</span>
-          <div className="rounded-md bg-background/80 px-2 py-1 text-center backdrop-blur">
+          <div className="bg-background/80 rounded-md px-2 py-1 text-center backdrop-blur">
             <span className="font-medium">{currentYearRange.start}</span> -
             &nbsp;
             {currentYearRange.end !== currentYearRange.start && (
@@ -477,11 +477,11 @@ export function VerticalTimelineProgress({
       )}
 
       {/* Progress bar track with year markers */}
-      <div className="relative h-2 w-full bg-border">
+      <div className="bg-border relative h-2 w-full">
         {/* Progress fill */}
         {!showPlaceholder && (
           <div
-            className="absolute top-0 left-0 h-full bg-primary/30 transition-all duration-150"
+            className="bg-primary/30 absolute top-0 left-0 h-full transition-all duration-150"
             style={{
               width: `${yearBasedProgress * 100}%`,
             }}
@@ -496,7 +496,7 @@ export function VerticalTimelineProgress({
 
             return (
               <button
-                className="group absolute top-1/2 cursor-pointer transition-all hover:scale-125 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+                className="group focus:ring-primary focus:ring-offset-background absolute top-1/2 cursor-pointer transition-all hover:scale-125 hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none"
                 key={year}
                 onClick={() => scrollToYear(year)}
                 style={{
@@ -509,7 +509,7 @@ export function VerticalTimelineProgress({
                 {/* Marker dot */}
                 <div
                   className={cn(
-                    "rounded-full border-2 bg-background transition-colors",
+                    "bg-background rounded-full border-2 transition-colors",
                     currentYearRange &&
                       year >= currentYearRange.start &&
                       year <= currentYearRange.end
@@ -528,7 +528,7 @@ export function VerticalTimelineProgress({
         {/* Progress indicator (thumb) */}
         {!showPlaceholder && (
           <div
-            className="absolute top-1/2 z-10 h-4 w-4 rounded-full bg-primary ring-2 ring-background transition-all duration-150"
+            className="bg-primary ring-background absolute top-1/2 z-10 h-4 w-4 rounded-full ring-2 transition-all duration-150"
             style={{
               left: `${yearBasedProgress * 100}%`,
               transform: "translateX(-50%) translateY(-50%)",
@@ -558,7 +558,7 @@ export function VerticalTimelineProgress({
               >
                 <div
                   className={cn(
-                    "whitespace-nowrap rounded px-1.5 py-0.5 font-medium text-xs transition-colors",
+                    "rounded px-1.5 py-0.5 text-xs font-medium whitespace-nowrap transition-colors",
                     currentYearRange &&
                       year >= currentYearRange.start &&
                       year <= currentYearRange.end

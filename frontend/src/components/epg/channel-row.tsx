@@ -6,12 +6,12 @@ import type { Channel, Program } from "./types";
 
 interface ChannelRowProps {
   channel: Channel;
+  currentTime: Date;
   date: string;
   hourWidth: number;
-  currentTime: Date;
+  onProgramSelect?: (program: Program) => void;
   rowHeight?: number;
   showProgramDetails?: boolean;
-  onProgramSelect?: (program: Program) => void;
 }
 
 export function ChannelRow({

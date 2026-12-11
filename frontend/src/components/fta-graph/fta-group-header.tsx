@@ -30,7 +30,7 @@ export function FtaGroupHeader({
     <button
       aria-expanded={!collapsed}
       className={cn(
-        "sticky z-[25] flex w-full items-center border-border border-b bg-muted text-left",
+        "border-border bg-muted sticky z-[25] flex w-full items-center border-b text-left",
         className
       )}
       onClick={handleClick}
@@ -38,13 +38,13 @@ export function FtaGroupHeader({
       title={label}
       type="button"
     >
-      <span className="sticky left-0 flex h-full w-max items-center gap-1.5 bg-muted px-2">
+      <span className="bg-muted sticky left-0 flex h-full w-max items-center gap-1.5 px-2">
         {collapsed ? (
-          <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
+          <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
         ) : (
-          <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
+          <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
         )}
-        <span className="whitespace-nowrap font-medium text-[11px] text-foreground uppercase tracking-wide">
+        <span className="text-foreground text-[11px] font-medium tracking-wide whitespace-nowrap uppercase">
           {label}
         </span>
         <span className="text-muted-foreground text-xs">

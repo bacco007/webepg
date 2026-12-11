@@ -355,33 +355,32 @@ if (typeof document !== "undefined") {
 
 // API response structure
 interface Licence {
-  CallsignChannel: string;
-  Callsign: string;
-  Operator: string;
-  Network: string;
-  Frequency: number;
-  Purpose: string;
-  Polarisation: string;
   AntennaHeight: number;
-  MaxERP: string;
-  LicenceNo: number;
+  Callsign: string;
+  CallsignChannel: string;
   Channel: string;
+  Frequency: number;
   LicenceArea: string;
+  LicenceNo: number;
+  MaxERP: string;
+  Network: string;
+  Operator: string;
+  Polarisation: string;
+  Purpose: string;
 }
 
 interface TransmitterSite {
   ACMASiteID: number;
-  SiteName: string;
   AreaServed: string;
   Lat: number;
   Long: number;
-  State: string;
-  ServiceCnt: number;
   licences: Licence[];
+  ServiceCnt: number;
+  SiteName: string;
+  State: string;
 }
 
 interface GeoJsonData {
-  type: "FeatureCollection";
   features: Array<{
     type: "Feature";
     properties: {
@@ -394,24 +393,25 @@ interface GeoJsonData {
       coordinates: number[][][];
     };
   }>;
+  type: "FeatureCollection";
 }
 
 interface BaseMatchOpts {
-  skipCallSign?: boolean;
   skipAreaServed?: boolean;
+  skipCallSign?: boolean;
   skipLicenceArea?: boolean;
-  skipOperator?: boolean;
   skipNetwork?: boolean;
+  skipOperator?: boolean;
 }
 
 interface BaseMatchState {
-  frequencyRange: [number, number];
-  debouncedGlobalSearch: string;
-  callSignFilters: string[];
   areaServedFilters: string[];
+  callSignFilters: string[];
+  debouncedGlobalSearch: string;
+  frequencyRange: [number, number];
   licenceAreaFilters: string[];
-  operatorFilters: string[];
   networkFilters: string[];
+  operatorFilters: string[];
 }
 
 function licenceSiteBaseMatch(
@@ -569,16 +569,16 @@ function FrequencyRangeFilter({
 
   return (
     <Collapsible className="border-b" onOpenChange={setIsOpen} open={isOpen}>
-      <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 hover:bg-muted/10">
+      <CollapsibleTrigger className="hover:bg-muted/10 flex w-full items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-muted-foreground text-sm">
+          <span className="text-muted-foreground text-sm font-medium">
             Frequency
           </span>
         </div>
         {isOpen ? (
-          <ChevronUp className="size-4 text-muted-foreground" />
+          <ChevronUp className="text-muted-foreground size-4" />
         ) : (
-          <ChevronDown className="size-4 text-muted-foreground" />
+          <ChevronDown className="text-muted-foreground size-4" />
         )}
       </CollapsibleTrigger>
       <CollapsibleContent className="px-4 pb-3">
@@ -598,7 +598,7 @@ function FrequencyRangeFilter({
                   type="number"
                   value={minFrequency}
                 />
-                <span className="ml-1 text-muted-foreground text-xs">MHz</span>
+                <span className="text-muted-foreground ml-1 text-xs">MHz</span>
               </div>
             </div>
             <div className="space-y-1">
@@ -615,7 +615,7 @@ function FrequencyRangeFilter({
                   type="number"
                   value={maxFrequency}
                 />
-                <span className="ml-1 text-muted-foreground text-xs">MHz</span>
+                <span className="text-muted-foreground ml-1 text-xs">MHz</span>
               </div>
             </div>
           </div>
@@ -640,9 +640,9 @@ function FrequencyRangeFilter({
 function MapLegend() {
   return (
     <div className="absolute bottom-5 left-5 z-1000">
-      <Card className="w-32 rounded-lg border border-border bg-background/90 py-1 shadow-md">
+      <Card className="border-border bg-background/90 w-32 rounded-lg border py-1 shadow-md">
         <CardContent className="p-2">
-          <h3 className="mb-1 font-bold text-xs">Transmitters</h3>
+          <h3 className="mb-1 text-xs font-bold">Transmitters</h3>
           <div className="flex items-center gap-2">
             <div
               className="h-2.5 w-2.5 rounded-full border border-white shadow-sm"
@@ -705,7 +705,7 @@ function MinimapControl() {
   return (
     <div className="absolute right-20 bottom-16 z-1000">
       <div
-        className="h-20 w-20 rounded-lg border border-border bg-background/90 shadow-lg"
+        className="border-border bg-background/90 h-20 w-20 rounded-lg border shadow-lg"
         ref={minimapRef}
       />
     </div>
@@ -1193,7 +1193,7 @@ export default function TVTransmitterMap() {
         </Button>
       </form>
       {searchError && (
-        <span className="ml-2 text-destructive text-xs">{searchError}</span>
+        <span className="text-destructive ml-2 text-xs">{searchError}</span>
       )}
       <Button
         className="gap-1"
@@ -1360,7 +1360,7 @@ export default function TVTransmitterMap() {
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredSites.length} of {sitesData.length} sites
         </div>
       </SidebarFooter>
@@ -1457,7 +1457,7 @@ export default function TVTransmitterMap() {
   if (localIsLoading || isLoading) {
     return (
       <div className="flex h-screen">
-        <div className="w-72 border-r bg-background/80">
+        <div className="bg-background/80 w-72 border-r">
           <div className="p-4">
             <Skeleton className="mb-4 h-8 w-48" />
             <Skeleton className="mb-2 h-6 w-40" />
@@ -1467,7 +1467,7 @@ export default function TVTransmitterMap() {
             <Skeleton className="mb-2 h-6 w-40" />
           </div>
         </div>
-        <div className="flex flex-1 items-center justify-center bg-muted">
+        <div className="bg-muted flex flex-1 items-center justify-center">
           <Skeleton className="h-3/4 w-3/4 rounded-xl" />
         </div>
       </div>
@@ -1478,10 +1478,10 @@ export default function TVTransmitterMap() {
     return (
       <div className="flex h-screen items-center justify-center">
         <div className="max-w-md rounded-lg border p-6 text-center">
-          <p className="mb-4 font-semibold text-destructive text-lg">
+          <p className="text-destructive mb-4 text-lg font-semibold">
             Error loading data
           </p>
-          <p className="mb-4 text-muted-foreground">{localError || error}</p>
+          <p className="text-muted-foreground mb-4">{localError || error}</p>
           <Button onClick={handleRefresh}>
             <RefreshCw className="mr-2 h-4 w-4" />
             Retry
@@ -1551,8 +1551,8 @@ export default function TVTransmitterMap() {
           </MapLayers>
         </LeafletMapComponent>
         {selectedArea && (
-          <div className="absolute top-4 right-4 z-1000 rounded bg-background p-2 shadow-sm">
-            <p className="font-medium text-sm">Selected Area: {selectedArea}</p>
+          <div className="bg-background absolute top-4 right-4 z-1000 rounded p-2 shadow-sm">
+            <p className="text-sm font-medium">Selected Area: {selectedArea}</p>
           </div>
         )}
       </div>

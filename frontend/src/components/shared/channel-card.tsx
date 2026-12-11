@@ -8,27 +8,27 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Channel {
-  id: string;
-  name: string;
+  group: string;
   icon: {
     light: string;
     dark: string;
   };
-  slug: string;
+  id: string;
   lcn: string;
-  group: string;
+  name: string;
+  slug: string;
 }
 
 interface Program {
-  title: string;
-  start: string;
-  end: string;
-  description: string;
   categories: string[];
-  subtitle: string;
+  description: string;
+  end: string;
   episode: string;
   original_air_date: string;
   rating: string;
+  start: string;
+  subtitle: string;
+  title: string;
 }
 
 interface ChannelPrograms {
@@ -56,7 +56,7 @@ export function ChannelCard({
   onNavigateToFullWeek,
 }: ChannelCardProps) {
   return (
-    <div className="flex h-full flex-col rounded-md border bg-card shadow-sm">
+    <div className="bg-card flex h-full flex-col rounded-md border shadow-sm">
       {/* Channel header */}
       <div className="flex items-center justify-between px-3 py-2">
         {channelData.channel.icon &&
@@ -75,7 +75,7 @@ export function ChannelCard({
             </div>
           )}
         <div className="ml-auto text-right">
-          <div className="font-medium text-base">
+          <div className="text-base font-medium">
             {decodeHtml(channelData.channel.name)}
           </div>
           {channelData.channel.lcn !== "N/A" && (
@@ -93,7 +93,7 @@ export function ChannelCard({
             {Object.entries(channelData.programs).map(([date, programs]) => (
               <div className="border-b last:border-b-0" key={date}>
                 <button
-                  className="flex w-full items-center justify-between px-3 py-1 text-left font-medium text-sm hover:bg-muted/50"
+                  className="hover:bg-muted/50 flex w-full items-center justify-between px-3 py-1 text-left text-sm font-medium"
                   onClick={(e) => {
                     const content = e.currentTarget.nextElementSibling;
                     if (content) {

@@ -73,12 +73,12 @@ export default async function RootLayout({
                   >
                     <AppSidebar variant="inset" />
                     <SidebarInset className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
-                      <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-hidden lg:p-2">
-                        <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col justify-start overflow-hidden bg-container lg:rounded-md lg:border">
+                      <div className="flex min-h-0 max-w-full min-w-0 flex-1 flex-col overflow-hidden lg:p-2">
+                        <div className="bg-container flex min-h-0 max-w-full min-w-0 flex-1 flex-col justify-start overflow-hidden lg:rounded-md lg:border">
                           <Header />
                           <main
                             aria-label="Main content"
-                            className="main-content flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-auto bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] bg-background"
+                            className="main-content bg-background flex min-h-0 max-w-full min-w-0 flex-1 flex-col overflow-auto bg-[radial-gradient(#e5e7eb_1px,transparent_1px)]"
                             id="main-content"
                           >
                             {children}

@@ -4,26 +4,26 @@ import type { ChannelData } from "@/lib/nownext-types";
 import { isChannelGreyedOut } from "@/utils/nownext";
 
 interface UseNowNextFiltersReturn {
+  clearFilters: () => void;
+
+  // Computed values
+  filteredChannels: ChannelData[];
+  groupCounts: Record<string, number>;
+  groupFilterSearch: string;
+
+  // Actions
+  handleGroupFilter: (group: string) => void;
+  hideNoProgramData: boolean;
   // State
   searchTerm: string;
   selectedGroups: string[];
-  hideNoProgramData: boolean;
-  groupFilterSearch: string;
+  setGroupFilterSearch: (search: string) => void;
+  setHideNoProgramData: (hide: boolean) => void;
 
   // Setters
   setSearchTerm: (term: string) => void;
   setSelectedGroups: (groups: string[]) => void;
-  setHideNoProgramData: (hide: boolean) => void;
-  setGroupFilterSearch: (search: string) => void;
-
-  // Computed values
-  filteredChannels: ChannelData[];
   uniqueGroups: string[];
-  groupCounts: Record<string, number>;
-
-  // Actions
-  handleGroupFilter: (group: string) => void;
-  clearFilters: () => void;
 }
 
 export function useNowNextFilters(

@@ -2,11 +2,11 @@ import type React from "react";
 import LoadingSpinner from "./loading-spinner";
 
 interface LoadingStateProps {
-  text?: string;
-  size?: number;
-  className?: string;
   children?: React.ReactNode;
+  className?: string;
   fullscreen?: boolean;
+  size?: number;
+  text?: string;
 }
 
 const LoadingState: React.FC<LoadingStateProps> = ({
@@ -20,7 +20,7 @@ const LoadingState: React.FC<LoadingStateProps> = ({
     aria-live="polite"
     className={
       fullscreen
-        ? `fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/80 backdrop-blur-xs ${className}`
+        ? `bg-background/80 fixed inset-0 z-50 flex flex-col items-center justify-center backdrop-blur-xs ${className}`
         : `flex h-full w-full flex-col items-center justify-center ${className}`
     }
   >

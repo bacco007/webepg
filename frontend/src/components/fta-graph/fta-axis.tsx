@@ -138,7 +138,7 @@ export function FtaAxis({
               >
                 {lane >= 0 ? (
                   <span
-                    className="max-w-32 truncate text-[10px] text-foreground leading-tight"
+                    className="text-foreground max-w-32 truncate text-[10px] leading-tight"
                     style={{ marginBottom: 2 + lane * 13 }}
                   >
                     {event.label}
@@ -165,7 +165,7 @@ export function FtaAxis({
         const x = (year - axisStart) * pxPerYear;
         return (
           <span
-            className="absolute bottom-1 text-[10px] text-muted-foreground tabular-nums"
+            className="text-muted-foreground absolute bottom-1 text-[10px] tabular-nums"
             key={year}
             style={{
               left: x,
@@ -184,7 +184,7 @@ export function FtaAxis({
           Today
         </span>
       )}
-      <div className="absolute right-0 bottom-0 left-0 h-px bg-border" />
+      <div className="bg-border absolute right-0 bottom-0 left-0 h-px" />
     </div>
   );
 }

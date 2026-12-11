@@ -136,11 +136,11 @@ function SelectedStation({ station }: { station: FtaStation }) {
     <div className="space-y-2">
       <div>
         <p className="text-muted-foreground text-xs">Current market</p>
-        <p className="font-medium text-sm">{station.market}</p>
+        <p className="text-sm font-medium">{station.market}</p>
       </div>
       <div>
         <p className="text-muted-foreground text-xs">Original market</p>
-        <p className="font-medium text-sm">{station.originalMarket}</p>
+        <p className="text-sm font-medium">{station.originalMarket}</p>
       </div>
       <p className="text-sm">
         {`${station.id} · ${station.state} · ${station.coverage}`}
@@ -217,7 +217,7 @@ export function FtaChartSidebar({
             <Label htmlFor="fta-show-links">Show station links</Label>
           </div>
           <fieldset className="space-y-2">
-            <legend className="font-medium text-sm">Jump to decade</legend>
+            <legend className="text-sm font-medium">Jump to decade</legend>
             <div className="flex flex-wrap gap-1">
               {jumps.map((year) => (
                 <DecadeButton key={year} onJump={onScrollToYear} year={year} />
@@ -225,7 +225,7 @@ export function FtaChartSidebar({
             </div>
           </fieldset>
           <fieldset className="space-y-2">
-            <legend className="font-medium text-sm">Text size</legend>
+            <legend className="text-sm font-medium">Text size</legend>
             <div className="flex flex-wrap gap-1">
               <TextSizeButton
                 current={textSize}
@@ -247,7 +247,7 @@ export function FtaChartSidebar({
         </div>
         <div className="space-y-1 p-3">
           <div className="flex items-center justify-between">
-            <p className="font-medium text-sm">Networks/Affiliations</p>
+            <p className="text-sm font-medium">Networks/Affiliations</p>
             <Button
               disabled={allGenresOn}
               onClick={onEnableAll}

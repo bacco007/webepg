@@ -4,10 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 interface ProviderBadgeProps {
-  provider: string;
   active?: boolean;
-  onClick?: () => void;
   className?: string;
+  onClick?: () => void;
+  provider: string;
 }
 
 const providerColors: Record<string, string> = {
@@ -82,7 +82,7 @@ export function ProviderBadge({
       className={cn(
         "cursor-pointer transition-all",
         !active && colorClass,
-        active && "ring-2 ring-primary",
+        active && "ring-primary ring-2",
         className
       )}
       onClick={onClick}
@@ -94,10 +94,10 @@ export function ProviderBadge({
 }
 
 interface ProviderFilterProps {
+  className?: string;
+  onToggle: (provider: string) => void;
   providers: string[];
   selectedProviders: string[];
-  onToggle: (provider: string) => void;
-  className?: string;
 }
 
 export function ProviderFilter({
@@ -122,10 +122,10 @@ export function ProviderFilter({
 
 // Event Type Filter component (similar to ProviderFilter)
 interface EventTypeFilterProps {
-  eventTypes: string[];
-  selectedEventTypes: string[];
-  onToggle: (eventType: string) => void;
   className?: string;
+  eventTypes: string[];
+  onToggle: (eventType: string) => void;
+  selectedEventTypes: string[];
 }
 
 const eventTypeColors: Record<string, string> = {
@@ -186,7 +186,7 @@ export function EventTypeFilter({
             className={cn(
               "cursor-pointer transition-all",
               !selectedEventTypes.includes(eventType) && colorClass,
-              selectedEventTypes.includes(eventType) && "ring-2 ring-primary",
+              selectedEventTypes.includes(eventType) && "ring-primary ring-2",
               className
             )}
             key={eventType}

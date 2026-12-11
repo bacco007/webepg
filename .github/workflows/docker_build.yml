@@ -2,92 +2,208 @@ name: Docker Build and Push
 
 on:
   push:
-    branches: ['main']
+    branches: ["main"]
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: docker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+permissions:
+  contents: read
 
 env:
   REGISTRY: ghcr.io
-  FRONTEND_IMAGE_NAME: ${{ github.repository }}/webepg-frontend
-  BACKEND_IMAGE_NAME: ${{ github.repository }}/webepg-backend
 
 jobs:
-  build-and-push-image:
+  changes:
+    name: Detect changes
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      include: ${{ steps.select.outputs.include }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Detect changes
+        if: github.event_name != 'workflow_dispatch'
+        id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        continue-on-error: ${{ github.ref_type == 'tag' }}
+        with:
+          token: ${{ github.token }}
+          filters: |
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/docker_build.yml'
+            backend:
+              - 'backend/**'
+              - '.github/workflows/docker_build.yml'
+
+      - name: Select images
+        id: select
+        env:
+          FRONTEND_CHANGED: ${{ steps.filter.outputs.frontend }}
+          BACKEND_CHANGED: ${{ steps.filter.outputs.backend }}
+        run: |
+          items='[]'
+          add_image() {
+            items=$(jq -c \
+              --arg name "$1" \
+              --arg context "$2" \
+              --arg image "$3" \
+              --arg description "$4" \
+              '. += [{name:$name,context:$context,image:$image,description:$description}]' <<<"$items")
+          }
+
+          force=false
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            force=true
+          fi
+
+          if [ "$force" = true ] || [ "$FRONTEND_CHANGED" = "true" ]; then
+            add_image frontend ./frontend webepg-frontend "WebEPG Frontend Application"
+          fi
+          if [ "$force" = true ] || [ "$BACKEND_CHANGED" = "true" ]; then
+            add_image backend ./backend webepg-backend "WebEPG Backend API"
+          fi
+
+          echo "include=$(jq -c . <<<"$items")" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.image }}
+    needs: changes
+    if: needs.changes.outputs.include != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: read
       packages: write
       attestations: write
       id-token: write
-
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.changes.outputs.include) }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Detect changes
-        uses: dorny/paths-filter@v2
-        id: changes
-        with:
-          filters: |
-            frontend:
-              - 'frontend/**'
-            backend:
-              - 'backend/**'
+      - name: Image name
+        id: image
+        env:
+          REPOSITORY: ${{ github.repository }}
+          IMAGE: ${{ matrix.image }}
+        run: echo "name=${REGISTRY}/${REPOSITORY,,}/${IMAGE}" >> "$GITHUB_OUTPUT"
+
+      - name: Set image version
+        id: build-meta
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          fi
+          echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Set build args
+        id: build-args
+        env:
+          VERSION: ${{ steps.build-meta.outputs.version }}
+          DATE: ${{ steps.build-meta.outputs.date }}
+          IMAGE: ${{ matrix.name }}
+        run: |
+          if [ "$IMAGE" != "frontend" ]; then
+            echo "args=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          {
+            echo "args<<EOF"
+            echo "APP_VERSION=${VERSION}"
+            echo "NEXT_PUBLIC_APP_VERSION=${VERSION}"
+            echo "VCS_REF=${GITHUB_SHA}"
+            echo "BUILD_DATE=${DATE}"
+            echo "BUILD_PLATFORM=linux/amd64"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ steps.image.outputs.name }}
+          flavor: |
+            latest=false
+          tags: |
+            type=ref,event=branch
+            type=sha,format=long
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable={{is_default_branch}}
+          labels: |
+            org.opencontainers.image.title=${{ matrix.image }}
+            org.opencontainers.image.description=${{ matrix.description }}
+            org.opencontainers.image.version=${{ steps.build-meta.outputs.version }}
+
+      - name: Build image
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ matrix.context }}
+          load: true
+          push: false
+          provenance: false
+          sbom: false
+          tags: ${{ steps.image.outputs.name }}:scan
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: ${{ steps.build-args.outputs.args }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+      - name: Scan image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.name }}:scan
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: CRITICAL
+          vuln-type: os,library
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract Docker metadata (Frontend)
-        if: always() && steps.changes.outputs.frontend == 'true'
-        id: meta-frontend
-        uses: docker/metadata-action@v5 # v5.0.0
+      - name: Push image
+        if: github.event_name != 'pull_request'
+        id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          images: ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}
+          context: ${{ matrix.context }}
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: ${{ steps.build-args.outputs.args }}
+          cache-from: type=gha,scope=${{ matrix.name }}
 
-      - name: Extract Docker metadata (Backend)
-        if: always() && steps.changes.outputs.backend == 'true'
-        id: meta-backend
-        uses: docker/metadata-action@v5 # v5.0.0
+      - name: Generate artifact attestation
+        if: github.event_name != 'pull_request'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          images: ${{ env.REGISTRY }}/${{ env.BACKEND_IMAGE_NAME }}
-
-      - name: Build and push Frontend
-        if: always() && steps.changes.outputs.frontend == 'true' && steps.meta-frontend.outcome == 'success'
-        uses: docker/build-push-action@v5
-        id: build-and-push-frontend
-        with:
-          context: ./frontend
-          push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ steps.meta-frontend.outputs.tags }}
-          labels: ${{ steps.meta-frontend.outputs.labels }}
-
-      - name: Build and push Backend
-        if: always() && steps.changes.outputs.backend == 'true' && steps.meta-backend.outcome == 'success'
-        uses: docker/build-push-action@v5
-        id: build-and-push-backend
-        with:
-          context: ./backend
-          push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ steps.meta-backend.outputs.tags }}
-          labels: ${{ steps.meta-backend.outputs.labels }}
-
-      - name: Generate artifact attestation Frontend
-        if: always() && steps.changes.outputs.frontend == 'true' && steps.build-and-push-frontend.outcome == 'success'
-        uses: actions/attest-build-provenance@v1
-        with:
-          subject-name: ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME}}
-          subject-digest: ${{ steps.build-and-push-frontend.outputs.digest }}
-          push-to-registry: true
-
-      - name: Generate artifact attestation Backend
-        if: always() && steps.changes.outputs.backend == 'true' && steps.build-and-push-backend.outcome == 'success'
-        uses: actions/attest-build-provenance@v1
-        with:
-          subject-name: ${{ env.REGISTRY }}/${{ env.BACKEND_IMAGE_NAME}}
-          subject-digest: ${{ steps.build-and-push-backend.outputs.digest }}
+          subject-name: ${{ steps.image.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true

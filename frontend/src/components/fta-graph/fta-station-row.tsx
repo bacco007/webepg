@@ -101,14 +101,14 @@ function StationEventMark({
   return (
     <>
       <span
-        className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-foreground"
+        className="bg-foreground pointer-events-none absolute inset-y-0 z-10 w-0.5"
         style={{ left: x }}
       />
       <Tooltip>
         <TooltipTrigger asChild>
           <button
             aria-label={`${event.label}, ${whenLabel}`}
-            className="absolute z-20 size-2.5 -translate-x-1/2 rotate-45 border border-foreground bg-background"
+            className="border-foreground bg-background absolute z-20 size-2.5 -translate-x-1/2 rotate-45 border"
             data-station-hit=""
             onClick={handleClick}
             style={{ left: x, top: 4 }}
@@ -122,7 +122,7 @@ function StationEventMark({
         </TooltipContent>
       </Tooltip>
       <span
-        className="pointer-events-none absolute z-20 max-w-44 truncate rounded-sm bg-background/90 px-1 py-0.5 text-[10px] text-foreground leading-none"
+        className="bg-background/90 text-foreground pointer-events-none absolute z-20 max-w-44 truncate rounded-sm px-1 py-0.5 text-[10px] leading-none"
         style={{ left: x + 8, top: 3 }}
       >
         {event.label}
@@ -165,7 +165,7 @@ function TrackGuides({
         }
         return (
           <div
-            className="absolute inset-y-0 border-border border-l border-dashed"
+            className="border-border absolute inset-y-0 border-l border-dashed"
             key={event.id}
             style={{ left: x }}
           />
@@ -215,7 +215,7 @@ function SpanBar({
       <TooltipTrigger asChild>
         <button
           aria-label={spanAriaLabel(stationId, span)}
-          className="absolute flex items-center overflow-hidden rounded-[3px] text-left font-medium hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1"
+          className="focus-visible:outline-ring absolute flex items-center overflow-hidden rounded-[3px] text-left font-medium hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1"
           data-station-hit=""
           onClick={handleClick}
           style={{
@@ -271,14 +271,14 @@ export function FtaStationRow({
   return (
     <div
       className={cn(
-        "flex border-border/70 border-b transition-opacity",
+        "border-border/70 flex border-b transition-opacity",
         dimmed && "opacity-30"
       )}
       style={{ height }}
     >
       <div
         className={cn(
-          "sticky left-0 z-10 flex shrink-0 items-center gap-1.5 border-border border-r px-2",
+          "border-border sticky left-0 z-10 flex shrink-0 items-center gap-1.5 border-r px-2",
           linked ? "bg-primary/15" : "bg-background"
         )}
         style={{ width: FTA_LABEL_WIDTH }}
@@ -289,10 +289,10 @@ export function FtaStationRow({
           style={{ backgroundColor: pip }}
         />
         <span className="min-w-0">
-          <span className="block truncate font-medium text-foreground text-xs leading-none">
+          <span className="text-foreground block truncate text-xs leading-none font-medium">
             {station.id}
           </span>
-          <span className="mt-0.5 block truncate text-[10px] text-muted-foreground leading-none">
+          <span className="text-muted-foreground mt-0.5 block truncate text-[10px] leading-none">
             {station.originalMarket || station.market}
           </span>
         </span>

@@ -26,11 +26,11 @@ export const TimelineHeader: React.FC<TimelineHeaderProps> = ({
 
   return (
     <div
-      className="sticky top-0 z-20 flex border-b bg-background shadow-sm"
+      className="bg-background sticky top-0 z-20 flex border-b shadow-sm"
       style={{ willChange: "transform" }}
     >
       <div
-        className="sticky left-0 z-10 flex shrink-0 items-center justify-center border-r bg-background font-semibold text-sm"
+        className="bg-background sticky left-0 z-10 flex shrink-0 items-center justify-center border-r text-sm font-semibold"
         style={{
           height: 40,
           width: labelWidth,
@@ -43,7 +43,7 @@ export const TimelineHeader: React.FC<TimelineHeaderProps> = ({
       </div>
       <div className="relative flex-1">
         <div
-          className="relative bg-linear-to-r from-muted/30 to-transparent"
+          className="from-muted/30 relative bg-linear-to-r to-transparent"
           style={{ height: 40, marginLeft: 20, width: toPx(trackWidth + 20) }}
         >
           {ticks.map((year) => {
@@ -53,11 +53,11 @@ export const TimelineHeader: React.FC<TimelineHeaderProps> = ({
             const x = (yearDecimal - startDecimal) * style.pxPerYear + 20;
             return (
               <div
-                className="absolute top-0 h-full border-border/60 border-l"
+                className="border-border/60 absolute top-0 h-full border-l"
                 key={`tick-${year}`}
                 style={{ left: toPx(x) }}
               >
-                <div className="absolute top-2 -translate-x-1/2 rounded border bg-background px-2 py-0.5 font-medium text-muted-foreground text-xs">
+                <div className="bg-background text-muted-foreground absolute top-2 -translate-x-1/2 rounded border px-2 py-0.5 text-xs font-medium">
                   {formatYearMonth(year)}
                 </div>
               </div>

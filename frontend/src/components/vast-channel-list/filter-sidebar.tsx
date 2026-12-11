@@ -19,24 +19,24 @@ import type { ChannelData } from "./types";
 
 interface FilterSidebarProps {
   channelData: Record<string, ChannelData[]>;
-  networkGroups: string[];
+  filteredChannels: number;
   globalFilter: string;
-  selectedNetworks: string[];
-  selectedChannelTypes: string[];
-  selectedChannelSpecs: string[];
+  networkGroups: string[];
   networkSearch: string;
-  typeSearch: string;
-  specsSearch: string;
+  onClearFilters: () => void;
   onGlobalFilterChange: (value: string) => void;
   onNetworkFilterChange: (value: string) => void;
-  onTypeFilterChange: (value: string) => void;
-  onSpecsFilterChange: (value: string) => void;
   onNetworkSearchChange: (value: string) => void;
-  onTypeSearchChange: (value: string) => void;
+  onSpecsFilterChange: (value: string) => void;
   onSpecsSearchChange: (value: string) => void;
-  onClearFilters: () => void;
+  onTypeFilterChange: (value: string) => void;
+  onTypeSearchChange: (value: string) => void;
+  selectedChannelSpecs: string[];
+  selectedChannelTypes: string[];
+  selectedNetworks: string[];
+  specsSearch: string;
   totalChannels: number;
-  filteredChannels: number;
+  typeSearch: string;
 }
 
 export function FilterSidebar({
@@ -132,7 +132,7 @@ export function FilterSidebar({
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredChannels} of {totalChannels} channels
         </div>
       </SidebarFooter>

@@ -6,7 +6,8 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -20,13 +21,13 @@ import {
 import { cn } from "@/lib/utils";
 
 interface SidebarLayoutProps {
-  children: ReactNode;
-  sidebar: ReactNode;
-  title: string;
-  className?: string;
-  sidebarClassName?: string;
-  contentClassName?: string;
   actions?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  sidebar: ReactNode;
+  sidebarClassName?: string;
+  title: string;
 }
 
 export function SidebarLayout({
@@ -62,12 +63,12 @@ export function SidebarLayout({
   return (
     <div
       className={cn(
-        "flex h-screen w-full flex-col overflow-hidden bg-background",
+        "bg-background flex h-screen w-full flex-col overflow-hidden",
         className
       )}
     >
       {/* Header bar with improved styling */}
-      <div className="sticky top-0 z-50 flex h-12 items-center justify-between border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 flex h-12 items-center justify-between border-b px-4 backdrop-blur">
         <div className="flex items-center gap-2">
           {/* Mobile menu with improved trigger */}
           {sidebar && (
@@ -83,7 +84,7 @@ export function SidebarLayout({
                 </Button>
               </SheetTrigger>
               <SheetContent
-                className="w-64 overflow-visible border-r bg-background/95 p-0 backdrop-blur supports-backdrop-filter:bg-background/60"
+                className="bg-background/95 supports-backdrop-filter:bg-background/60 w-64 overflow-visible border-r p-0 backdrop-blur"
                 side="left"
               >
                 {sidebar}
@@ -97,7 +98,7 @@ export function SidebarLayout({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
-                    className="hidden hover:bg-muted/50 lg:flex"
+                    className="hover:bg-muted/50 hidden lg:flex"
                     onClick={toggleSidebar}
                     size="icon"
                     variant="ghost"
@@ -123,7 +124,7 @@ export function SidebarLayout({
             </TooltipProvider>
           )}
 
-          <span className="font-medium text-lg">{title}</span>
+          <span className="text-lg font-medium">{title}</span>
         </div>
 
         {/* Action buttons with improved spacing */}
@@ -136,7 +137,7 @@ export function SidebarLayout({
         {sidebar && (
           <div
             className={cn(
-              "hidden w-64 shrink-0 overflow-visible border-r bg-card transition-all duration-300 ease-in-out lg:block",
+              "bg-card hidden w-64 shrink-0 overflow-visible border-r transition-all duration-300 ease-in-out lg:block",
               desktopSidebarCollapsed && "lg:w-0 lg:border-r-0 lg:opacity-0",
               sidebarClassName
             )}
@@ -166,7 +167,7 @@ export function SidebarContainer({
   return (
     <div
       className={cn(
-        "flex h-full min-h-0 flex-col bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+        "bg-background/95 supports-[backdrop-filter]:bg-background/60 flex h-full min-h-0 flex-col backdrop-blur",
         className
       )}
     >
@@ -185,7 +186,7 @@ export function SidebarHeader({
   return (
     <div
       className={cn(
-        "border-b bg-background/95 p-3 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+        "bg-background/95 supports-[backdrop-filter]:bg-background/60 border-b p-3 backdrop-blur",
         className
       )}
     >
@@ -203,7 +204,7 @@ export function SidebarContent({
 }) {
   return (
     <ScrollArea className={cn("min-h-0 flex-1", className)}>
-      <div className="divide-y divide-border/40">{children}</div>
+      <div className="divide-border/40 divide-y">{children}</div>
     </ScrollArea>
   );
 }
@@ -218,7 +219,7 @@ export function SidebarFooter({
   return (
     <div
       className={cn(
-        "w-full min-w-0 max-w-full shrink-0 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+        "bg-background/95 supports-[backdrop-filter]:bg-background/60 w-full max-w-full min-w-0 shrink-0 border-t backdrop-blur",
         className
       )}
     >
@@ -242,9 +243,9 @@ export function SidebarSearch({
 }) {
   return (
     <div className={cn("relative p-2", className)}>
-      <Search className="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <Search className="text-muted-foreground absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2" />
       <Input
-        className="h-9 bg-background/50 pl-9 text-sm backdrop-blur supports-[backdrop-filter]:bg-background/30"
+        className="bg-background/50 supports-[backdrop-filter]:bg-background/30 h-9 pl-9 text-sm backdrop-blur"
         onChange={(e) => onValueChange(e.target.value)}
         placeholder={placeholder}
         value={searchValue}
@@ -252,7 +253,7 @@ export function SidebarSearch({
       {searchValue && (
         <Button
           aria-label="Clear search"
-          className="absolute top-1/2 right-2 h-7 w-7 -translate-y-1/2 p-0 hover:bg-muted/50"
+          className="hover:bg-muted/50 absolute top-1/2 right-2 h-7 w-7 -translate-y-1/2 p-0"
           onClick={() => onValueChange("")}
           size="sm"
           variant="ghost"

@@ -234,7 +234,7 @@ export default function AdditionalDataClient() {
             </CardHeader>
             <CardContent>
               {files.length === 0 ? (
-                <div className="py-8 text-center text-muted-foreground">
+                <div className="text-muted-foreground py-8 text-center">
                   No additional data files found. Additional data files allow
                   you to override channel data for specific sources.
                 </div>
@@ -258,7 +258,7 @@ export default function AdditionalDataClient() {
                         </TableCell>
                         <TableCell className="font-medium">
                           <div className="flex items-center gap-2">
-                            <FileJson className="size-4 text-muted-foreground" />
+                            <FileJson className="text-muted-foreground size-4" />
                             {file.filename}
                           </div>
                         </TableCell>

@@ -4,8 +4,8 @@ import { ChannelCard } from "../channel-card";
 interface CardViewProps {
   filteredChannels: ChannelData[];
   groupBy: GroupBy;
-  onNavigateToNext24Hours: () => void;
   onNavigateToFullWeek: (channelSlug: string) => void;
+  onNavigateToNext24Hours: () => void;
 }
 
 export function CardView({
@@ -50,7 +50,7 @@ export function CardView({
           className={index === sortedGroups.length - 1 ? "mb-4" : ""}
           key={group}
         >
-          <h2 className="mb-4 font-bold text-2xl">{group}</h2>
+          <h2 className="mb-4 text-2xl font-bold">{group}</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(400px,1fr))]">
             {groupedChannels[group].map((channelData) => (
               <ChannelCard

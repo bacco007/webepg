@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 import { TableCell, TableRow } from "@/components/ui/table";
 
 interface NetworkHeaderProps {
-  network: string;
   channelCount: number;
   isCollapsed: boolean;
+  network: string;
   onToggle: () => void;
   visibleLocationsCount: number;
 }
@@ -20,11 +20,11 @@ export function NetworkHeader({
 }: NetworkHeaderProps) {
   return (
     <TableRow
-      className="cursor-pointer bg-muted/50 hover:bg-muted/70"
+      className="bg-muted/50 hover:bg-muted/70 cursor-pointer"
       onClick={onToggle}
     >
       <TableCell
-        className="sticky left-0 z-10 border bg-muted/50 font-bold"
+        className="bg-muted/50 sticky left-0 z-10 border font-bold"
         colSpan={1 + visibleLocationsCount}
       >
         <div className="flex items-center justify-between">

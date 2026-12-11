@@ -1,2577 +1,2593 @@
 import type { TimelineProvider } from "../timeline-data";
 
 export const ausfta: TimelineProvider = {
-  "category": "Free-to-Air",
-  "country": "Australia",
-  "data": {
-    "axis": {
-      "end": 2028,
-      "start": 1956,
-      "unit": "year"
+  category: "Free-to-Air",
+  country: "Australia",
+  data: {
+    axis: {
+      end: 2028,
+      start: 1956,
+      unit: "year",
     },
-    "channels": {
-      "TCN": {
-        "market": "Metro - Sydney",
-        "original_market": "Sydney",
-        "coverage": "Metro",
-        "state": "NSW",
-        "affiliation": "Nine",
-        "note": "Early alliance chronology and branding transition dates require additional archival confirmation.",
-        "spans": [
+    channels: {
+      ABC: {
+        affiliation: "ABC",
+        coverage: "Regional",
+        market: "Regional - NSW (Southern)",
+        original_market: "Canberra",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "TCN-9",
-            "from": "1956-09-16",
-            "to": "1962-07-01"
+            channel_genre: "ABC",
+            channel_name: "ABC-3",
+            from: "1962-12-18",
+            to: "2008-02-08",
           },
-          {
-            "channel_genre": "National Television Network",
-            "channel_name": "TCN-9",
-            "from": "1962-07-01",
-            "to": "1967"
-          },
-          {
-            "channel_genre": "National Nine Network",
-            "channel_name": "TCN-9",
-            "from": "1967",
-            "to": "1988",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "1988",
-            "approximate": true
-          }
-        ]
+        ],
+        state: "ACT",
       },
-      "GTV": {
-        "market": "Metro - Melbourne",
-        "original_market": "Melbourne",
-        "coverage": "Metro",
-        "state": "VIC",
-        "affiliation": "Nine",
-        "spans": [
+      ABD: {
+        affiliation: "ABC",
+        coverage: "Regional",
+        market: "Regional - NT (Darwin)",
+        original_market: "Darwin",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "GTV-9",
-            "from": "1957-01-19",
-            "to": "1962-07-01"
+            channel_genre: "ABC",
+            channel_name: "ABD-6",
+            from: "1971-08-13",
           },
-          {
-            "channel_genre": "National Television Network",
-            "channel_name": "GTV-9",
-            "from": "1962-07-01",
-            "to": "1967"
-          },
-          {
-            "channel_genre": "National Nine Network",
-            "channel_name": "GTV-9",
-            "from": "1967",
-            "to": "1988",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "1988",
-            "approximate": true
-          }
-        ]
+        ],
+        state: "NT",
       },
-      "ATN": {
-        "market": "Metro - Sydney",
-        "original_market": "Sydney",
-        "coverage": "Metro",
-        "state": "NSW",
-        "affiliation": "Seven",
-        "note": "Intermediate 1980s branding omitted pending corroboration.",
-        "spans": [
+      ABN: {
+        affiliation: "ABC",
+        coverage: "Metro",
+        market: "Metro - Sydney",
+        original_market: "Sydney",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "ATN-7",
-            "from": "1956-12-02",
-            "to": "1963"
+            channel_genre: "ABC",
+            channel_name: "ABN-2",
+            from: "1956-11-05",
+            to: "2008-02-08",
           },
           {
-            "channel_genre": "Australian Television Network",
-            "channel_name": "ATN-7",
-            "from": "1963",
-            "to": "1970",
-            "approximate": true
+            channel_genre: "ABC",
+            channel_name: "ABC1",
+            from: "2008-02-08",
+            to: "2014",
           },
           {
-            "channel_genre": "Network 7",
-            "channel_name": "ATN-7",
-            "from": "1970",
-            "to": "1991",
-            "approximate": true
+            approximate: true,
+            channel_genre: "ABC",
+            channel_name: "ABC TV",
+            from: "2014",
           },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "1991",
-            "approximate": true
-          }
-        ]
+        ],
+        state: "NSW",
       },
-      "HSV": {
-        "market": "Melbourne",
-        "original_market": "Melbourne",
-        "coverage": "Metro",
-        "state": "VIC",
-        "affiliation": "Seven",
-        "spans": [
+      ABQ: {
+        affiliation: "ABC",
+        coverage: "Metro",
+        market: "Metro - Brisbane",
+        original_market: "Brisbane",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "HSV-7",
-            "from": "1956-11-04",
-            "to": "1963"
+            channel_genre: "ABC",
+            channel_name: "ABC",
+            from: "1959-11-02",
           },
-          {
-            "channel_genre": "Australian Television Network",
-            "channel_name": "HSV-7",
-            "from": "1963",
-            "to": "1970",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Network 7",
-            "channel_name": "HSV-7",
-            "from": "1970",
-            "to": "1991",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "1991",
-            "approximate": true
-          }
-        ]
+        ],
+        state: "QLD",
       },
-      "QTQ": {
-        "market": "Metro - Brisbane",
-        "original_market": "Brisbane",
-        "coverage": "Metro",
-        "state": "QLD",
-        "affiliation": "Nine",
-        "note": "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
-        "spans": [
+      ABS: {
+        affiliation: "ABC",
+        coverage: "Metro",
+        market: "Metro - Adelaide",
+        original_market: "Adelaide",
+        spans: [
           {
-            "channel_genre": "Independent / mixed programming",
-            "channel_name": "QTQ-9",
-            "from": "1959-08-16"
-          }
-        ]
+            channel_genre: "ABC",
+            channel_name: "ABC",
+            from: "1960-03-11",
+          },
+        ],
+        state: "SA",
       },
-      "NWS": {
-        "market": "Metro - Adelaide",
-        "original_market": "Adelaide",
-        "coverage": "Metro",
-        "state": "SA",
-        "affiliation": "Nine",
-        "note": "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
-        "spans": [
+      ABT: {
+        affiliation: "ABC",
+        coverage: "Regional",
+        market: "Regional - Tasmania",
+        original_market: "Regional - Tasmania (Hobart)",
+        spans: [
           {
-            "channel_genre": "Independent / mixed programming",
-            "channel_name": "NWS-9",
-            "from": "1959-09-05"
-          }
-        ]
+            channel_genre: "ABC",
+            channel_name: "ABT-2",
+            from: "1960-06-04",
+          },
+        ],
+        state: "TAS",
       },
-      "TVW": {
-        "market": "Metro - Perth",
-        "original_market": "Perth",
-        "coverage": "Metro",
-        "state": "WA",
-        "affiliation": "Seven",
-        "note": "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
-        "spans": [
+      ABV: {
+        affiliation: "ABC",
+        coverage: "Metro",
+        market: "Metro - Melbourne",
+        original_market: "Melbourne",
+        spans: [
           {
-            "channel_genre": "Independent / mixed programming",
-            "channel_name": "TVW-7",
-            "from": "1959-10-16"
-          }
-        ]
+            channel_genre: "ABC",
+            channel_name: "ABV-2",
+            from: "1956-11-19",
+            to: "2008-02-08",
+          },
+          {
+            channel_genre: "ABC",
+            channel_name: "ABC1",
+            from: "2008-02-08",
+            to: "2014",
+          },
+          {
+            approximate: true,
+            channel_genre: "ABC",
+            channel_name: "ABC TV",
+            from: "2014",
+          },
+        ],
+        state: "VIC",
       },
-      "BTQ": {
-        "market": "Metro - Brisbane",
-        "original_market": "Brisbane",
-        "coverage": "Metro",
-        "state": "QLD",
-        "affiliation": "Seven",
-        "note": "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
-        "spans": [
+      ABW: {
+        affiliation: "ABC",
+        coverage: "Metro",
+        market: "Metro - Perth",
+        original_market: "Perth",
+        spans: [
           {
-            "channel_genre": "Independent / mixed programming",
-            "channel_name": "BTQ-7",
-            "from": "1959-11-01"
-          }
-        ]
+            channel_genre: "ABC",
+            channel_name: "ABC",
+            from: "1960-05-07",
+          },
+        ],
+        state: "WA",
       },
-      "STW": {
-        "market": "Metro - Perth",
-        "original_market": "Perth",
-        "coverage": "Metro",
-        "state": "WA",
-        "affiliation": "Nine",
-        "note": "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
-        "spans": [
+      ADS: {
+        affiliation: "Ten",
+        coverage: "Metro",
+        market: "Adelaide",
+        note: "Early network designation is retrospective; frequency swap is documented.",
+        original_market: "Adelaide",
+        spans: [
           {
-            "channel_genre": "Independent / mixed programming",
-            "channel_name": "STW-9",
-            "from": "1965-06-12"
-          }
-        ]
+            channel_genre: "Seven Network",
+            channel_name: "ADS-7",
+            from: "1959-10-24",
+            to: "1987-12-27",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "ADS-10",
+            from: "1987-12-27",
+          },
+        ],
+        state: "SA",
       },
-      "ADS": {
-        "market": "Adelaide",
-        "original_market": "Adelaide",
-        "coverage": "Metro",
-        "state": "SA",
-        "affiliation": "Ten",
-        "note": "Early network designation is retrospective; frequency swap is documented.",
-        "spans": [
+      AMN: {
+        affiliation: "Independent",
+        coverage: "Regional",
+        market: "Regional - NSW (Griffith)",
+        note: "Launch verified; intervening branding and affiliation unresolved. Original entry is launch evidence only.",
+        original_market: "Griffith",
+        spans: [
           {
-            "channel_genre": "Seven Network",
-            "channel_name": "ADS-7",
-            "from": "1959-10-24",
-            "to": "1987-12-27"
+            channel_genre: "Seven Network",
+            channel_name: "Prime Television",
+            from: "1997-10-05",
+            to: "2016-07-01",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "ADS-10",
-            "from": "1987-12-27"
-          }
-        ]
+            channel_genre: "Ten Network",
+            channel_name: "Prime Television",
+            from: "2016-07-01",
+            to: "2016-06-02",
+          },
+        ],
+        state: "NSW",
       },
-      "SAS": {
-        "market": "Metro - Adelaide",
-        "original_market": "Adelaide",
-        "coverage": "Metro",
-        "state": "SA",
-        "affiliation": "Seven",
-        "spans": [
+      AMV: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - NSW (Southern)",
+        note: "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
+        original_market: "Albury",
+        spans: [
           {
-            "channel_genre": "0–10 Network",
-            "channel_name": "SAS-10",
-            "from": "1965-07-26",
-            "to": "1987-12-27"
+            channel_genre: "Independent",
+            channel_name: "AMV-4",
+            from: "1964-09-07",
+            to: "1971",
           },
           {
-            "channel_genre": "Seven Network",
-            "channel_name": "SAS-7",
-            "from": "1987-12-27"
-          }
-        ]
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "RVN-AMV",
+            from: "1971",
+            to: "1992",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Prime Television",
+            from: "1992",
+            to: "2011-01-16",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Prime7",
+            from: "2011-01-16",
+            to: "2022",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "2022",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "NSW",
       },
-      "ATV": {
-        "market": "Metro - Melbourne",
-        "original_market": "Melbourne",
-        "coverage": "Metro",
-        "state": "VIC",
-        "affiliation": "Ten",
-        "spans": [
+      ATN: {
+        affiliation: "Seven",
+        coverage: "Metro",
+        market: "Metro - Sydney",
+        note: "Intermediate 1980s branding omitted pending corroboration.",
+        original_market: "Sydney",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "ATV-0",
-            "from": "1964-08-01",
-            "to": "1965"
+            channel_genre: "Independent",
+            channel_name: "ATN-7",
+            from: "1956-12-02",
+            to: "1963",
           },
           {
-            "channel_genre": "0–10 Network",
-            "channel_name": "ATV-0",
-            "from": "1965",
-            "to": "1980",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Australian Television Network",
+            channel_name: "ATN-7",
+            from: "1963",
+            to: "1970",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "ATV-10",
-            "from": "1980",
-            "to": "2018",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Network 7",
+            channel_name: "ATN-7",
+            from: "1970",
+            to: "1991",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2018",
-            "approximate": true
-          }
-        ]
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "1991",
+          },
+        ],
+        state: "NSW",
       },
-      "TEN": {
-        "market": "Metro - Sydney",
-        "original_market": "Sydney",
-        "coverage": "Metro",
-        "state": "NSW",
-        "affiliation": "Ten",
-        "spans": [
+      ATV: {
+        affiliation: "Ten",
+        coverage: "Metro",
+        market: "Metro - Melbourne",
+        original_market: "Melbourne",
+        spans: [
           {
-            "channel_genre": "0–10 Network",
-            "channel_name": "TEN-10",
-            "from": "1965-04-05",
-            "to": "1980"
+            channel_genre: "Independent",
+            channel_name: "ATV-0",
+            from: "1964-08-01",
+            to: "1965",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "Ten",
-            "from": "1980",
-            "to": "2018",
-            "approximate": true
+            approximate: true,
+            channel_genre: "0–10 Network",
+            channel_name: "ATV-0",
+            from: "1965",
+            to: "1980",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2018",
-            "approximate": true
-          }
-        ]
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "ATV-10",
+            from: "1980",
+            to: "2018",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2018",
+          },
+        ],
+        state: "VIC",
       },
-      "TVQ": {
-        "market": "Metro - Brisbane",
-        "original_market": "Brisbane",
-        "coverage": "Metro",
-        "state": "QLD",
-        "affiliation": "Ten",
-        "note": "Earlier 0–10 affiliation transition unresolved.",
-        "spans": [
+      BCV: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - Victoria",
+        original_market: "Bendigo",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "TVQ-0",
-            "from": "1965-07-01",
-            "to": "1988"
+            channel_genre: "Independent",
+            channel_name: "BCV-8",
+            from: "1961-12-23",
+            to: "1992-01-01",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "TVQ-10",
-            "from": "1988",
-            "to": "2018",
-            "approximate": true
+            channel_genre: "Network Ten",
+            channel_name: "Southern Cross Network",
+            from: "1992-01-01",
+            to: "2002",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2018",
-            "approximate": true
-          }
-        ]
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "Southern Cross Ten",
+            from: "2002",
+            to: "2016-07-01",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "2016-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2021-07-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2021-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2025-03-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2025-03-01",
+            owner: "Network 10",
+          },
+        ],
+        state: "VIC",
       },
-      "NEW": {
-        "market": "Metro - Perth",
-        "original_market": "Perth",
-        "coverage": "Metro",
-        "state": "WA",
-        "affiliation": "Ten",
-        "spans": [
+      BKN: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - NSW (Broken Hill)",
+        note: "Intermediate regional branding and affiliation not yet resolved; 2025 denotes ownership transfer, not start of Seven programming.",
+        original_market: "Broken Hill",
+        spans: [
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "NEW-10",
-            "from": "1988-05-20",
-            "to": "2018"
+            channel_genre: "Independent",
+            channel_name: "BKN-7",
+            from: "1968-08-16",
+            to: "2025-07-01",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2018",
-            "approximate": true
-          }
-        ]
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "2025-07-01",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "NSW",
       },
-      "CBN": {
-        "market": "Regional - NSW (Southern)",
-        "original_market": "Orange",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Seven",
-        "note": "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
-        "spans": [
+      BTQ: {
+        affiliation: "Seven",
+        coverage: "Metro",
+        market: "Metro - Brisbane",
+        note: "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
+        original_market: "Brisbane",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "CBN-8",
-            "from": "1962-03-17",
-            "to": "1973"
+            channel_genre: "Independent / mixed programming",
+            channel_name: "BTQ-7",
+            from: "1959-11-01",
           },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Midstate Television",
-            "from": "1973",
-            "to": "1988",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Prime Television",
-            "from": "1988",
-            "to": "1989-12-31",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime Television",
-            "from": "1989-12-31",
-            "to": "2011-01-16"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime7",
-            "from": "2011-01-16",
-            "to": "2022"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "2022",
-            "approximate": true,
-            "owner": "Seven West Media"
-          }
-        ]
+        ],
+        state: "QLD",
       },
-      "CWN": {
-        "market": "Regional - NSW (Southern)",
-        "original_market": "Dubbo",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Seven",
-        "note": "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
-        "spans": [
+      BTV: {
+        affiliation: "None",
+        coverage: "Regional",
+        market: "Regional - Victoria",
+        original_market: "Ballarat & Western Victoria",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "CWN-6",
-            "from": "1965-12-01",
-            "to": "1973"
+            channel_genre: "Independent",
+            channel_name: "BTV-6",
+            from: "1962-04-27",
+            to: "1990",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "Midstate Television",
-            "from": "1973",
-            "to": "1988",
-            "approximate": true
+            channel_genre: "VIC Television",
+            channel_name: "VIC Television",
+            from: "1990",
+            owner: "ENT Ltd",
+            to: "1992-01-01",
           },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Prime Television",
-            "from": "1988",
-            "to": "1989-12-31",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime Television",
-            "from": "1989-12-31",
-            "to": "2011-01-16"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime7",
-            "from": "2011-01-16",
-            "to": "2022"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "2022",
-            "approximate": true,
-            "owner": "Seven West Media"
-          }
-        ]
+        ],
+        state: "VIC",
       },
-      "RVN": {
-        "market": "Regional - NSW (Southern)",
-        "original_market": "Wagga Wagga",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Seven",
-        "note": "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
-        "spans": [
+      BTW: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - WA",
+        note: "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
+        original_market: "Bunbury",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "RVN-2",
-            "from": "1964-06-19",
-            "to": "1971"
+            channel_genre: "Independent",
+            channel_name: "BTW-3",
+            from: "1967-03-10",
+            to: "1980",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "RVN-AMV",
-            "from": "1971",
-            "to": "1989-12-31",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Mixed commercial programming",
+            channel_name: "Golden West Network",
+            from: "1980",
+            to: "1999",
           },
           {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime Television",
-            "from": "1989-12-31",
-            "to": "2011-01-16"
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Golden West Network",
+            from: "1999",
+            to: "2011",
           },
           {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime7",
-            "from": "2011-01-16",
-            "to": "2022"
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "GWN7",
+            from: "2011",
+            to: "2022",
           },
           {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "2022",
-            "approximate": true,
-            "owner": "Seven West Media"
-          }
-        ]
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven Regional WA",
+            from: "2022",
+          },
+        ],
+        state: "WA",
       },
-      "AMV": {
-        "market": "Regional - NSW (Southern)",
-        "original_market": "Albury",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Seven",
-        "note": "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
-        "spans": [
+      CBN: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - NSW (Southern)",
+        note: "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
+        original_market: "Orange",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "AMV-4",
-            "from": "1964-09-07",
-            "to": "1971"
+            channel_genre: "Independent",
+            channel_name: "CBN-8",
+            from: "1962-03-17",
+            to: "1973",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "RVN-AMV",
-            "from": "1971",
-            "to": "1992",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Midstate Television",
+            from: "1973",
+            to: "1988",
           },
           {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime Television",
-            "from": "1992",
-            "to": "2011-01-16",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Prime Television",
+            from: "1988",
+            to: "1989-12-31",
           },
           {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime7",
-            "from": "2011-01-16",
-            "to": "2022"
+            channel_genre: "Seven Network",
+            channel_name: "Prime Television",
+            from: "1989-12-31",
+            to: "2011-01-16",
           },
           {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "2022",
-            "approximate": true,
-            "owner": "Seven West Media"
-          }
-        ]
+            channel_genre: "Seven Network",
+            channel_name: "Prime7",
+            from: "2011-01-16",
+            to: "2022",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "2022",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "NSW",
       },
-      "NEN": {
-        "market": "Regional - NSW (Northern)",
-        "original_market": "Tamworth",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Seven",
-        "note": "Launch date follows Television.AU; alternative September 1965 date appears in secondary chronology. Intermediate branding dates approximate.",
-        "spans": [
+      CDT: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Remote - Central and Eastern Australia",
+        note: "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
+        original_market: "Remote - Central and Eastern Australia",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "NEN-9",
-            "from": "1965-04-10",
-            "to": "1971"
+            approximate: true,
+            channel_genre: "Network 10",
+            channel_name: "Central Digital Television",
+            from: "2010",
           },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "NEN/ECN",
-            "from": "1971",
-            "to": "1975",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Great Eastland Television",
-            "channel_name": "NEN/ECN",
-            "from": "1975",
-            "to": "1984",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Great Eastland Television",
-            "channel_name": "9-8 Television",
-            "from": "1984",
-            "to": "1987",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "9-8 Television",
-            "from": "1987",
-            "to": "1989",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Prime Television",
-            "from": "1989",
-            "to": "1991-12-31",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime Television",
-            "from": "1991-12-31",
-            "to": "2011-01-16"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime7",
-            "from": "2011-01-16",
-            "to": "2022"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "2022",
-            "approximate": true,
-            "owner": "Seven West Media"
-          }
-        ]
+        ],
+        state: "Remote",
       },
-      "ECN": {
-        "market": "Regional - NSW (Northern)",
-        "original_market": "Taree",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Seven",
-        "note": "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
-        "spans": [
+      CTC: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - NSW (Southern)",
+        original_market: "Canberra",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "ECN-8",
-            "from": "1966-05-27",
-            "to": "1971"
+            channel_genre: "Independent",
+            channel_name: "CTC-7",
+            from: "1962-06-02",
+            to: "1989-03-31",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "NEN/ECN",
-            "from": "1971",
-            "to": "1975",
-            "approximate": true
+            channel_genre: "Network Ten",
+            channel_name: "Capital Television",
+            from: "1989-03-31",
+            to: "2002",
           },
           {
-            "channel_genre": "Great Eastland Television",
-            "channel_name": "NEN/ECN",
-            "from": "1975",
-            "to": "1984",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "Southern Cross Ten",
+            from: "2002",
+            to: "2016-07-01",
           },
           {
-            "channel_genre": "Great Eastland Television",
-            "channel_name": "9-8 Television",
-            "from": "1984",
-            "to": "1987",
-            "approximate": true
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "2016-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2021-07-01",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "9-8 Television",
-            "from": "1987",
-            "to": "1989",
-            "approximate": true
-          }
-        ]
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2021-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2025-03-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2025-03-01",
+            owner: "Network 10",
+          },
+        ],
+        state: "ACT",
       },
-      "NBN": {
-        "market": "Regional - NSW (Northern)",
-        "original_market": "Newcastle",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Nine",
-        "spans": [
+      CWN: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - NSW (Southern)",
+        note: "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
+        original_market: "Dubbo",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "NBN-3",
-            "from": "1962-03-04",
-            "to": "1991-12-31"
+            channel_genre: "Independent",
+            channel_name: "CWN-6",
+            from: "1965-12-01",
+            to: "1973",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "NBN Television",
-            "from": "1991-12-31",
-            "to": "2007"
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Midstate Television",
+            from: "1973",
+            to: "1988",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "NBN Television",
-            "from": "2007",
-            "to": "2016",
-            "approximate": true,
-            "owner": "Nine Entertainment"
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Prime Television",
+            from: "1988",
+            to: "1989-12-31",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "2016",
-            "to": "2026-06-02",
-            "approximate": true,
-            "owner": "Nine Entertainment"
+            channel_genre: "Seven Network",
+            channel_name: "Prime Television",
+            from: "1989-12-31",
+            to: "2011-01-16",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "2026-06-02",
-            "owner": "WIN Network"
-          }
-        ]
+            channel_genre: "Seven Network",
+            channel_name: "Prime7",
+            from: "2011-01-16",
+            to: "2022",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "2022",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "NSW",
       },
-      "NRN": {
-        "market": "Regional - NSW (Northern)",
-        "original_market": "Coffs Harbour",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Ten",
-        "note": "Early combined branding dates approximate; NRN launch date differs across secondary chronologies.",
-        "spans": [
+      DDQ: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - Queensland",
+        original_market: "Toowoomba",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "NRN-11",
-            "from": "1965-01-23",
-            "to": "1971"
+            channel_genre: "Independent",
+            channel_name: "DDQ-10",
+            from: "1962-07-13",
+            to: "1989",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "Northern Rivers Television",
-            "from": "1971",
-            "to": "1991-12-31",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Star Television",
+            from: "1989",
+            to: "1990-12-31",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "NRTV",
-            "from": "1991-12-31",
-            "to": "1994"
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "1990-12-31",
+            to: "2016-07-01",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "Ten Northern NSW",
-            "from": "1994",
-            "to": "2002",
-            "approximate": true
+            channel_genre: "Network 10",
+            channel_name: "WIN Television",
+            from: "2016-07-01",
+            to: "2021-07-01",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "Southern Cross Ten",
-            "from": "2002",
-            "to": "2016-07-01",
-            "approximate": true
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "2021-07-01",
           },
-          {
-            "channel_genre": "Network Ten",
-            "channel_name": "Ten",
-            "from": "2016-07-01",
-            "to": "2017-09-01"
-          },
-          {
-            "channel_genre": "WIN Television",
-            "channel_name": "WIN Television (Ten)",
-            "from": "2017-09-01",
-            "to": "2025-05-01",
-            "owner": "WIN Network"
-          },
-          {
-            "channel_genre": "Network Ten",
-            "channel_name": "10",
-            "from": "2025-05-01",
-            "owner": "Network Ten"
-          }
-        ]
+        ],
+        state: "QLD",
       },
-      "RTN": {
-        "market": "Regional - NSW (Northern)",
-        "original_market": "Lismore",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Ten",
-        "note": "Early combined branding dates approximate; NRN launch date differs across secondary chronologies.",
-        "spans": [
+      DTD: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - NT (Darwin)",
+        note: "",
+        original_market: "Darwin",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "RTN-8",
-            "from": "1962-05-12",
-            "to": "1971"
+            channel_genre: "Network 10",
+            channel_name: "Ten",
+            from: "2008-04-28",
+            to: "2025-07-01",
+            owner: "Nine Entertainment / Southern Cross Austereo",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "Northern Rivers Television",
-            "from": "1971",
-            "to": "1991-12-31",
-            "approximate": true
+            channel_genre: "Network 10",
+            channel_name: "Ten",
+            from: "2025-07-01",
+            owner: "Nine Entertainment / Seven Media Group",
           },
-        ]
+        ],
+        state: "NT",
       },
-      "WIN": {
-        "market": "Regional - NSW (Southern)",
-        "original_market": "Wollongong",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Nine",
-        "spans": [
+      ECN: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - NSW (Northern)",
+        note: "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
+        original_market: "Taree",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "WIN-4",
-            "from": "1962-03-18",
-            "to": "1989-03-31"
+            channel_genre: "Independent",
+            channel_name: "ECN-8",
+            from: "1966-05-27",
+            to: "1971",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "1989-03-31",
-            "to": "2016-07-01"
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "NEN/ECN",
+            from: "1971",
+            to: "1975",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "WIN Television",
-            "from": "2016-07-01",
-            "to": "2021-07-01"
+            approximate: true,
+            channel_genre: "Great Eastland Television",
+            channel_name: "NEN/ECN",
+            from: "1975",
+            to: "1984",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "2021-07-01"
-          }
-        ]
+            approximate: true,
+            channel_genre: "Great Eastland Television",
+            channel_name: "9-8 Television",
+            from: "1984",
+            to: "1987",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "9-8 Television",
+            from: "1987",
+            to: "1989",
+          },
+        ],
+        state: "NSW",
       },
-      "CTC": {
-        "market": "Regional - NSW (Southern)",
-        "original_market": "Canberra",
-        "coverage": "Regional",
-        "state": "ACT",
-        "affiliation": "Ten",
-        "spans": [
+      FNQ: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - Queensland",
+        original_market: "Cairns",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "CTC-7",
-            "from": "1962-06-02",
-            "to": "1989-03-31"
+            channel_genre: "Independent",
+            channel_name: "FNQ-10",
+            from: "1966-09-07",
+            to: "1980",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "Capital Television",
-            "from": "1989-03-31",
-            "to": "2002"
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "North Queensland Television",
+            from: "1980",
+            to: "1989",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "Southern Cross Ten",
-            "from": "2002",
-            "to": "2016-07-01",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "QTV",
+            from: "1989",
+            to: "1990-12-31",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "2016-07-01",
-            "to": "2021-07-01",
-            "owner": "Southern Cross Austereo"
+            channel_genre: "Network Ten",
+            channel_name: "QTV",
+            from: "1990-12-31",
+            to: "2002",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2021-07-01",
-            "to": "2025-03-01",
-            "owner": "Southern Cross Austereo"
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "Southern Cross Ten",
+            from: "2002",
+            to: "2016-07-01",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2025-03-01",
-            "owner": "Network 10"
-          }
-        ]
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "2016-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2021-07-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2021-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2025-03-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2025-03-01",
+            owner: "Network 10",
+          },
+        ],
+        state: "QLD",
       },
-      "BTV": {
-        "market": "Regional - Victoria",
-        "original_market": "Ballarat & Western Victoria",
-        "coverage": "Regional",
-        "state": "VIC",
-        "affiliation": "None",
-        "spans": [
+      GLV: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - Victoria",
+        original_market: "Gippsland",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "BTV-6",
-            "from": "1962-04-27",
-            "to": "1990"
+            channel_genre: "Independent",
+            channel_name: "GLV-10",
+            from: "1961-12-09",
+            to: "1980",
           },
           {
-            "channel_genre": "VIC Television",
-            "channel_name": "VIC Television",
-            "from": "1990",
-            "to": "1992-01-01",
-            "owner": "ENT Ltd"
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "GLV-8",
+            from: "1980",
+            to: "1992-01-01",
           },
-        ]
+          {
+            channel_genre: "Network Ten",
+            channel_name: "Southern Cross Network",
+            from: "1992-01-01",
+            to: "2002",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "Southern Cross Ten",
+            from: "2002",
+            to: "2016-07-01",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "2016-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2021-07-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2021-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2025-03-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2025-03-01",
+            owner: "Network 10",
+          },
+        ],
+        state: "VIC",
       },
-      "GMV": {
-        "market": "Regional - Victoria",
-        "original_market": "Shepparton & Goulburn Valley",
-        "coverage": "Regional",
-        "state": "VIC",
-        "affiliation": "None",
-        "spans": [
+      GMV: {
+        affiliation: "None",
+        coverage: "Regional",
+        market: "Regional - Victoria",
+        original_market: "Shepparton & Goulburn Valley",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "GMV-6",
-            "from": "1961-12-23",
-            "to": "1990"
+            channel_genre: "Independent",
+            channel_name: "GMV-6",
+            from: "1961-12-23",
+            to: "1990",
           },
           {
-            "channel_genre": "VIC Television",
-            "channel_name": "VIC Television",
-            "from": "1990",
-            "to": "1992-01-01",
-            "owner": "ENT Ltd"
+            channel_genre: "VIC Television",
+            channel_name: "VIC Television",
+            from: "1990",
+            owner: "ENT Ltd",
+            to: "1992-01-01",
           },
-        ]
+        ],
+        state: "VIC",
+      },
+      GSW: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - WA",
+        note: "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
+        original_market: "Albany",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "GSW-9",
+            from: "1974-08-29",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Mixed commercial programming",
+            channel_name: "Golden West Network",
+            from: "1980",
+            to: "1999",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Golden West Network",
+            from: "1999",
+            to: "2011",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "GWN7",
+            from: "2011",
+            to: "2022",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven Regional WA",
+            from: "2022",
+          },
+        ],
+        state: "WA",
+      },
+      GTS: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - SA (Port Pirie)",
+        note: "Intermediate regional branding and affiliation not yet resolved; 2025 denotes ownership transfer, not start of Seven programming.",
+        original_market: "Port Pirie",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "GTS-4",
+            from: "1968-03-01",
+            to: "2025-07-01",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "2025-07-01",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "SA",
+      },
+      GTV: {
+        affiliation: "Nine",
+        coverage: "Metro",
+        market: "Metro - Melbourne",
+        original_market: "Melbourne",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "GTV-9",
+            from: "1957-01-19",
+            to: "1962-07-01",
+          },
+          {
+            channel_genre: "National Television Network",
+            channel_name: "GTV-9",
+            from: "1962-07-01",
+            to: "1967",
+          },
+          {
+            approximate: true,
+            channel_genre: "National Nine Network",
+            channel_name: "GTV-9",
+            from: "1967",
+            to: "1988",
+          },
+          {
+            approximate: true,
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "1988",
+          },
+        ],
+        state: "VIC",
+      },
+      GTW: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - WA",
+        note: "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
+        original_market: "Geraldton",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "GTW-11",
+            from: "1977-01-21",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Mixed commercial programming",
+            channel_name: "Golden West Network",
+            from: "1980",
+            to: "1999",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Golden West Network",
+            from: "1999",
+            to: "2011",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "GWN7",
+            from: "2011",
+            to: "2022",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven Regional WA",
+            from: "2022",
+          },
+        ],
+        state: "WA",
+      },
+      HSV: {
+        affiliation: "Seven",
+        coverage: "Metro",
+        market: "Melbourne",
+        original_market: "Melbourne",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "HSV-7",
+            from: "1956-11-04",
+            to: "1963",
+          },
+          {
+            approximate: true,
+            channel_genre: "Australian Television Network",
+            channel_name: "HSV-7",
+            from: "1963",
+            to: "1970",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network 7",
+            channel_name: "HSV-7",
+            from: "1970",
+            to: "1991",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "1991",
+          },
+        ],
+        state: "VIC",
+      },
+      IDQ: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - Queensland (Mount Isa)",
+        note: "",
+        original_market: "Mount Isa",
+        spans: [
+          {
+            channel_genre: "Network Ten",
+            channel_name: "Ten",
+            from: "2011-05-02",
+          },
+        ],
+        state: "QLD",
+      },
+      IMP: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Remote - Central and Eastern Australia",
+        note: "Initial transmissions preceded formal opening; independent Indigenous-owned broadcaster.",
+        original_market: "Remote central and eastern Australia",
+        spans: [
+          {
+            channel_genre: "Mixed commercial programming",
+            channel_name: "Imparja Television",
+            from: "1988-01-02",
+            to: "2008",
+          },
+          {
+            approximate: true,
+            channel_genre: "Nine Network",
+            channel_name: "Imparja Television",
+            from: "2008",
+          },
+        ],
+        state: "Remote",
+      },
+      ITQ: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - Queensland (Mount Isa)",
+        note: "",
+        original_market: "Mount Isa",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "ITQ-8",
+            from: "1971-09-11",
+            to: "1999-02-01",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven Central",
+            from: "1999-02-01",
+            to: "2001-07-01",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Southern Cross Central",
+            from: "2001-07-01",
+            to: "2025-07-01",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "2025-07-01",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "QLD",
+      },
+      MDV: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - Victoria (Mildura)",
+        note: "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
+        original_market: "Mildura",
+        spans: [
+          {
+            approximate: true,
+            channel_genre: "Network 10",
+            channel_name: "Mildura Digital Television",
+            from: "2006",
+            to: "2024-07-01",
+          },
+        ],
+        state: "VIC",
+      },
+      MTN: {
+        affiliation: "Independent",
+        coverage: "Regional",
+        market: "Regional - NSW (Griffith)",
+        note: "Launch verified; intervening branding and affiliation unresolved. Original entry is launch evidence only.",
+        original_market: "Griffith",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "MTN-9",
+            from: "1965-12-15",
+            to: "1973",
+          },
+          {
+            channel_genre: "Television 6-8-9",
+            channel_name: "MTN-9",
+            from: "1973",
+            to: "1981-03-01",
+          },
+          {
+            channel_genre: "Mid State Television",
+            channel_name: "Mid State Television",
+            from: "1981-03-01",
+            to: "1988-11-01",
+          },
+          {
+            channel_genre: "Prime Television",
+            channel_name: "Prime Television",
+            from: "1988-11-01",
+            to: "1989-12-31",
+          },
+          {
+            channel_genre: "Seven Network / Nine Network",
+            channel_name: "MTN Television",
+            from: "1989-12-31",
+            to: "1997-10-05",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "MTN Television",
+            from: "1997-10-05",
+            to: "1998-07-06",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "1998-07-06",
+          },
+        ],
+        state: "NSW",
+      },
+      MVQ: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - Queensland",
+        note: "Pre-aggregation branding date approximate.",
+        original_market: "Mackay",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "MVQ-6",
+            from: "1968-08-09",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Sunshine Television Network",
+            from: "1980",
+            to: "1990-12-31",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Sunshine Television",
+            from: "1990-12-31",
+            to: "1995",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven Queensland",
+            from: "1995",
+          },
+        ],
+        state: "QLD",
+      },
+      NBN: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - NSW (Northern)",
+        original_market: "Newcastle",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "NBN-3",
+            from: "1962-03-04",
+            to: "1991-12-31",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "NBN Television",
+            from: "1991-12-31",
+            to: "2007",
+          },
+          {
+            approximate: true,
+            channel_genre: "Nine Network",
+            channel_name: "NBN Television",
+            from: "2007",
+            owner: "Nine Entertainment",
+            to: "2016",
+          },
+          {
+            approximate: true,
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "2016",
+            owner: "Nine Entertainment",
+            to: "2026-06-02",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "2026-06-02",
+            owner: "WIN Network",
+          },
+        ],
+        state: "NSW",
+      },
+      NEN: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - NSW (Northern)",
+        note: "Launch date follows Television.AU; alternative September 1965 date appears in secondary chronology. Intermediate branding dates approximate.",
+        original_market: "Tamworth",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "NEN-9",
+            from: "1965-04-10",
+            to: "1971",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "NEN/ECN",
+            from: "1971",
+            to: "1975",
+          },
+          {
+            approximate: true,
+            channel_genre: "Great Eastland Television",
+            channel_name: "NEN/ECN",
+            from: "1975",
+            to: "1984",
+          },
+          {
+            approximate: true,
+            channel_genre: "Great Eastland Television",
+            channel_name: "9-8 Television",
+            from: "1984",
+            to: "1987",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "9-8 Television",
+            from: "1987",
+            to: "1989",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Prime Television",
+            from: "1989",
+            to: "1991-12-31",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Prime Television",
+            from: "1991-12-31",
+            to: "2011-01-16",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Prime7",
+            from: "2011-01-16",
+            to: "2022",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "2022",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "NSW",
+      },
+      NEW: {
+        affiliation: "Ten",
+        coverage: "Metro",
+        market: "Metro - Perth",
+        original_market: "Perth",
+        spans: [
+          {
+            channel_genre: "Network Ten",
+            channel_name: "NEW-10",
+            from: "1988-05-20",
+            to: "2018",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2018",
+          },
+        ],
+        state: "WA",
+      },
+      NRN: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - NSW (Northern)",
+        note: "Early combined branding dates approximate; NRN launch date differs across secondary chronologies.",
+        original_market: "Coffs Harbour",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "NRN-11",
+            from: "1965-01-23",
+            to: "1971",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Northern Rivers Television",
+            from: "1971",
+            to: "1991-12-31",
+          },
+          {
+            channel_genre: "Network Ten",
+            channel_name: "NRTV",
+            from: "1991-12-31",
+            to: "1994",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "Ten Northern NSW",
+            from: "1994",
+            to: "2002",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "Southern Cross Ten",
+            from: "2002",
+            to: "2016-07-01",
+          },
+          {
+            channel_genre: "Network Ten",
+            channel_name: "Ten",
+            from: "2016-07-01",
+            to: "2017-09-01",
+          },
+          {
+            channel_genre: "WIN Television",
+            channel_name: "WIN Television (Ten)",
+            from: "2017-09-01",
+            owner: "WIN Network",
+            to: "2025-05-01",
+          },
+          {
+            channel_genre: "Network Ten",
+            channel_name: "10",
+            from: "2025-05-01",
+            owner: "Network Ten",
+          },
+        ],
+        state: "NSW",
+      },
+      NTD: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - NT (Darwin)",
+        note: "Early Nine affiliation date unresolved; 2003 is ownership-era boundary.",
+        original_market: "Darwin",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "NTD-8",
+            from: "1971-11-11",
+            to: "1998",
+          },
+          {
+            channel_genre: "Nine Network / Network Ten",
+            channel_name: "Eight Darwin (Nine/Ten)",
+            from: "1998",
+            owner: "Nine Network",
+            to: "2003-01-01",
+          },
+          {
+            channel_genre: "Nine Network / Network Ten",
+            channel_name: "Nine Darwin (Nine/Ten)",
+            from: "2003-01-01",
+            owner: "Nine Network",
+            to: "2005",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "Nine Darwin",
+            from: "2005",
+            owner: "Nine Network",
+            to: "2026-06-02",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "Nine Darwin",
+            from: "2026-06-02",
+            owner: "WIN Network",
+          },
+        ],
+        state: "NT",
+      },
+      NWS: {
+        affiliation: "Nine",
+        coverage: "Metro",
+        market: "Metro - Adelaide",
+        note: "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
+        original_market: "Adelaide",
+        spans: [
+          {
+            channel_genre: "Independent / mixed programming",
+            channel_name: "NWS-9",
+            from: "1959-09-05",
+          },
+        ],
+        state: "SA",
+      },
+      QQQ: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Remote - Central and Eastern Australia",
+        note: "Intermediate branding transitions unresolved.",
+        original_market: "Remote central and eastern Australia",
+        spans: [
+          {
+            approximate: true,
+            channel_genre: "Mixed commercial programming",
+            channel_name: "QSTV",
+            from: "1988",
+            to: "2008",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Southern Cross Central",
+            from: "2008",
+            to: "2025-07-01",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven Central",
+            from: "2025-07-01",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "Remote",
+      },
+      QTQ: {
+        affiliation: "Nine",
+        coverage: "Metro",
+        market: "Metro - Brisbane",
+        note: "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
+        original_market: "Brisbane",
+        spans: [
+          {
+            channel_genre: "Independent / mixed programming",
+            channel_name: "QTQ-9",
+            from: "1959-08-16",
+          },
+        ],
+        state: "QLD",
+      },
+      RTN: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - NSW (Northern)",
+        note: "Early combined branding dates approximate; NRN launch date differs across secondary chronologies.",
+        original_market: "Lismore",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "RTN-8",
+            from: "1962-05-12",
+            to: "1971",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Northern Rivers Television",
+            from: "1971",
+            to: "1991-12-31",
+          },
+        ],
+        state: "NSW",
+      },
+      RTQ: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - Queensland",
+        original_market: "Rockhampton",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "RTQ-7",
+            from: "1963-09-07",
+            to: "1989",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Star Television",
+            from: "1989",
+            to: "1990-12-31",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "1990-12-31",
+            to: "2016-07-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "WIN Television",
+            from: "2016-07-01",
+            to: "2021-07-01",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "2021-07-01",
+          },
+        ],
+        state: "QLD",
+      },
+      RTS: {
+        affiliation: "Independent",
+        coverage: "Regional",
+        market: "Riverland",
+        note: "Launch verified; intervening branding and affiliation unresolved. Original entry is launch evidence only.",
+        original_market: "Riverland",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "RTS-5A",
+            from: "1976-11-26",
+          },
+        ],
+        state: "SA",
+      },
+      RVN: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - NSW (Southern)",
+        note: "Successor branding is tracked across the original market, not proof of a surviving separate licence.",
+        original_market: "Wagga Wagga",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "RVN-2",
+            from: "1964-06-19",
+            to: "1971",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "RVN-AMV",
+            from: "1971",
+            to: "1989-12-31",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Prime Television",
+            from: "1989-12-31",
+            to: "2011-01-16",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Prime7",
+            from: "2011-01-16",
+            to: "2022",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "2022",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "NSW",
+      },
+      SAS: {
+        affiliation: "Seven",
+        coverage: "Metro",
+        market: "Metro - Adelaide",
+        original_market: "Adelaide",
+        spans: [
+          {
+            channel_genre: "0–10 Network",
+            channel_name: "SAS-10",
+            from: "1965-07-26",
+            to: "1987-12-27",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "SAS-7",
+            from: "1987-12-27",
+          },
+        ],
+        state: "SA",
+      },
+      SBS: {
+        affiliation: "SBS",
+        coverage: "National",
+        market: "National",
+        original_market: "National",
+        spans: [
+          {
+            channel_genre: "SBS",
+            channel_name: "Channel 0/28",
+            from: "1980-10-24",
+            to: "1983-10-14",
+          },
+          {
+            channel_genre: "SBS",
+            channel_name: "Network 0–28",
+            from: "1983-10-14",
+            to: "1986",
+          },
+          {
+            channel_genre: "SBS",
+            channel_name: "SBS Television",
+            from: "1986",
+          },
+        ],
+        state: "National",
+      },
+      SDQ: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - Queensland",
+        original_market: "Warwick",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "SDQ-4",
+            from: "1966-02-26",
+            to: "1989",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Star Television",
+            from: "1989",
+            to: "1990-12-31",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "1990-12-31",
+            to: "2016-07-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "WIN Television",
+            from: "2016-07-01",
+            to: "2021-07-01",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "2021-07-01",
+          },
+        ],
+        state: "QLD",
+      },
+      SES: {
+        affiliation: "Independent",
+        coverage: "Regional",
+        market: "Regional - SA (Mount Gambier)",
+        note: "Launch verified; intervening branding and affiliation unresolved. Original entry is launch evidence only.",
+        original_market: "Mount Gambier",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "SES-8",
+            from: "1966-03-25",
+          },
+        ],
+        state: "SA",
+      },
+      STQ: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - Queensland",
+        note: "Aggregated successor to WBQ/SEQ and MVQ; not an additional original independent service.",
+        original_market: "Regional Queensland",
+        spans: [
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Sunshine Television",
+            from: "1990-12-31",
+            to: "1995",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven Queensland",
+            from: "1995",
+          },
+        ],
+        state: "QLD",
+      },
+      STV: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - Victoria (Mildura)",
+        note: "Intermediate dates approximate; local primary service history only.",
+        original_market: "Mildura",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "STV-8",
+            from: "1965-11-27",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "VIC TV",
+            from: "1980",
+            to: "1994",
+          },
+          {
+            approximate: true,
+            channel_genre: "Mixed commercial programming",
+            channel_name: "WIN Television",
+            from: "1994",
+            to: "1997",
+          },
+          {
+            approximate: true,
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "1997",
+            to: "2016-07-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "WIN Television",
+            from: "2016-07-01",
+            to: "2021-07-01",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "2021-07-01",
+          },
+        ],
+        state: "VIC",
+      },
+      STW: {
+        affiliation: "Nine",
+        coverage: "Metro",
+        market: "Metro - Perth",
+        note: "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
+        original_market: "Perth",
+        spans: [
+          {
+            channel_genre: "Independent / mixed programming",
+            channel_name: "STW-9",
+            from: "1965-06-12",
+          },
+        ],
+        state: "WA",
+      },
+      TCN: {
+        affiliation: "Nine",
+        coverage: "Metro",
+        market: "Metro - Sydney",
+        note: "Early alliance chronology and branding transition dates require additional archival confirmation.",
+        original_market: "Sydney",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "TCN-9",
+            from: "1956-09-16",
+            to: "1962-07-01",
+          },
+          {
+            channel_genre: "National Television Network",
+            channel_name: "TCN-9",
+            from: "1962-07-01",
+            to: "1967",
+          },
+          {
+            approximate: true,
+            channel_genre: "National Nine Network",
+            channel_name: "TCN-9",
+            from: "1967",
+            to: "1988",
+          },
+          {
+            approximate: true,
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "1988",
+          },
+        ],
+        state: "NSW",
+      },
+      TDT: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - Tasmania",
+        note: "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
+        original_market: "Regional - Tasmania",
+        spans: [
+          {
+            approximate: true,
+            channel_genre: "Network 10",
+            channel_name: "Tasmanian Digital Television",
+            from: "2003",
+          },
+        ],
+        state: "TAS",
+      },
+      TEN: {
+        affiliation: "Ten",
+        coverage: "Metro",
+        market: "Metro - Sydney",
+        original_market: "Sydney",
+        spans: [
+          {
+            channel_genre: "0–10 Network",
+            channel_name: "TEN-10",
+            from: "1965-04-05",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "Ten",
+            from: "1980",
+            to: "2018",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2018",
+          },
+        ],
+        state: "NSW",
+      },
+      TND: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - NT (Darwin)",
+        note: "",
+        original_market: "Darwin",
+        spans: [
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven Darwin",
+            from: "1998-03-27",
+            to: "2005",
+          },
+          {
+            channel_genre: "Seven Network / Network Ten",
+            channel_name: "Southern Cross Darwin",
+            from: "2005",
+            to: "2008",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven Darwin",
+            from: "2008",
+          },
+        ],
+        state: "NT",
+      },
+      TNQ: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - Queensland",
+        original_market: "Townsville",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "TNQ-7",
+            from: "1962-11-01",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "North Queensland Television",
+            from: "1980",
+            to: "1989",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "QTV",
+            from: "1989",
+            to: "1990-12-31",
+          },
+          {
+            channel_genre: "Network Ten",
+            channel_name: "QTV",
+            from: "1990-12-31",
+            to: "2002",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "Southern Cross Ten",
+            from: "2002",
+            to: "2016-07-01",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "2016-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2021-07-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2021-07-01",
+            owner: "Southern Cross Austereo",
+            to: "2025-03-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2025-03-01",
+            owner: "Network 10",
+          },
+        ],
+        state: "QLD",
+      },
+      TNT: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - Tasmania",
+        original_market: "Launceston",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "TNT-9",
+            from: "1962-05-26",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Tas TV",
+            from: "1980",
+            to: "1989",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Southern Cross Network",
+            from: "1989",
+            to: "1994-04-30",
+          },
+          {
+            channel_genre: "Seven / Ten",
+            channel_name: "Southern Cross Television",
+            from: "1994-04-30",
+            to: "2003",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Southern Cross Television",
+            from: "2003",
+            to: "2018",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven Tasmania",
+            from: "2018",
+            to: "2025-07-01",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven Tasmania",
+            from: "2025-07-01",
+            owner: "Seven West Media",
+          },
+        ],
+        state: "TAS",
+      },
+      TVQ: {
+        affiliation: "Ten",
+        coverage: "Metro",
+        market: "Metro - Brisbane",
+        note: "Earlier 0–10 affiliation transition unresolved.",
+        original_market: "Brisbane",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "TVQ-0",
+            from: "1965-07-01",
+            to: "1988",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network Ten",
+            channel_name: "TVQ-10",
+            from: "1988",
+            to: "2018",
+          },
+          {
+            approximate: true,
+            channel_genre: "Network 10",
+            channel_name: "10",
+            from: "2018",
+          },
+        ],
+        state: "QLD",
+      },
+      TVT: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - Tasmania",
+        note: "Early Tas TV branding year approximate; 1994 WIN transition day unknown.",
+        original_market: "Hobart",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "TVT-6",
+            from: "1960-05-23",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Tas TV",
+            from: "1980",
+            to: "1994-04-30",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "Tas TV / WIN Television",
+            from: "1994-04-30",
+            to: "2016-07-01",
+          },
+          {
+            channel_genre: "Network 10",
+            channel_name: "WIN Television",
+            from: "2016-07-01",
+            to: "2021-07-01",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "2021-07-01",
+          },
+        ],
+        state: "TAS",
+      },
+      TVW: {
+        affiliation: "Seven",
+        coverage: "Metro",
+        market: "Metro - Perth",
+        note: "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
+        original_market: "Perth",
+        spans: [
+          {
+            channel_genre: "Independent / mixed programming",
+            channel_name: "TVW-7",
+            from: "1959-10-16",
+          },
+        ],
+        state: "WA",
+      },
+      VEW: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - WA",
+        note: "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
+        original_market: "Kalgoorlie",
+        spans: [
+          {
+            channel_genre: "Independent",
+            channel_name: "VEW-8",
+            from: "1971-06-18",
+            to: "1980",
+          },
+          {
+            approximate: true,
+            channel_genre: "Mixed commercial programming",
+            channel_name: "Golden West Network",
+            from: "1980",
+            to: "1999",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Golden West Network",
+            from: "1999",
+            to: "2011",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "GWN7",
+            from: "2011",
+            to: "2022",
+          },
+          {
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven Regional WA",
+            from: "2022",
+          },
+        ],
+        state: "WA",
       },
 
-      "VTV": {
-        "market": "Regional - Victoria",
-        "original_market": "Regional - Victoria",
-        "coverage": "Regional",
-        "state": "VIC",
-        "affiliation": "Nine",
-        "spans": [
+      VTV: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - Victoria",
+        original_market: "Regional - Victoria",
+        spans: [
           {
-            "channel_genre": "VIC Television",
-            "channel_name": "VIC Television (Nine)",
-            "from": "1992-01-01",
-            "to": "1994-10-01",
-            "owner": "ENT Ltd"
+            channel_genre: "VIC Television",
+            channel_name: "VIC Television (Nine)",
+            from: "1992-01-01",
+            owner: "ENT Ltd",
+            to: "1994-10-01",
           },
           {
-            "channel_genre": "WIN Television",
-            "channel_name": "WIN Television (Nine)",
-            "from": "1994-10-01",
-            "to": "2016-07-01",
-            "approximate": true,
-            "owner": "WIN Network"
+            approximate: true,
+            channel_genre: "WIN Television",
+            channel_name: "WIN Television (Nine)",
+            from: "1994-10-01",
+            owner: "WIN Network",
+            to: "2016-07-01",
           },
           {
-            "channel_genre": "WIN Television",
-            "channel_name": "WIN Television (Ten)",
-            "from": "2016-07-01",
-            "to": "2021-07-01"
+            channel_genre: "WIN Television",
+            channel_name: "WIN Television (Ten)",
+            from: "2016-07-01",
+            to: "2021-07-01",
           },
           {
-            "channel_genre": "WIN Television",
-            "channel_name": "WIN Television (Nine)",
-            "from": "2021-07-01"
-          }
-        ]
+            channel_genre: "WIN Television",
+            channel_name: "WIN Television (Nine)",
+            from: "2021-07-01",
+          },
+        ],
+        state: "VIC",
       },
-      "GLV": {
-        "market": "Regional - Victoria",
-        "original_market": "Gippsland",
-        "coverage": "Regional",
-        "state": "VIC",
-        "affiliation": "Ten",
-        "spans": [
+      WBQ: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - Queensland",
+        note: "Pre-aggregation branding date approximate.",
+        original_market: "Maryborough",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "GLV-10",
-            "from": "1961-12-09",
-            "to": "1980"
+            channel_genre: "Independent",
+            channel_name: "WBQ-8",
+            from: "1965-04-10",
+            to: "1980",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "GLV-8",
-            "from": "1980",
-            "to": "1992-01-01",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Independent",
+            channel_name: "Sunshine Television Network",
+            from: "1980",
+            to: "1990-12-31",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "Southern Cross Network",
-            "from": "1992-01-01",
-            "to": "2002"
+            channel_genre: "Seven Network",
+            channel_name: "Sunshine Television",
+            from: "1990-12-31",
+            to: "1995",
           },
           {
-            "channel_genre": "Network Ten",
-            "channel_name": "Southern Cross Ten",
-            "from": "2002",
-            "to": "2016-07-01",
-            "approximate": true
+            approximate: true,
+            channel_genre: "Seven Network",
+            channel_name: "Seven Queensland",
+            from: "1995",
           },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "2016-07-01",
-            "to": "2021-07-01",
-            "owner": "Southern Cross Austereo"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2021-07-01",
-            "to": "2025-03-01",
-            "owner": "Southern Cross Austereo"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2025-03-01",
-            "owner": "Network 10"
-          }
-        ]
+        ],
+        state: "QLD",
       },
-      "BCV": {
-        "market": "Regional - Victoria",
-        "original_market": "Bendigo",
-        "coverage": "Regional",
-        "state": "VIC",
-        "affiliation": "Ten",
-        "spans": [
+      WDT: {
+        affiliation: "Ten",
+        coverage: "Regional",
+        market: "Regional - WA",
+        note: "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
+        original_market: "Regional - WA",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "BCV-8",
-            "from": "1961-12-23",
-            "to": "1992-01-01"
+            approximate: true,
+            channel_genre: "Network 10",
+            channel_name: "West Digital Television",
+            from: "2011",
           },
-          {
-            "channel_genre": "Network Ten",
-            "channel_name": "Southern Cross Network",
-            "from": "1992-01-01",
-            "to": "2002"
-          },
-          {
-            "channel_genre": "Network Ten",
-            "channel_name": "Southern Cross Ten",
-            "from": "2002",
-            "to": "2016-07-01",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "2016-07-01",
-            "to": "2021-07-01",
-            "owner": "Southern Cross Austereo"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2021-07-01",
-            "to": "2025-03-01",
-            "owner": "Southern Cross Austereo"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2025-03-01",
-            "owner": "Network 10"
-          }
-        ]
+        ],
+        state: "WA",
       },
-      "DDQ": {
-        "market": "Regional - Queensland",
-        "original_market": "Toowoomba",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Nine",
-        "spans": [
+      WIN: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - NSW (Southern)",
+        original_market: "Wollongong",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "DDQ-10",
-            "from": "1962-07-13",
-            "to": "1989"
+            channel_genre: "Independent",
+            channel_name: "WIN-4",
+            from: "1962-03-18",
+            to: "1989-03-31",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "Star Television",
-            "from": "1989",
-            "to": "1990-12-31",
-            "approximate": true
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "1989-03-31",
+            to: "2016-07-01",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "1990-12-31",
-            "to": "2016-07-01"
+            channel_genre: "Network 10",
+            channel_name: "WIN Television",
+            from: "2016-07-01",
+            to: "2021-07-01",
           },
           {
-            "channel_genre": "Network 10",
-            "channel_name": "WIN Television",
-            "from": "2016-07-01",
-            "to": "2021-07-01"
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "2021-07-01",
           },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "2021-07-01"
-          }
-        ]
+        ],
+        state: "NSW",
       },
-      "SDQ": {
-        "market": "Regional - Queensland",
-        "original_market": "Warwick",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Nine",
-        "spans": [
+      WOW: {
+        affiliation: "Nine",
+        coverage: "Regional",
+        market: "Regional - WA",
+        original_market: "Regional WA",
+        spans: [
           {
-            "channel_genre": "Independent",
-            "channel_name": "SDQ-4",
-            "from": "1966-02-26",
-            "to": "1989"
+            approximate: true,
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "1999",
+            to: "2016-07-01",
           },
           {
-            "channel_genre": "Independent",
-            "channel_name": "Star Television",
-            "from": "1989",
-            "to": "1990-12-31",
-            "approximate": true
+            channel_genre: "Network 10",
+            channel_name: "WIN Television",
+            from: "2016-07-01",
+            to: "2021-07-01",
           },
           {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "1990-12-31",
-            "to": "2016-07-01"
+            channel_genre: "Nine Network",
+            channel_name: "WIN Television",
+            from: "2021-07-01",
           },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "WIN Television",
-            "from": "2016-07-01",
-            "to": "2021-07-01"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "2021-07-01"
-          }
-        ]
+        ],
+        state: "WA",
       },
-      "RTQ": {
-        "market": "Regional - Queensland",
-        "original_market": "Rockhampton",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Nine",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "RTQ-7",
-            "from": "1963-09-07",
-            "to": "1989"
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Star Television",
-            "from": "1989",
-            "to": "1990-12-31",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "1990-12-31",
-            "to": "2016-07-01"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "WIN Television",
-            "from": "2016-07-01",
-            "to": "2021-07-01"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "2021-07-01"
-          }
-        ]
-      },
-      "TNQ": {
-        "market": "Regional - Queensland",
-        "original_market": "Townsville",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Ten",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "TNQ-7",
-            "from": "1962-11-01",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "North Queensland Television",
-            "from": "1980",
-            "to": "1989",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "QTV",
-            "from": "1989",
-            "to": "1990-12-31",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Network Ten",
-            "channel_name": "QTV",
-            "from": "1990-12-31",
-            "to": "2002"
-          },
-          {
-            "channel_genre": "Network Ten",
-            "channel_name": "Southern Cross Ten",
-            "from": "2002",
-            "to": "2016-07-01",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "2016-07-01",
-            "to": "2021-07-01",
-            "owner": "Southern Cross Austereo"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2021-07-01",
-            "to": "2025-03-01",
-            "owner": "Southern Cross Austereo"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2025-03-01",
-            "owner": "Network 10"
-          }
-        ]
-      },
-      "FNQ": {
-        "market": "Regional - Queensland",
-        "original_market": "Cairns",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Ten",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "FNQ-10",
-            "from": "1966-09-07",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "North Queensland Television",
-            "from": "1980",
-            "to": "1989",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "QTV",
-            "from": "1989",
-            "to": "1990-12-31",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Network Ten",
-            "channel_name": "QTV",
-            "from": "1990-12-31",
-            "to": "2002"
-          },
-          {
-            "channel_genre": "Network Ten",
-            "channel_name": "Southern Cross Ten",
-            "from": "2002",
-            "to": "2016-07-01",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine",
-            "from": "2016-07-01",
-            "to": "2021-07-01",
-            "owner": "Southern Cross Austereo"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2021-07-01",
-            "to": "2025-03-01",
-            "owner": "Southern Cross Austereo"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "10",
-            "from": "2025-03-01",
-            "owner": "Network 10"
-          }
-        ]
-      },
-      "WBQ": {
-        "market": "Regional - Queensland",
-        "original_market": "Maryborough",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Seven",
-        "note": "Pre-aggregation branding date approximate.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "WBQ-8",
-            "from": "1965-04-10",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Sunshine Television Network",
-            "from": "1980",
-            "to": "1990-12-31",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Sunshine Television",
-            "from": "1990-12-31",
-            "to": "1995"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Queensland",
-            "from": "1995",
-            "approximate": true
-          }
-        ]
-      },
-      "MVQ": {
-        "market": "Regional - Queensland",
-        "original_market": "Mackay",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Seven",
-        "note": "Pre-aggregation branding date approximate.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "MVQ-6",
-            "from": "1968-08-09",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Sunshine Television Network",
-            "from": "1980",
-            "to": "1990-12-31",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Sunshine Television",
-            "from": "1990-12-31",
-            "to": "1995"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Queensland",
-            "from": "1995",
-            "approximate": true
-          }
-        ]
-      },
-      "STQ": {
-        "market": "Regional - Queensland",
-        "original_market": "Regional Queensland",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Seven",
-        "note": "Aggregated successor to WBQ/SEQ and MVQ; not an additional original independent service.",
-        "spans": [
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Sunshine Television",
-            "from": "1990-12-31",
-            "to": "1995"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Queensland",
-            "from": "1995",
-            "approximate": true
-          }
-        ]
-      },
-      "TVT": {
-        "market": "Regional - Tasmania",
-        "original_market": "Hobart",
-        "coverage": "Regional",
-        "state": "TAS",
-        "affiliation": "Nine",
-        "note": "Early Tas TV branding year approximate; 1994 WIN transition day unknown.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "TVT-6",
-            "from": "1960-05-23",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Tas TV",
-            "from": "1980",
-            "to": "1994-04-30",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Tas TV / WIN Television",
-            "from": "1994-04-30",
-            "to": "2016-07-01"
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "WIN Television",
-            "from": "2016-07-01",
-            "to": "2021-07-01"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "2021-07-01"
-          }
-        ]
-      },
-      "TNT": {
-        "market": "Regional - Tasmania",
-        "original_market": "Launceston",
-        "coverage": "Regional",
-        "state": "TAS",
-        "affiliation": "Seven",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "TNT-9",
-            "from": "1962-05-26",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Tas TV",
-            "from": "1980",
-            "to": "1989",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "Southern Cross Network",
-            "from": "1989",
-            "to": "1994-04-30",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven / Ten",
-            "channel_name": "Southern Cross Television",
-            "from": "1994-04-30",
-            "to": "2003"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Southern Cross Television",
-            "from": "2003",
-            "to": "2018",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Tasmania",
-            "from": "2018",
-            "to": "2025-07-01",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Tasmania",
-            "from": "2025-07-01",
-            "owner": "Seven West Media"
-          }
-        ]
-      },
-      "STV": {
-        "market": "Regional - Victoria (Mildura)",
-        "original_market": "Mildura",
-        "coverage": "Regional",
-        "state": "VIC",
-        "affiliation": "Nine",
-        "note": "Intermediate dates approximate; local primary service history only.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "STV-8",
-            "from": "1965-11-27",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Independent",
-            "channel_name": "VIC TV",
-            "from": "1980",
-            "to": "1994",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Mixed commercial programming",
-            "channel_name": "WIN Television",
-            "from": "1994",
-            "to": "1997",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "1997",
-            "to": "2016-07-01",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "WIN Television",
-            "from": "2016-07-01",
-            "to": "2021-07-01"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "2021-07-01"
-          }
-        ]
-      },
-      "BTW": {
-        "market": "Regional - WA",
-        "original_market": "Bunbury",
-        "coverage": "Regional",
-        "state": "WA",
-        "affiliation": "Seven",
-        "note": "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "BTW-3",
-            "from": "1967-03-10",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Mixed commercial programming",
-            "channel_name": "Golden West Network",
-            "from": "1980",
-            "to": "1999",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Golden West Network",
-            "from": "1999",
-            "to": "2011",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "GWN7",
-            "from": "2011",
-            "to": "2022",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Regional WA",
-            "from": "2022",
-            "approximate": true
-          }
-        ]
-      },
-      "VEW": {
-        "market": "Regional - WA",
-        "original_market": "Kalgoorlie",
-        "coverage": "Regional",
-        "state": "WA",
-        "affiliation": "Seven",
-        "note": "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "VEW-8",
-            "from": "1971-06-18",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Mixed commercial programming",
-            "channel_name": "Golden West Network",
-            "from": "1980",
-            "to": "1999",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Golden West Network",
-            "from": "1999",
-            "to": "2011",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "GWN7",
-            "from": "2011",
-            "to": "2022",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Regional WA",
-            "from": "2022",
-            "approximate": true
-          }
-        ]
-      },
-      "GSW": {
-        "market": "Regional - WA",
-        "original_market": "Albany",
-        "coverage": "Regional",
-        "state": "WA",
-        "affiliation": "Seven",
-        "note": "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "GSW-9",
-            "from": "1974-08-29",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Mixed commercial programming",
-            "channel_name": "Golden West Network",
-            "from": "1980",
-            "to": "1999",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Golden West Network",
-            "from": "1999",
-            "to": "2011",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "GWN7",
-            "from": "2011",
-            "to": "2022",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Regional WA",
-            "from": "2022",
-            "approximate": true
-          }
-        ]
-      },
-      "GTW": {
-        "market": "Regional - WA",
-        "original_market": "Geraldton",
-        "coverage": "Regional",
-        "state": "WA",
-        "affiliation": "Seven",
-        "note": "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "GTW-11",
-            "from": "1977-01-21",
-            "to": "1980"
-          },
-          {
-            "channel_genre": "Mixed commercial programming",
-            "channel_name": "Golden West Network",
-            "from": "1980",
-            "to": "1999",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Golden West Network",
-            "from": "1999",
-            "to": "2011",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "GWN7",
-            "from": "2011",
-            "to": "2022",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Regional WA",
-            "from": "2022",
-            "approximate": true
-          }
-        ]
-      },
-      "WOW": {
-        "market": "Regional - WA",
-        "original_market": "Regional WA",
-        "coverage": "Regional",
-        "state": "WA",
-        "affiliation": "Nine",
-        "spans": [
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "1999",
-            "to": "2016-07-01",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "WIN Television",
-            "from": "2016-07-01",
-            "to": "2021-07-01"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "2021-07-01"
-          }
-        ]
-      },
-      "MTN": {
-        "market": "Regional - NSW (Griffith)",
-        "original_market": "Griffith",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Independent",
-        "note": "Launch verified; intervening branding and affiliation unresolved. Original entry is launch evidence only.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "MTN-9",
-            "from": "1965-12-15",
-            "to": "1973"
-          },
-          {
-            "channel_genre": "Television 6-8-9",
-            "channel_name": "MTN-9",
-            "from": "1973",
-            "to": "1981-03-01"
-          },
-          {
-            "channel_genre": "Mid State Television",
-            "channel_name": "Mid State Television",
-            "from": "1981-03-01",
-            "to": "1988-11-01"
-          },
-          {
-            "channel_genre": "Prime Television",
-            "channel_name": "Prime Television",
-            "from": "1988-11-01",
-            "to": "1989-12-31"
-          },
-          {
-            "channel_genre": "Seven Network / Nine Network",
-            "channel_name": "MTN Television",
-            "from": "1989-12-31", to: "1997-10-05"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "MTN Television",
-            "from": "1997-10-05", "to": "1998-07-06"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "WIN Television",
-            "from": "1998-07-06"
-          }
-        ]
-      },
-      "AMN": {
-        "market": "Regional - NSW (Griffith)",
-        "original_market": "Griffith",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Independent",
-        "note": "Launch verified; intervening branding and affiliation unresolved. Original entry is launch evidence only.",
-        "spans": [
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Prime Television",
-            "from": "1997-10-05", to: "2016-07-01",
-          },
-          {
-            "channel_genre": "Ten Network",
-            "channel_name": "Prime Television",
-            "from": "2016-07-01", "to": "2016-06-02"
-          }
-        ]
-      },
-      "SES": {
-        "market": "Regional - SA (Mount Gambier)",
-        "original_market": "Mount Gambier",
-        "coverage": "Regional",
-        "state": "SA",
-        "affiliation": "Independent",
-        "note": "Launch verified; intervening branding and affiliation unresolved. Original entry is launch evidence only.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "SES-8",
-            "from": "1966-03-25"
-          }
-        ]
-      },
-      "RTS": {
-        "market": "Riverland",
-        "original_market": "Riverland",
-        "coverage": "Regional",
-        "state": "SA",
-        "affiliation": "Independent",
-        "note": "Launch verified; intervening branding and affiliation unresolved. Original entry is launch evidence only.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "RTS-5A",
-            "from": "1976-11-26"
-          }
-        ]
-      },
-      "GTS": {
-        "market": "Regional - SA (Port Pirie)",
-        "original_market": "Port Pirie",
-        "coverage": "Regional",
-        "state": "SA",
-        "affiliation": "Seven",
-        "note": "Intermediate regional branding and affiliation not yet resolved; 2025 denotes ownership transfer, not start of Seven programming.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "GTS-4",
-            "from": "1968-03-01",
-            "to": "2025-07-01"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "2025-07-01",
-            "owner": "Seven West Media"
-          }
-        ]
-      },
-      "BKN": {
-        "market": "Regional - NSW (Broken Hill)",
-        "original_market": "Broken Hill",
-        "coverage": "Regional",
-        "state": "NSW",
-        "affiliation": "Seven",
-        "note": "Intermediate regional branding and affiliation not yet resolved; 2025 denotes ownership transfer, not start of Seven programming.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "BKN-7",
-            "from": "1968-08-16",
-            "to": "2025-07-01"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "2025-07-01",
-            "owner": "Seven West Media"
-          }
-        ]
-      },
-      "ITQ": {
-        "market": "Regional - Queensland (Mount Isa)",
-        "original_market": "Mount Isa",
-        "coverage": "Regional",
-        "state": "QLD",
-        "affiliation": "Seven",
-        "note": "Intermediate regional branding and affiliation not yet resolved; 2025 denotes ownership transfer, not start of Seven programming.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "ITQ-8",
-            "from": "1971-09-11",
-            "to": "2025-07-01"
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven",
-            "from": "2025-07-01",
-            "owner": "Seven West Media"
-          }
-        ]
-      },
-      "NTD": {
-        "market": "Regional - NT (Darwin)",
-        "original_market": "Darwin",
-        "coverage": "Regional",
-        "state": "NT",
-        "affiliation": "Nine",
-        "note": "Early Nine affiliation date unresolved; 2003 is ownership-era boundary.",
-        "spans": [
-          {
-            "channel_genre": "Independent",
-            "channel_name": "NTD-8",
-            "from": "1971-11-11",
-            "to": "1998"
-          },
-          {
-            "channel_genre": "Nine Network / Network Ten",
-            "channel_name": "Eight Darwin (Nine/Ten)",
-            "from": "1998",
-            "to": "2003-01-01",
-            "owner": "Nine Network"
-          },
-          {
-            "channel_genre": "Nine Network / Network Ten",
-            "channel_name": "Nine Darwin (Nine/Ten)",
-            "from": "2003-01-01",
-            "to": "2005",
-            "owner": "Nine Network"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine Darwin",
-            "from": "2005",
-            "to": "2026-06-02",
-            "owner": "Nine Network"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Nine Darwin",
-            "from": "2026-06-02",
-            "owner": "WIN Network"
-          }
-        ]
-      },
-      "IMP": {
-        "market": "Remote - Central and Eastern Australia",
-        "original_market": "Remote central and eastern Australia",
-        "coverage": "Regional",
-        "state": "Remote",
-        "affiliation": "Nine",
-        "note": "Initial transmissions preceded formal opening; independent Indigenous-owned broadcaster.",
-        "spans": [
-          {
-            "channel_genre": "Mixed commercial programming",
-            "channel_name": "Imparja Television",
-            "from": "1988-01-02",
-            "to": "2008"
-          },
-          {
-            "channel_genre": "Nine Network",
-            "channel_name": "Imparja Television",
-            "from": "2008",
-            "approximate": true
-          }
-        ]
-      },
-      "QQQ": {
-        "market": "Remote - Central and Eastern Australia",
-        "original_market": "Remote central and eastern Australia",
-        "coverage": "Regional",
-        "state": "Remote",
-        "affiliation": "Seven",
-        "note": "Intermediate branding transitions unresolved.",
-        "spans": [
-          {
-            "channel_genre": "Mixed commercial programming",
-            "channel_name": "QSTV",
-            "from": "1988",
-            "to": "2008",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Southern Cross Central",
-            "from": "2008",
-            "to": "2025-07-01",
-            "approximate": true
-          },
-          {
-            "channel_genre": "Seven Network",
-            "channel_name": "Seven Central",
-            "from": "2025-07-01",
-            "owner": "Seven West Media"
-          }
-        ]
-      },
-      "ABN": {
-        "market": "Metro - Sydney",
-        "original_market": "Sydney",
-        "coverage": "Metro",
-        "state": "NSW",
-        "affiliation": "ABC",
-        "spans": [
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABN-2",
-            "from": "1956-11-05",
-            "to": "2008-02-08"
-          },
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABC1",
-            "from": "2008-02-08",
-            "to": "2014"
-          },
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABC TV",
-            "from": "2014",
-            "approximate": true
-          }
-        ]
-      },
-      "ABV": {
-        "market": "Metro - Melbourne",
-        "original_market": "Melbourne",
-        "coverage": "Metro",
-        "state": "VIC",
-        "affiliation": "ABC",
-        "spans": [
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABV-2",
-            "from": "1956-11-19",
-            "to": "2008-02-08"
-          },
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABC1",
-            "from": "2008-02-08",
-            "to": "2014"
-          },
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABC TV",
-            "from": "2014",
-            "approximate": true
-          }
-        ]
-      },
-      "ABQ": {
-        "market": "Metro - Brisbane",
-        "original_market": "Brisbane",
-        "coverage": "Metro",
-        "state": "QLD",
-        "affiliation": "ABC",
-        "spans": [
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABC",
-            "from": "1959-11-02"
-          },
-        ]
-      },
-      "ABS": {
-        "market": "Metro - Adelaide",
-        "original_market": "Adelaide",
-        "coverage": "Metro",
-        "state": "SA",
-        "affiliation": "ABC",
-        "spans": [
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABC",
-            "from": "1960-03-11"
-          },
-        ]
-      },
-      "ABW": {
-        "market": "Metro - Perth",
-        "original_market": "Perth",
-        "coverage": "Metro",
-        "state": "WA",
-        "affiliation": "ABC",
-        "spans": [
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABC",
-            "from": "1960-05-07",
-          }
-        ]
-      },
-      "ABT": {
-        "market": "Regional - Tasmania",
-        "original_market": "Regional - Tasmania (Hobart)",
-        "coverage": "Regional",
-        "state": "TAS",
-        "affiliation": "ABC",
-        "spans": [
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABT-2",
-            "from": "1960-06-04"
-          },
-        ]
-      },
-      "ABC": {
-        "market": "Regional - NSW (Southern)",
-        "original_market": "Canberra",
-        "coverage": "Regional",
-        "state": "ACT",
-        "affiliation": "ABC",
-        "spans": [
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABC-3",
-            "from": "1962-12-18",
-            "to": "2008-02-08"
-          }
-        ]
-      },
-      "ABD": {
-        "market": "Regional - NT (Darwin)",
-        "original_market": "Darwin",
-        "coverage": "Regional",
-        "state": "NT",
-        "affiliation": "ABC",
-        "spans": [
-          {
-            "channel_genre": "ABC",
-            "channel_name": "ABD-6",
-            "from": "1971-08-13"}
-        ]
-      },
-      "SBS": {
-        "market": "National",
-        "original_market": "National",
-        "coverage": "National",
-        "state": "National",
-        "affiliation": "SBS",
-        "spans": [
-          {
-            "channel_genre": "SBS",
-            "channel_name": "Channel 0/28",
-            "from": "1980-10-24",
-            "to": "1983-10-14"
-          },
-          {
-            "channel_genre": "SBS",
-            "channel_name": "Network 0–28",
-            "from": "1983-10-14",
-            "to": "1986"
-          },
-          {
-            "channel_genre": "SBS",
-            "channel_name": "SBS Television",
-            "from": "1986"
-          },
-        ]
-      },
-      "TDT": {
-        "market": "Regional - Tasmania",
-        "original_market": "Regional - Tasmania",
-        "coverage": "Regional",
-        "state": "TAS",
-        "affiliation": "Ten",
-        "note": "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
-        "spans": [
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "Tasmanian Digital Television",
-            "from": "2003",
-            "approximate": true
-          }
-        ]
-      },
-      "DTD": {
-        "market": "Regional - NT (Darwin)",
-        "original_market": "Darwin",
-        "coverage": "Regional",
-        "state": "NT",
-        "affiliation": "Ten",
-        "note": "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
-        "spans": [
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "Darwin Digital Television",
-            "from": "2008",
-            "approximate": true
-          }
-        ]
-      },
-      "MDV": {
-        "market": "Regional - Victoria (Mildura)",
-        "original_market": "Mildura",
-        "coverage": "Regional",
-        "state": "VIC",
-        "affiliation": "Ten",
-        "note": "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
-        "spans": [
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "Mildura Digital Television",
-            "from": "2006",
-            "to": "2024-07-01",
-            "approximate": true
-          }
-        ]
-      },
-      "WDT": {
-        "market": "Regional - WA",
-        "original_market": "Regional - WA",
-        "coverage": "Regional",
-        "state": "WA",
-        "affiliation": "Ten",
-        "note": "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
-        "spans": [
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "West Digital Television",
-            "from": "2011",
-            "approximate": true
-          }
-        ]
-      },
-      "CDT": {
-        "market": "Remote - Central and Eastern Australia",
-        "original_market": "Remote - Central and Eastern Australia",
-        "coverage": "Regional",
-        "state": "Remote",
-        "affiliation": "Ten",
-        "note": "Digital-only additional primary commercial service; year precision. Ownership/branding transitions not fully researched.",
-        "spans": [
-          {
-            "channel_genre": "Network 10",
-            "channel_name": "Central Digital Television",
-            "from": "2010",
-            "approximate": true
-          }
-        ]
-      }
     },
-    "links": [
+    description:
+      "Historical primary Australian free-to-air television services and original station lineages. Excludes digital multichannels. Historical draft: some intermediate transitions remain unresolved.",
+    events: [
       {
-        "id": "southern-nsw-cbn",
-        "type": "merge",
-        "when": "1989-03-31",
-        "from": [
-          "CWN",
-          "RVN"
-        ],
-        "to": [
-          "CBN"
-        ],
-        "label": "Southern NSW aggregation",
-        "note": "CWN and RVN continued under CBN branding. Dated to the start of southern NSW aggregation, not a licence cancellation."
+        label: "Regular television begins",
+        note: "TCN-9 Sydney opens.",
+        type: "Launch",
+        when: "1956-09-16",
       },
       {
-        "id": "northern-nsw-nen",
-        "type": "merge",
-        "when": "1991-12-31",
-        "from": [
-          "ECN"
-        ],
-        "to": [
-          "NEN"
-        ],
-        "label": "Northern NSW aggregation",
-        "note": "ECN continued under NEN branding."
+        label: "ABC television begins",
+        note: "ABN-2 Sydney opens.",
+        type: "Launch",
+        when: "1956-11-05",
       },
       {
-        "id": "northern-nsw-nrn",
-        "type": "merge",
-        "when": "1991-12-31",
-        "from": [
-          "RTN"
-        ],
-        "to": [
-          "NRN"
-        ],
-        "label": "Northern NSW aggregation",
-        "note": "RTN continued under NRN branding."
+        label: "Regional mainland television begins",
+        note: "GLV-10 Gippsland.",
+        type: "Launch",
+        when: "1961-12-09",
       },
       {
-        "id": "queensland-rtq",
-        "type": "merge",
-        "when": "1990-12-31",
-        "from": [
-          "DDQ",
-          "SDQ"
-        ],
-        "to": [
-          "RTQ"
-        ],
-        "label": "Queensland aggregation",
-        "note": "DDQ and SDQ continued under RTQ."
+        label: "Colour television",
+        note: "Colour television",
+        type: "Technology",
+        when: "1975-03-01",
       },
       {
-        "id": "queensland-tnq",
-        "type": "merge",
-        "when": "1990-12-31",
-        "from": [
-          "FNQ"
-        ],
-        "to": [
-          "TNQ"
-        ],
-        "label": "Queensland aggregation",
-        "note": "FNQ continued under TNQ."
+        label: "SBS television begins",
+        note: "SBS television begins",
+        type: "Launch",
+        when: "1980-10-24",
       },
       {
-        "id": "queensland-stq",
-        "type": "merge",
-        "when": "1990-12-31",
-        "from": [
-          "WBQ",
-          "MVQ"
-        ],
-        "to": [
-          "STQ"
-        ],
-        "label": "Aggregated into STQ",
-        "note": "STQ is the aggregated successor to WBQ and MVQ, not an additional original independent service."
+        label: "Adelaide frequency swap",
+        note: "ADS-7 and SAS-10 exchange frequencies.",
+        type: "Technology",
+        when: "1987-12-27",
       },
       {
-        "id": "victoria-vtv",
-        "type": "merge",
-        "when": "1992-01-01",
-        "from": [
-          "BTV",
-          "GMV"
-        ],
-        "to": ["VTV"],
-        "label": "Joined as VTV",
-        "note": ""
+        label: "Southern NSW and ACT aggregation begins",
+        note: "Southern NSW and ACT aggregation begins",
+        type: "Aggregation",
+        when: "1989-03-31",
       },
       {
-        "id": "victoria-glv-bcv",
-        "type": "merge",
-        "when": "1992-01-01",
-        "from": [
-          "GLV",
-          "BCV"
-        ],
-        "to": [],
-        "label": "Joined as GLV/BCV",
-        "note": "GLV and BCV continued under the shared GLV/BCV identity."
+        label: "Southern NSW second aggregation stage",
+        note: "Southern NSW second aggregation stage",
+        type: "Aggregation",
+        when: "1989-12-31",
       },
       {
-        "id": "nen-ecn",
-        "type": "link",
-        "when": "1971",
-        "until": "1991-12-31",
-        "from": [
-          "NEN",
-          "ECN"
-        ],
-        "to": [],
-        "label": "NEN/ECN",
-        "note": "NEN and ECN shared branding from 1971 (NEN/ECN, then 9-8 Television) until northern NSW aggregation. The start year follows the station history."
+        label: "Regional Queensland aggregation",
+        note: "Regional Queensland aggregation",
+        type: "Aggregation",
+        when: "1990-12-31",
       },
       {
-        "id": "nrn-rtn",
-        "type": "link",
-        "when": "1971",
-        "until": "1991-12-31",
-        "from": [
-          "NRN",
-          "RTN"
-        ],
-        "to": [],
-        "label": "Northern Rivers Television",
-        "note": "NRN and RTN shared Northern Rivers Television branding from 1971 until northern NSW aggregation."
+        label: "Northern NSW aggregation",
+        note: "Northern NSW aggregation",
+        type: "Aggregation",
+        when: "1991-12-31",
       },
       {
-        "id": "great-eastland",
-        "type": "link",
-        "when": "1975-10-19",
-        "until": "1987",
-        "from": [
-          "NEN",
-          "ECN",
-          "NRN",
-          "RTN",
-          "DDQ",
-          "SDQ"
-        ],
-        "to": [],
-        "label": "Great Eastland Television",
-        "note": "Partnership launched 19 October 1975 and closed in 1987. NEN, ECN, NRN and RTN shared it with DDQ and SDQ."
+        label: "Regional Victoria aggregation begins",
+        note: "Regional Victoria aggregation begins",
+        type: "Aggregation",
+        when: "1992-01-01",
       },
       {
-        "id": "mtn-amn-launch",
-        "type": "link",
-        "when": "1997-10-05",
-        "from": [
-          "MTN"
-        ],
-        "to": [
-          "AMN"
-        ],
-        "label": "AMN Launches"
-      }
+        label: "Tasmania aggregation",
+        note: "Tasmania aggregation",
+        type: "Aggregation",
+        when: "1994-04-30",
+      },
+      {
+        label: "Digital terrestrial television begins",
+        note: "Digital terrestrial television begins",
+        type: "Technology",
+        when: "2001-01-01",
+      },
+      {
+        label: "Freeview launched",
+        note: "Freeview launched",
+        type: "Launch",
+        when: "2008",
+      },
+      {
+        label: "Analogue switch-off begins",
+        note: "Analogue switch-off begins",
+        type: "Technology",
+        when: "2010",
+      },
+      {
+        label: "Analogue switch-off completed",
+        note: "Analogue switch-off completed",
+        type: "Shutdown",
+        when: "2013-12-10",
+      },
+      {
+        label: "Major Nine/Ten affiliation swap",
+        note: "Major Nine/Ten affiliation swap",
+        type: "Affiliation",
+        when: "2016-07-01",
+      },
+      {
+        label: "Major Nine/Ten affiliation swap reversed",
+        note: "Major Nine/Ten affiliation swap reversed",
+        type: "Affiliation",
+        when: "2021-07-01",
+      },
+      {
+        label: "Mildura Digital Television closes",
+        note: "Mildura Digital Television closes",
+        type: "Shutdown",
+        when: "2024-07-01",
+      },
+      {
+        label: "Network 10 acquires SCA regional licences",
+        note: "Network 10 acquires SCA regional licences",
+        type: "Ownership",
+        when: "2025-03-01",
+      },
+      {
+        label: "Network 10 acquires NRN",
+        note: "Network 10 acquires NRN",
+        type: "Ownership",
+        when: "2025-05-01",
+      },
+      {
+        label: "Seven takes over remaining SCA television assets",
+        note: "Licence acquisition dated 30 June 2025; operational boundary 1 July.",
+        type: "Ownership",
+        when: "2025-07-01",
+      },
+      {
+        label: "Southern Cross acquires Seven West Media",
+        note: "Southern Cross acquires Seven West Media",
+        type: "Ownership",
+        when: "2026-01",
+      },
+      {
+        label: "WIN acquires NBN and Nine Darwin",
+        note: "WIN acquires NBN and Nine Darwin",
+        type: "Ownership",
+        when: "2026-06-02",
+      },
     ],
-    "station_events": [
+    links: [
       {
-        "id": "ecn-callsign-nen",
-        "when": "1989",
-        "stations": [
-          "ECN"
-        ],
-        "label": "ECN callsign changed to NEN",
-        "type": "Callsign",
-        "note": "ECN adopted the NEN callsign in 1989. The year follows the end of the ECN callsign in the station history."
-      }
+        from: ["CWN", "RVN"],
+        id: "southern-nsw-cbn",
+        label: "Southern NSW aggregation",
+        note: "CWN and RVN continued under CBN branding. Dated to the start of southern NSW aggregation, not a licence cancellation.",
+        to: ["CBN"],
+        type: "merge",
+        when: "1989-03-31",
+      },
+      {
+        from: ["ECN"],
+        id: "northern-nsw-nen",
+        label: "Northern NSW aggregation",
+        note: "ECN continued under NEN branding.",
+        to: ["NEN"],
+        type: "merge",
+        when: "1991-12-31",
+      },
+      {
+        from: ["RTN"],
+        id: "northern-nsw-nrn",
+        label: "Northern NSW aggregation",
+        note: "RTN continued under NRN branding.",
+        to: ["NRN"],
+        type: "merge",
+        when: "1991-12-31",
+      },
+      {
+        from: ["DDQ", "SDQ"],
+        id: "queensland-rtq",
+        label: "Queensland aggregation",
+        note: "DDQ and SDQ continued under RTQ.",
+        to: ["RTQ"],
+        type: "merge",
+        when: "1990-12-31",
+      },
+      {
+        from: ["FNQ"],
+        id: "queensland-tnq",
+        label: "Queensland aggregation",
+        note: "FNQ continued under TNQ.",
+        to: ["TNQ"],
+        type: "merge",
+        when: "1990-12-31",
+      },
+      {
+        from: ["WBQ", "MVQ"],
+        id: "queensland-stq",
+        label: "Aggregated into STQ",
+        note: "STQ is the aggregated successor to WBQ and MVQ, not an additional original independent service.",
+        to: ["STQ"],
+        type: "merge",
+        when: "1990-12-31",
+      },
+      {
+        from: ["BTV", "GMV"],
+        id: "victoria-vtv",
+        label: "Joined as VTV",
+        note: "",
+        to: ["VTV"],
+        type: "merge",
+        when: "1992-01-01",
+      },
+      {
+        from: ["GLV", "BCV"],
+        id: "victoria-glv-bcv",
+        label: "Joined as GLV/BCV",
+        note: "GLV and BCV continued under the shared GLV/BCV identity.",
+        to: [],
+        type: "merge",
+        when: "1992-01-01",
+      },
+      {
+        from: ["NEN", "ECN"],
+        id: "nen-ecn",
+        label: "NEN/ECN",
+        note: "NEN and ECN shared branding from 1971 (NEN/ECN, then 9-8 Television) until northern NSW aggregation. The start year follows the station history.",
+        to: [],
+        type: "link",
+        until: "1991-12-31",
+        when: "1971",
+      },
+      {
+        from: ["NRN", "RTN"],
+        id: "nrn-rtn",
+        label: "Northern Rivers Television",
+        note: "NRN and RTN shared Northern Rivers Television branding from 1971 until northern NSW aggregation.",
+        to: [],
+        type: "link",
+        until: "1991-12-31",
+        when: "1971",
+      },
+      {
+        from: ["NEN", "ECN", "NRN", "RTN", "DDQ", "SDQ"],
+        id: "great-eastland",
+        label: "Great Eastland Television",
+        note: "Partnership launched 19 October 1975 and closed in 1987. NEN, ECN, NRN and RTN shared it with DDQ and SDQ.",
+        to: [],
+        type: "link",
+        until: "1987",
+        when: "1975-10-19",
+      },
+      {
+        from: ["MTN"],
+        id: "mtn-amn-launch",
+        label: "AMN Launches",
+        to: ["AMN"],
+        type: "link",
+        when: "1997-10-05",
+      },
     ],
-    "events": [
+    station_events: [
       {
-        "when": "1956-09-16",
-        "label": "Regular television begins",
-        "type": "Launch",
-        "note": "TCN-9 Sydney opens."
+        id: "ecn-callsign-nen",
+        label: "ECN callsign changed to NEN",
+        note: "ECN adopted the NEN callsign in 1989. The year follows the end of the ECN callsign in the station history.",
+        stations: ["ECN"],
+        type: "Callsign",
+        when: "1989",
       },
-      {
-        "when": "1956-11-05",
-        "label": "ABC television begins",
-        "type": "Launch",
-        "note": "ABN-2 Sydney opens."
-      },
-      {
-        "when": "1961-12-09",
-        "label": "Regional mainland television begins",
-        "type": "Launch",
-        "note": "GLV-10 Gippsland."
-      },
-      {
-        "when": "1975-03-01",
-        "label": "Colour television",
-        "type": "Technology",
-        "note": "Colour television"
-      },
-      {
-        "when": "1980-10-24",
-        "label": "SBS television begins",
-        "type": "Launch",
-        "note": "SBS television begins"
-      },
-      {
-        "when": "1987-12-27",
-        "label": "Adelaide frequency swap",
-        "type": "Technology",
-        "note": "ADS-7 and SAS-10 exchange frequencies."
-      },
-      {
-        "when": "1989-03-31",
-        "label": "Southern NSW and ACT aggregation begins",
-        "type": "Aggregation",
-        "note": "Southern NSW and ACT aggregation begins"
-      },
-      {
-        "when": "1989-12-31",
-        "label": "Southern NSW second aggregation stage",
-        "type": "Aggregation",
-        "note": "Southern NSW second aggregation stage"
-      },
-      {
-        "when": "1990-12-31",
-        "label": "Regional Queensland aggregation",
-        "type": "Aggregation",
-        "note": "Regional Queensland aggregation"
-      },
-      {
-        "when": "1991-12-31",
-        "label": "Northern NSW aggregation",
-        "type": "Aggregation",
-        "note": "Northern NSW aggregation"
-      },
-      {
-        "when": "1992-01-01",
-        "label": "Regional Victoria aggregation begins",
-        "type": "Aggregation",
-        "note": "Regional Victoria aggregation begins"
-      },
-      {
-        "when": "1994-04-30",
-        "label": "Tasmania aggregation",
-        "type": "Aggregation",
-        "note": "Tasmania aggregation"
-      },
-      {
-        "when": "2001-01-01",
-        "label": "Digital terrestrial television begins",
-        "type": "Technology",
-        "note": "Digital terrestrial television begins"
-      },
-      {
-        "when": "2008",
-        "label": "Freeview launched",
-        "type": "Launch",
-        "note": "Freeview launched"
-      },
-      {
-        "when": "2010",
-        "label": "Analogue switch-off begins",
-        "type": "Technology",
-        "note": "Analogue switch-off begins"
-      },
-      {
-        "when": "2013-12-10",
-        "label": "Analogue switch-off completed",
-        "type": "Shutdown",
-        "note": "Analogue switch-off completed"
-      },
-      {
-        "when": "2016-07-01",
-        "label": "Major Nine/Ten affiliation swap",
-        "type": "Affiliation",
-        "note": "Major Nine/Ten affiliation swap"
-      },
-      {
-        "when": "2021-07-01",
-        "label": "Major Nine/Ten affiliation swap reversed",
-        "type": "Affiliation",
-        "note": "Major Nine/Ten affiliation swap reversed"
-      },
-      {
-        "when": "2024-07-01",
-        "label": "Mildura Digital Television closes",
-        "type": "Shutdown",
-        "note": "Mildura Digital Television closes"
-      },
-      {
-        "when": "2025-03-01",
-        "label": "Network 10 acquires SCA regional licences",
-        "type": "Ownership",
-        "note": "Network 10 acquires SCA regional licences"
-      },
-      {
-        "when": "2025-05-01",
-        "label": "Network 10 acquires NRN",
-        "type": "Ownership",
-        "note": "Network 10 acquires NRN"
-      },
-      {
-        "when": "2025-07-01",
-        "label": "Seven takes over remaining SCA television assets",
-        "type": "Ownership",
-        "note": "Licence acquisition dated 30 June 2025; operational boundary 1 July."
-      },
-      {
-        "when": "2026-01",
-        "label": "Southern Cross acquires Seven West Media",
-        "type": "Ownership",
-        "note": "Southern Cross acquires Seven West Media"
-      },
-      {
-        "when": "2026-06-02",
-        "label": "WIN acquires NBN and Nine Darwin",
-        "type": "Ownership",
-        "note": "WIN acquires NBN and Nine Darwin"
-      }
     ],
-    "description": "Historical primary Australian free-to-air television services and original station lineages. Excludes digital multichannels. Historical draft: some intermediate transitions remain unresolved.",
-    "title": "Australian Free-to-Air Television History (1956–present)"
+    title: "Australian Free-to-Air Television History (1956–present)",
   },
-  "description": "Primary television station histories, regional aggregation, affiliations and ownership.",
-  "id": "ausfta",
-  "name": "FTA"
+  description:
+    "Primary television station histories, regional aggregation, affiliations and ownership.",
+  id: "ausfta",
+  name: "FTA",
 };

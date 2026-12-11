@@ -3,20 +3,20 @@ import { ZONES } from "@/components/vast-channel-list/types";
 import type { ChannelData } from "@/types/channel";
 
 interface ApiResponse {
-  date_pulled: string;
-  query: string;
-  source: string;
   data: {
     channels: ChannelData[];
   };
+  date_pulled: string;
+  query: string;
+  source: string;
 }
 
 interface UseVastChannelDataReturn {
   channelData: Record<string, ChannelData[]>;
-  networkGroups: string[];
-  loading: boolean;
   error: string | null;
   fetchAllChannelData: () => Promise<void>;
+  loading: boolean;
+  networkGroups: string[];
 }
 
 const processChannels = (channels: ChannelData[]) => {

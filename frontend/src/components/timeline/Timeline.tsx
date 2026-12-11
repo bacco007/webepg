@@ -59,20 +59,20 @@ export class TimelineErrorBoundary extends React.Component<
         this.props.fallback || (
           <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
             <div>
-              <h3 className="font-semibold text-destructive text-lg">
+              <h3 className="text-destructive text-lg font-semibold">
                 Timeline Error
               </h3>
               <p className="text-muted-foreground text-sm">
                 Something went wrong while rendering the timeline.
               </p>
               {this.state.error && (
-                <p className="mt-2 font-mono text-destructive/70 text-xs">
+                <p className="text-destructive/70 mt-2 font-mono text-xs">
                   {this.state.error.message}
                 </p>
               )}
             </div>
             <button
-              className="rounded-md border bg-background px-4 py-2 text-sm transition-colors hover:bg-muted"
+              className="bg-background hover:bg-muted rounded-md border px-4 py-2 text-sm transition-colors"
               onClick={this.handleReset}
               type="button"
             >
@@ -93,7 +93,7 @@ export class TimelineErrorBoundary extends React.Component<
 const TimelineLoading: React.FC = () => (
   <div className="flex items-center justify-center p-8">
     <div className="flex items-center space-x-2">
-      <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      <div className="border-primary h-4 w-4 animate-spin rounded-full border-2 border-t-transparent" />
       <span className="text-muted-foreground text-sm">Loading timeline...</span>
     </div>
   </div>
@@ -105,7 +105,7 @@ const TimelineLoading: React.FC = () => (
 const TimelineError: React.FC<{ error: string }> = ({ error }) => (
   <div className="flex items-center justify-center p-8 text-center">
     <div>
-      <h3 className="font-semibold text-destructive text-lg">Timeline Error</h3>
+      <h3 className="text-destructive text-lg font-semibold">Timeline Error</h3>
       <p className="text-muted-foreground text-sm">{error}</p>
     </div>
   </div>
@@ -188,7 +188,7 @@ export const Timeline: React.FC<TimelineProps> = React.memo(
         <div
           aria-describedby="timeline-description"
           aria-label="Timeline visualization"
-          className={cn("h-full w-full overflow-auto bg-background", className)}
+          className={cn("bg-background h-full w-full overflow-auto", className)}
           onKeyDown={handleKeyDown}
           role="application"
           style={{

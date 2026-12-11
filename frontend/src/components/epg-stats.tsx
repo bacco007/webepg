@@ -198,7 +198,7 @@ export function EPGStats() {
   if (isLoading) {
     return (
       <div className="flex h-40 items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-primary" />
+        <Loader2 className="text-primary size-8 animate-spin" />
       </div>
     );
   }
@@ -232,13 +232,13 @@ export function EPGStats() {
           <Card className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-lg text-muted-foreground">{stat.title}</p>
-                <p className="font-bold text-2xl tabular-nums">
+                <p className="text-muted-foreground text-lg">{stat.title}</p>
+                <p className="text-2xl font-bold tabular-nums">
                   <NumberFlow animated value={stat.value} />
                 </p>
               </div>
-              <div className="w-fit rounded-full bg-primary/10 p-3">
-                <stat.icon className="h-8 w-8 text-primary" />
+              <div className="bg-primary/10 w-fit rounded-full p-3">
+                <stat.icon className="text-primary h-8 w-8" />
               </div>
             </div>
           </Card>

@@ -23,11 +23,11 @@ import { Input } from "@/components/ui/input";
 import type { CreateSourceRequest, XmltvSource } from "@/types/xmltv-sources";
 
 interface SourceFormDialogProps {
-  open: boolean;
+  loading?: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (data: CreateSourceRequest) => Promise<void>;
+  open: boolean;
   source?: XmltvSource | null;
-  loading?: boolean;
   sourceType: "remote" | "local";
 }
 

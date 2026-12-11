@@ -20,8 +20,8 @@ import {
 
 interface ChannelCardProps {
   channelData: ChannelData;
-  onNavigateToNext24Hours: () => void;
   onNavigateToFullWeek: (channelSlug: string) => void;
+  onNavigateToNext24Hours: () => void;
 }
 
 export function ChannelCard({
@@ -52,7 +52,7 @@ export function ChannelCard({
 
   return (
     <Card
-      className={`flex flex-col bg-card p-0 ${isChannelGreyedOut(channelData) ? "bg-muted grayscale" : ""}`}
+      className={`bg-card flex flex-col p-0 ${isChannelGreyedOut(channelData) ? "bg-muted grayscale" : ""}`}
     >
       <CardHeader className="flex flex-row items-center justify-between px-4 py-1 pb-0">
         {channelData.channel.icon.light !== "N/A" && (
@@ -89,7 +89,7 @@ export function ChannelCard({
           {channelData.currentProgram && (
             <div className="mt-1 h-1 w-full bg-gray-200 dark:bg-gray-700">
               <div
-                className="h-1 bg-primary"
+                className="bg-primary h-1"
                 style={{
                   width: `${calculateProgress(channelData.currentProgram.start, channelData.currentProgram.stop)}%`,
                 }}

@@ -52,7 +52,7 @@ export default function FreeviewAuClient() {
         />
       </SidebarContent>
       <SidebarFooter>
-        <div className="text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground text-center text-xs">
           {filteredSources.length} locations available
         </div>
       </SidebarFooter>
@@ -77,7 +77,7 @@ export default function FreeviewAuClient() {
           text="Loading Freeview data..."
         />
       ) : (
-        <div className="h-full overflow-auto bg-background">
+        <div className="bg-background h-full overflow-auto">
           {sortedNetworks.map((networkName) => (
             <div className="mb-4" key={networkName}>
               <div className="bg-muted px-4 py-2">

@@ -5,6 +5,7 @@ import type { ChannelData } from "@/types/channel-map";
 import { ChannelLogo } from "./channel-logo";
 
 interface ChannelCardProps {
+  abbreviateStateName: (channelName: string) => string;
   channelNumber: string;
   channelsWithSameNumber: Array<{
     network: string;
@@ -12,10 +13,9 @@ interface ChannelCardProps {
     locationChannels: Record<string, ChannelData>;
   }>;
   expandedChannels: Record<string, boolean>;
-  toggleChannelExpansion: (channelKey: string) => void;
   locationsForSubgroup: string[];
+  toggleChannelExpansion: (channelKey: string) => void;
   visibleLocations: string[];
-  abbreviateStateName: (channelName: string) => string;
 }
 
 export function ChannelCard({
@@ -101,14 +101,14 @@ export function ChannelCard({
                 const channel = mergedLocationChannels[location];
                 return (
                   <div className="px-3 py-2" key={location}>
-                    <div className="font-medium text-sm">{location}</div>
+                    <div className="text-sm font-medium">{location}</div>
                     {channel ? (
-                      <div className="font-light text-sm">
+                      <div className="text-sm font-light">
                         {abbreviateStateName(
                           channel.channel_names.location || channel.channel_name
                         )}
                         {channel.channel_network && (
-                          <span className="ml-1 text-muted-foreground text-xs">
+                          <span className="text-muted-foreground ml-1 text-xs">
                             ({channel.channel_network})
                           </span>
                         )}

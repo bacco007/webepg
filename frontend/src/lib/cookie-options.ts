@@ -1,8 +1,8 @@
 export interface CookieOptions {
-  maxAge?: number;
   expires?: Date;
   httpOnly?: boolean;
-  secure?: boolean;
-  sameSite?: "strict" | "lax" | "none";
+  maxAge?: number;
   path?: string;
+  sameSite?: "strict" | "lax" | "none";
+  secure?: boolean;
 }

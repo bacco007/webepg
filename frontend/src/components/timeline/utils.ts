@@ -263,34 +263,34 @@ export function isEventClickable(event: TimelineEvent): boolean {
  * Convert grouped timeline data to row-based structure
  */
 interface ChannelItem {
-  from?: number | string;
-  to?: number | string;
-  channel_name: string;
   channel_genre?: string;
+  channel_name: string;
   channel_network?: string;
   channel_notes?: string;
+  from?: number | string;
+  to?: number | string;
 }
 
 interface TimelineRow {
+  events?: TimelineEvent[];
   id: string;
   label: string;
   spans: TimelineSpan[];
-  events?: TimelineEvent[];
 }
 
 interface EventData {
-  when: number | string;
-  type: string;
+  href?: string;
   label?: string;
   note?: string;
-  href?: string;
+  type: string;
+  when: number | string;
 }
 
 interface GroupedDoc {
-  title: string;
   axis: { start: number; end: number; unit: "year" };
   channels: Record<string, ChannelItem[]>;
   events?: EventData[];
+  title: string;
 }
 
 export function convertSimplifiedToRows(

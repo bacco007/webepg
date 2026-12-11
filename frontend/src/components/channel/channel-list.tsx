@@ -201,9 +201,9 @@ export function ChannelList() {
       <SidebarContent>
         {/* Options section */}
         <div className="border-b">
-          <div className="flex w-full cursor-pointer items-center justify-between px-4 py-3 hover:bg-muted/10">
+          <div className="hover:bg-muted/10 flex w-full cursor-pointer items-center justify-between px-4 py-3">
             <div className="flex items-center gap-2">
-              <span className="font-medium text-sm">Options</span>
+              <span className="text-sm font-medium">Options</span>
             </div>
           </div>
           <div className="px-4 pb-3">
@@ -266,7 +266,7 @@ export function ChannelList() {
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredChannels.length} of {channels.length} channels
         </div>
       </SidebarFooter>

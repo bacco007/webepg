@@ -1,10 +1,10 @@
-# Build arguments for metadata and versioning
+FROM node:24-alpine AS base
+
+# Declared after FROM so the label values are in scope for this stage.
 ARG APP_VERSION=0.2.0
 ARG BUILD_DATE
 ARG VCS_REF
 ARG BUILD_PLATFORM
-
-FROM node:24-alpine AS base
 
 # Metadata labels
 LABEL org.opencontainers.image.title="webepg-frontend" \
@@ -13,7 +13,7 @@ LABEL org.opencontainers.image.title="webepg-frontend" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.platform="${BUILD_PLATFORM}" \
-      org.opencontainers.image.source="https://github.com/your-org/webepg/frontend"
+      org.opencontainers.image.source="https://github.com/bacco007/webepg"
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -21,12 +21,12 @@ FROM base AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
-# Enable pnpm at the system level and set up pnpm config
-RUN corepack enable pnpm && \
+# pnpm 11 reads allowBuilds from pnpm-workspace.yaml. Without that file,
+# an ignored dependency build such as sharp fails the install.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable && corepack install && \
     pnpm config set store-dir /.pnpm-store
-
-# Install dependencies based on the preferred package manager
-COPY pnpm-lock.yaml package.json ./
 RUN --mount=type=cache,id=pnpm,target=/.pnpm-store \
     pnpm install --frozen-lockfile
 
@@ -38,14 +38,13 @@ RUN pnpm audit --audit-level=moderate || echo "Security audit completed with war
 FROM base AS builder
 WORKDIR /app
 
-# Enable pnpm for the builder stage
-RUN corepack enable pnpm
-
 # Copy configuration files first for better layer caching
 # These change less frequently than source code
 COPY next.config.ts tsconfig.json tailwind.config.ts postcss.config.mjs components.json ./
 COPY biome.jsonc ./
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable && corepack install
 
 # Copy node_modules from deps stage
 COPY --from=deps /app/node_modules ./node_modules
@@ -55,7 +54,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Build arguments available in build stage
-ARG APP_VERSION
+ARG APP_VERSION=0.2.0
 ARG NEXT_PUBLIC_APP_VERSION
 
 # Next.js collects completely anonymous telemetry data about general usage.
@@ -75,7 +74,7 @@ FROM base AS runner
 WORKDIR /app
 
 # Build arguments for metadata
-ARG APP_VERSION
+ARG APP_VERSION=0.2.0
 ARG BUILD_DATE
 ARG VCS_REF
 
@@ -89,7 +88,7 @@ LABEL org.opencontainers.image.title="webepg-frontend" \
       org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
-      org.opencontainers.image.source="https://github.com/your-org/webepg/frontend"
+      org.opencontainers.image.source="https://github.com/bacco007/webepg"
 
 # Don't run production as root
 RUN addgroup --system --gid 1001 nodejs && \

@@ -20,7 +20,8 @@ import {
 } from "@/lib/date-utils";
 import { decodeHtml } from "@/lib/html-utils";
 import { cn } from "@/lib/utils";
-import { type ProgramStatus, ProgramTooltip } from "./program-tooltip";
+import type { ProgramStatus } from "./program-tooltip";
+import { ProgramTooltip } from "./program-tooltip";
 import type { Channel, Program } from "./types";
 import {
   getChannelName,
@@ -37,12 +38,12 @@ const NUMERIC_REGEX = /^\d+$/;
 
 interface ListViewProps {
   channels: Channel[];
-  currentTime: Date;
-  displayNameType?: "clean" | "location" | "real";
   className?: string;
-  showProgramDetails?: boolean;
+  currentTime: Date;
   dataSource?: string;
+  displayNameType?: "clean" | "location" | "real";
   onProgramSelect?: (program: Program) => void;
+  showProgramDetails?: boolean;
 }
 
 // Get program category icon helper function
@@ -68,17 +69,17 @@ function getProgramCategoryIcon(categories?: string[]) {
 
 // Mobile program item component
 interface MobileProgramItemProps {
-  program: Program;
-  status: ProgramStatus;
   categoryIcon: React.ReactNode;
-  isPremiere: boolean;
-  isNew: boolean;
-  isPlaceholder: boolean;
-  specialTitleClass: { className: string; style: React.CSSProperties } | null;
-  progressPercentage: number;
-  onProgramClick: (program: Program) => void;
   channelId: string;
   channelLcn: string;
+  isNew: boolean;
+  isPlaceholder: boolean;
+  isPremiere: boolean;
+  onProgramClick: (program: Program) => void;
+  program: Program;
+  progressPercentage: number;
+  specialTitleClass: { className: string; style: React.CSSProperties } | null;
+  status: ProgramStatus;
 }
 
 const MobileProgramItem = ({
@@ -96,7 +97,7 @@ const MobileProgramItem = ({
 }: MobileProgramItemProps) => (
   <div
     className={cn(
-      "relative flex cursor-pointer items-center px-3 py-2 hover:bg-muted/50",
+      "hover:bg-muted/50 relative flex cursor-pointer items-center px-3 py-2",
       "border-l-[3px]",
       getMobileProgramStyling(
         isPlaceholder,
@@ -110,7 +111,7 @@ const MobileProgramItem = ({
   >
     <div className="min-w-0 flex-1">
       <div className="flex items-center gap-2">
-        <div className="mr-2 whitespace-nowrap font-medium text-muted-foreground text-xs">
+        <div className="text-muted-foreground mr-2 text-xs font-medium whitespace-nowrap">
           {formatDate(program.start_time, "HH:mm")}-
           {formatDate(program.end_time, "HH:mm")}
         </div>
@@ -121,7 +122,7 @@ const MobileProgramItem = ({
           )}
           <span
             className={cn(
-              "truncate font-medium text-sm",
+              "truncate text-sm font-medium",
               isPlaceholder
                 ? "text-white"
                 : status === "now-playing" &&
@@ -135,7 +136,7 @@ const MobileProgramItem = ({
           )}
           {!isPlaceholder && isNew && (
             <Badge
-              className="ml-1 h-4 border-[hsl(var(--program-new))] px-1 font-bold text-[8px] text-[hsl(var(--program-new))]"
+              className="ml-1 h-4 border-[hsl(var(--program-new))] px-1 text-[8px] font-bold text-[hsl(var(--program-new))]"
               variant="outline"
             >
               NEW
@@ -148,7 +149,7 @@ const MobileProgramItem = ({
       </div>
 
       {program.subtitle && program.subtitle !== "N/A" && (
-        <p className="mt-0.5 truncate pl-12 text-muted-foreground text-xs">
+        <p className="text-muted-foreground mt-0.5 truncate pl-12 text-xs">
           {decodeHtml(program.subtitle)}
         </p>
       )}
@@ -163,7 +164,7 @@ const MobileProgramItem = ({
           </Badge>
         )}
       {!isPlaceholder && progressPercentage > 0 && progressPercentage < 100 && (
-        <div className="flex h-1 w-8 overflow-hidden rounded-full bg-muted">
+        <div className="bg-muted flex h-1 w-8 overflow-hidden rounded-full">
           <div
             className="bg-[hsl(var(--program-current-border))]"
             style={{ width: `${progressPercentage}%` }}
@@ -176,10 +177,10 @@ const MobileProgramItem = ({
 
 // Placeholder program item component
 interface PlaceholderProgramItemProps {
-  program: Program;
-  specialTitleClass: { className: string; style: React.CSSProperties } | null;
   channelId: string;
   channelLcn: string;
+  program: Program;
+  specialTitleClass: { className: string; style: React.CSSProperties } | null;
 }
 
 const PlaceholderProgramItem = ({
@@ -191,7 +192,7 @@ const PlaceholderProgramItem = ({
   <div
     className={cn(
       "relative flex items-center px-3 py-2",
-      "border-l-[3px] border-l-muted",
+      "border-l-muted border-l-[3px]",
       specialTitleClass?.className
     )}
     key={`${channelId}-${channelLcn}-${program.guideid}`}
@@ -199,27 +200,27 @@ const PlaceholderProgramItem = ({
   >
     <div className="min-w-0 flex-1">
       <div className="flex items-center gap-2">
-        <div className="mr-2 whitespace-nowrap font-medium text-muted-foreground text-xs">
+        <div className="text-muted-foreground mr-2 text-xs font-medium whitespace-nowrap">
           {formatDate(program.start_time, "HH:mm")}-
           {formatDate(program.end_time, "HH:mm")}
         </div>
 
         <div className="flex flex-1 items-center gap-1">
-          <span className="truncate font-medium text-sm">
+          <span className="truncate text-sm font-medium">
             {decodeHtml(program.title)}
           </span>
         </div>
       </div>
 
       {program.subtitle && program.subtitle !== "N/A" && (
-        <p className="mt-0.5 truncate pl-12 text-muted-foreground text-xs">
+        <p className="text-muted-foreground mt-0.5 truncate pl-12 text-xs">
           {decodeHtml(program.subtitle)}
         </p>
       )}
     </div>
 
     <div className="ml-2 flex items-center gap-2">
-      <div className="whitespace-nowrap font-medium text-muted-foreground text-xs">
+      <div className="text-muted-foreground text-xs font-medium whitespace-nowrap">
         {differenceInMinutes(
           parseISODate(program.end_time),
           parseISODate(program.start_time)
@@ -232,16 +233,16 @@ const PlaceholderProgramItem = ({
 
 // Desktop program item component
 interface DesktopProgramItemProps {
-  program: Program;
-  status: ProgramStatus;
   categoryIcon: React.ReactNode;
-  isPremiere: boolean;
-  isNew: boolean;
-  progressPercentage: number;
-  onProgramClick: (program: Program) => void;
-  showProgramDetails: boolean;
   channelId: string;
   channelLcn: string;
+  isNew: boolean;
+  isPremiere: boolean;
+  onProgramClick: (program: Program) => void;
+  program: Program;
+  progressPercentage: number;
+  showProgramDetails: boolean;
+  status: ProgramStatus;
 }
 
 const DesktopProgramItem = ({
@@ -261,7 +262,7 @@ const DesktopProgramItem = ({
       <TooltipTrigger asChild>
         <div
           className={cn(
-            "relative flex cursor-pointer items-center px-3 py-2 hover:bg-muted/50",
+            "hover:bg-muted/50 relative flex cursor-pointer items-center px-3 py-2",
             "border-l-[3px]",
             getDesktopProgramStyling(status)
           )}
@@ -269,7 +270,7 @@ const DesktopProgramItem = ({
         >
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <div className="mr-2 whitespace-nowrap font-medium text-muted-foreground text-xs">
+              <div className="text-muted-foreground mr-2 text-xs font-medium whitespace-nowrap">
                 {formatDate(program.start_time, "HH:mm")}-
                 {formatDate(program.end_time, "HH:mm")}
               </div>
@@ -280,7 +281,7 @@ const DesktopProgramItem = ({
                 )}
                 <span
                   className={cn(
-                    "truncate font-medium text-sm",
+                    "truncate text-sm font-medium",
                     status === "now-playing" &&
                       "text-[hsl(var(--program-current-foreground))]"
                   )}
@@ -292,7 +293,7 @@ const DesktopProgramItem = ({
                 )}
                 {isNew && (
                   <Badge
-                    className="ml-1 h-4 border-[hsl(var(--program-new))] px-1 font-bold text-[8px] text-[hsl(var(--program-new))]"
+                    className="ml-1 h-4 border-[hsl(var(--program-new))] px-1 text-[8px] font-bold text-[hsl(var(--program-new))]"
                     variant="outline"
                   >
                     NEW
@@ -303,7 +304,7 @@ const DesktopProgramItem = ({
             </div>
 
             {program.subtitle && program.subtitle !== "N/A" && (
-              <p className="mt-0.5 truncate pl-12 text-muted-foreground text-xs">
+              <p className="text-muted-foreground mt-0.5 truncate pl-12 text-xs">
                 {decodeHtml(program.subtitle)}
               </p>
             )}
@@ -315,7 +316,7 @@ const DesktopProgramItem = ({
                 {program.categories[0]}
               </Badge>
             )}
-            <div className="whitespace-nowrap font-medium text-muted-foreground text-xs">
+            <div className="text-muted-foreground text-xs font-medium whitespace-nowrap">
               {differenceInMinutes(
                 parseISODate(program.end_time),
                 parseISODate(program.start_time)
@@ -503,7 +504,7 @@ export function ListView({
             key={channelKey}
           >
             <div
-              className="flex cursor-pointer items-center bg-muted/20 p-3 hover:bg-muted/30"
+              className="bg-muted/20 hover:bg-muted/30 flex cursor-pointer items-center p-3"
               onClick={() =>
                 toggleChannel(channel.channel.id, channel.channel.lcn)
               }
@@ -524,7 +525,7 @@ export function ListView({
                 <div className="flex items-center gap-2">
                   <Link
                     className={cn(
-                      "max-w-[200px] break-words font-medium text-sm hover:underline"
+                      "max-w-[200px] text-sm font-medium break-words hover:underline"
                     )}
                     href={`/channel/${channel.channel.slug}?source=${dataSource}`}
                     onClick={(e) => e.stopPropagation()} // Prevent toggling when clicking the link
@@ -542,13 +543,13 @@ export function ListView({
                   <div className="mt-1">
                     <div className="flex items-center gap-1">
                       <Circle className="h-2 w-2 flex-shrink-0 fill-[hsl(var(--program-current-border))] text-[hsl(var(--program-current-border))]" />
-                      <span className="truncate font-medium text-sm">
+                      <span className="truncate text-sm font-medium">
                         {decodeHtml(currentProgram.title)}
                       </span>
                     </div>
                     {currentProgram.subtitle &&
                       currentProgram.subtitle !== "N/A" && (
-                        <p className="truncate pl-3 text-muted-foreground text-xs">
+                        <p className="text-muted-foreground truncate pl-3 text-xs">
                           {decodeHtml(currentProgram.subtitle)}
                         </p>
                       )}
@@ -556,7 +557,7 @@ export function ListView({
                 )}
 
                 {!currentProgram && (
-                  <div className="mt-1 text-muted-foreground text-xs">
+                  <div className="text-muted-foreground mt-1 text-xs">
                     No program currently airing
                   </div>
                 )}
@@ -653,7 +654,7 @@ export function ListView({
                     );
                   })
                 ) : (
-                  <div className="p-3 text-muted-foreground text-sm italic">
+                  <div className="text-muted-foreground p-3 text-sm italic">
                     No programs available for this channel
                   </div>
                 )}

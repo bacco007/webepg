@@ -407,9 +407,7 @@ export default function EPGDateClient({
 
   // Format date for display in dropdown - now uses memoized map
   const getFormattedDate = useCallback(
-    (dateStr: string) => {
-      return formattedDateMap.get(dateStr) || "";
-    },
+    (dateStr: string) => formattedDateMap.get(dateStr) || "",
     [formattedDateMap]
   );
 

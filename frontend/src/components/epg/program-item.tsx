@@ -14,7 +14,8 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { formatDate, parseISODate } from "@/lib/date-utils";
 import { decodeHtml } from "@/lib/html-utils";
 import { cn } from "@/lib/utils";
-import { type ProgramStatus, ProgramTooltip } from "./program-tooltip";
+import type { ProgramStatus } from "./program-tooltip";
+import { ProgramTooltip } from "./program-tooltip";
 import type { Program } from "./types";
 import {
   getProgramColors,
@@ -27,23 +28,23 @@ import {
 
 // Program content component
 interface ProgramContentProps {
-  program: Program;
-  isVeryNarrow: boolean;
-  isHovered: boolean;
-  showMobileTooltip: boolean;
+  closeMobileTooltip: (e: React.MouseEvent) => void;
+  duration: string;
+  hasValidSubtitle: boolean;
   isCurrentlyAiring: boolean;
+  isHovered: boolean;
+  isNarrow: boolean;
+  isNew: boolean;
+  isPast: boolean;
   isPlaceholder: boolean;
   isPremiere: boolean;
-  isNew: boolean;
-  hasValidSubtitle: boolean;
-  isNarrow: boolean;
-  isPast: boolean;
-  duration: string;
-  textOffset: number;
-  titleRef: React.RefObject<HTMLDivElement | null>;
-  timeRef: React.RefObject<HTMLDivElement | null>;
-  closeMobileTooltip: (e: React.MouseEvent) => void;
+  isVeryNarrow: boolean;
   left?: number;
+  program: Program;
+  showMobileTooltip: boolean;
+  textOffset: number;
+  timeRef: React.RefObject<HTMLDivElement | null>;
+  titleRef: React.RefObject<HTMLDivElement | null>;
 }
 
 const ProgramContent = ({
@@ -105,7 +106,7 @@ const ProgramContent = ({
             )}
             {isNew && !isPremiere && (
               <Badge
-                className="ml-1 h-4 shrink-0 border-[hsl(var(--program-new))] px-1 font-bold text-[8px] text-[hsl(var(--program-new))]"
+                className="ml-1 h-4 shrink-0 border-[hsl(var(--program-new))] px-1 text-[8px] font-bold text-[hsl(var(--program-new))]"
                 variant="outline"
               >
                 NEW
@@ -117,7 +118,7 @@ const ProgramContent = ({
         {/* Close button for mobile expanded view */}
         {showMobileTooltip && (
           <button
-            className="absolute top-1 right-1 rounded-full bg-muted/80 p-0.5 text-muted-foreground"
+            className="bg-muted/80 text-muted-foreground absolute top-1 right-1 rounded-full p-0.5"
             onClick={closeMobileTooltip}
             type="button"
           >
@@ -141,7 +142,7 @@ const ProgramContent = ({
       <div className="mt-auto flex items-center text-[10px]" ref={timeRef}>
         <span className="truncate">{duration}</span>
         {program.rating && program.rating !== "N/A" && (
-          <span className="ml-1 shrink-0 rounded bg-muted px-1 text-[9px]">
+          <span className="bg-muted ml-1 shrink-0 rounded px-1 text-[9px]">
             {program.rating}
           </span>
         )}
@@ -151,6 +152,11 @@ const ProgramContent = ({
 };
 
 interface ProgramItemProps {
+  isCurrentlyAiring?: boolean;
+  isPast?: boolean;
+  isSelected?: boolean;
+  left: number;
+  onSelect?: (program: Program) => void;
   program: Program & {
     left: number;
     width: number;
@@ -158,14 +164,9 @@ interface ProgramItemProps {
     isCurrentlyAiring?: boolean;
     progressPercentage?: number;
   };
-  left: number;
-  width: number;
-  isPast?: boolean;
-  isCurrentlyAiring?: boolean;
   progressPercentage?: number;
   showDetails?: boolean;
-  onSelect?: (program: Program) => void;
-  isSelected?: boolean;
+  width: number;
 }
 
 // Helper function to handle program click
@@ -357,7 +358,7 @@ export function ProgramItem({
         style={{ width: `${visibleWidth}px` }}
       >
         <div
-          className="truncate bg-background/80 px-2 py-1 font-semibold text-xs shadow"
+          className="bg-background/80 truncate px-2 py-1 text-xs font-semibold shadow"
           style={{ width: "100%" }}
         >
           {decodeHtml(program.title)}
@@ -370,7 +371,7 @@ export function ProgramItem({
     <div
       className={cn(
         "absolute top-0 h-full cursor-pointer",
-        isSelected && "ring-2 ring-primary ring-offset-1"
+        isSelected && "ring-primary ring-2 ring-offset-1"
       )}
       data-program-id={program.guideid}
       data-program-title={program.title}

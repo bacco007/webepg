@@ -18,24 +18,24 @@ import {
 } from "@/components/ui/card";
 
 interface BaseTransmitter {
-  LicenceNo: string;
-  CallSign: string;
-  AreaServed: string;
-  SiteName: string;
-  Lat: number;
-  Long: number;
   AntennaHeight: number;
-  LicenceArea: string;
-  Frequency: number;
-  Purpose: string;
-  Polarity: string;
-  Site: string;
-  MaxERP: string;
-  TransmitPower?: string;
-  HoursOfOperaton?: string;
-  FreqBlock?: string;
+  AreaServed: string;
   BSL?: string;
+  CallSign: string;
+  FreqBlock?: string;
+  Frequency: number;
+  HoursOfOperaton?: string;
+  Lat: number;
   "Licence Area"?: string;
+  LicenceArea: string;
+  LicenceNo: string;
+  Long: number;
+  MaxERP: string;
+  Polarity: string;
+  Purpose: string;
+  Site: string;
+  SiteName: string;
+  TransmitPower?: string;
 }
 
 type TVTransmitter = BaseTransmitter & {
@@ -69,7 +69,7 @@ export function TransmitterPopup({ transmitter }: TransmitterPopupProps) {
       </CardHeader>
       <CardContent className="pt-3 pb-2">
         <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-          <div className="col-span-2 mb-1 font-semibold text-muted-foreground">
+          <div className="text-muted-foreground col-span-2 mb-1 font-semibold">
             Location
           </div>
           <div className="flex items-center gap-1">
@@ -88,7 +88,7 @@ export function TransmitterPopup({ transmitter }: TransmitterPopupProps) {
             Frequency
           </div>
           <div>
-            <Badge className="bg-blue-100 px-2 py-0.5 font-bold text-blue-800 text-xs">
+            <Badge className="bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-800">
               {transmitter.Frequency} MHz
             </Badge>
           </div>
@@ -107,7 +107,7 @@ export function TransmitterPopup({ transmitter }: TransmitterPopupProps) {
             Power
           </div>
           <div>
-            <Badge className="bg-green-100 px-2 py-0.5 font-bold text-green-800 text-xs">
+            <Badge className="bg-green-100 px-2 py-0.5 text-xs font-bold text-green-800">
               {transmitter.MaxERP || transmitter.TransmitPower || "Unknown"}
             </Badge>
           </div>

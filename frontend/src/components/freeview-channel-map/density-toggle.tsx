@@ -11,8 +11,8 @@ import {
 export type ViewMode = "networks" | "flat";
 
 interface ViewModeToggleProps {
-  viewMode: ViewMode;
   setViewMode: (viewMode: ViewMode) => void;
+  viewMode: ViewMode;
 }
 
 export const ViewModeToggle: React.FC<ViewModeToggleProps> = ({

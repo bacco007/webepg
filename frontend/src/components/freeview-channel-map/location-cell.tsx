@@ -4,9 +4,9 @@ import { ChannelLogo } from "./channel-logo";
 
 interface LocationCellProps {
   channel: ChannelData | null;
-  location: string;
   colspan?: number;
   density: "comfortable" | "compact";
+  location: string;
 }
 
 export function LocationCell({
@@ -18,7 +18,7 @@ export function LocationCell({
   if (!channel) {
     return (
       <TableCell
-        className={`whitespace-normal border text-center ${density === "compact" ? "py-1" : ""}`}
+        className={`border text-center whitespace-normal ${density === "compact" ? "py-1" : ""}`}
         colSpan={colspan}
         key={`location-${location}`}
       >
@@ -29,13 +29,13 @@ export function LocationCell({
 
   return (
     <TableCell
-      className={`whitespace-normal border text-center ${density === "compact" ? "py-1 text-sm" : ""}`}
+      className={`border text-center whitespace-normal ${density === "compact" ? "py-1 text-sm" : ""}`}
       colSpan={colspan}
       key={`location-${location}`}
     >
       <div className="flex flex-col items-center justify-center gap-1">
         <ChannelLogo logoUrl={channel.channel_logo?.light} size="md" />
-        <div className="font-medium text-sm">
+        <div className="text-sm font-medium">
           {channel.channel_names.location || channel.channel_name}
         </div>
       </div>

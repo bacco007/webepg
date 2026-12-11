@@ -4,8 +4,8 @@ import { format } from "date-fns";
 import React, { useMemo } from "react";
 import { ProgramDialog } from "@/components/epg/program-dialog";
 import type { Program } from "@/components/epg/types";
+import type { DensityOption } from "@/components/epg/utils";
 import {
-  type DensityOption,
   getDensityPadding,
   getGridCellBorderStyle,
   getProgramCategoryIcon,
@@ -56,8 +56,6 @@ const softCategoryColors: { [key: string]: string } = {
 
 // ProgramItem component to reduce complexity
 interface ProgramItemProps {
-  program: Program;
-  programColor: string;
   density: DensityOption;
   getEventStyle: (program: Program) => React.CSSProperties;
   getProgramStatus: (program: Program) => {
@@ -66,6 +64,8 @@ interface ProgramItemProps {
     isUpNext: boolean;
   };
   isPlaceholder: boolean;
+  program: Program;
+  programColor: string;
 }
 
 // Helper function to determine program color
@@ -134,12 +134,12 @@ const ProgramItem = ({
     return (
       <div
         className={cn(
-          "absolute overflow-hidden rounded-lg p-2 text-white text-xs shadow-md transition-all duration-200",
+          "absolute overflow-hidden rounded-lg p-2 text-xs text-white shadow-md transition-all duration-200",
           programColor,
           "cursor-default",
           getDensityPadding(density),
           // Enhanced styling for placeholder programs
-          "border border-muted/30 bg-gradient-to-br from-muted/80 to-muted/60",
+          "border-muted/30 from-muted/80 to-muted/60 border bg-gradient-to-br",
           "hover:from-muted/90 hover:to-muted/70 hover:shadow-lg"
         )}
         key={program.guideid}
@@ -158,7 +158,7 @@ const ProgramItem = ({
               <div className="truncate font-semibold">
                 {decodeHtml(program.title)}
               </div>
-              <div className="ml-1 whitespace-nowrap text-[10px] opacity-90">
+              <div className="ml-1 text-[10px] whitespace-nowrap opacity-90">
                 {formatDate(parseISODate(program.start_time), "HH:mm")} -{" "}
                 {formatDate(parseISODate(program.end_time), "HH:mm")}
               </div>
@@ -184,7 +184,7 @@ const ProgramItem = ({
             "absolute overflow-hidden rounded-lg p-2 text-xs shadow-md transition-all duration-200",
             programColor,
             hasEnded && "opacity-70",
-            "cursor-pointer hover:scale-[1.02] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2",
+            "focus:ring-primary/50 cursor-pointer hover:scale-[1.02] hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none",
             getDensityPadding(density),
             // Enhanced styling for special programs
             isPremiere &&
@@ -193,7 +193,7 @@ const ProgramItem = ({
               !isPremiere &&
               "border-l-[4px] border-l-[hsl(var(--program-new))] shadow-[hsl(var(--program-new))/0.2] shadow-lg",
             isLive &&
-              "ring-2 ring-[hsl(var(--program-current-border))] ring-offset-1 ring-offset-background"
+              "ring-offset-background ring-2 ring-[hsl(var(--program-current-border))] ring-offset-1"
             // // Add subtle animation for live programs
             // isLive && "animate-pulse"
           )}
@@ -206,10 +206,10 @@ const ProgramItem = ({
           <div className="flex h-full flex-col justify-between">
             <div>
               <div className="flex items-start justify-between">
-                <div className="truncate font-semibold leading-tight">
+                <div className="truncate leading-tight font-semibold">
                   {decodeHtml(program.title)}
                 </div>
-                <div className="ml-1 whitespace-nowrap font-medium text-[10px] opacity-90">
+                <div className="ml-1 text-[10px] font-medium whitespace-nowrap opacity-90">
                   {formatDate(parseISODate(program.start_time), "HH:mm")} -{" "}
                   {formatDate(parseISODate(program.end_time), "HH:mm")}
                 </div>
@@ -266,23 +266,23 @@ const ProgramItem = ({
 };
 
 interface WeeklyGridViewProps {
-  days: Date[];
-  programs: Program[];
-  startDayIndex: number;
-  visibleDays: number;
-  now: Date;
-  filteredCategory: string | null;
-  showPastPrograms: boolean;
-  searchTerm: string;
-  useCategories: boolean;
-  density: DensityOption;
   categoryColors: { [key: string]: string };
+  days: Date[];
+  density: DensityOption;
+  filteredCategory: string | null;
   getProgramStatus: (program: Program) => {
     isLive: boolean;
     hasEnded: boolean;
     isUpNext: boolean;
   };
   gridRef: React.RefObject<HTMLDivElement | null>;
+  now: Date;
+  programs: Program[];
+  searchTerm: string;
+  showPastPrograms: boolean;
+  startDayIndex: number;
+  useCategories: boolean;
+  visibleDays: number;
 }
 
 export function WeeklyGridView({
@@ -375,7 +375,7 @@ export function WeeklyGridView({
           >
             {/* Time column header */}
             <div
-              className="sticky top-0 left-0 z-20 flex items-center justify-center rounded-tl-md border-r border-b bg-background/95 px-2 py-1 font-semibold text-sm"
+              className="bg-background/95 sticky top-0 left-0 z-20 flex items-center justify-center rounded-tl-md border-r border-b px-2 py-1 text-sm font-semibold"
               style={{
                 height: `${headerHeight}px`,
                 width: `${timeColumnWidth}px`,
@@ -390,7 +390,7 @@ export function WeeklyGridView({
               .map((day, index) => (
                 <div
                   className={cn(
-                    "sticky top-0 z-10 flex items-center justify-center border-b bg-background/95 px-2 py-1 text-center font-semibold text-sm",
+                    "bg-background/95 sticky top-0 z-10 flex items-center justify-center border-b px-2 py-1 text-center text-sm font-semibold",
                     index === visibleDays - 1 ? "rounded-tr-md" : "border-r"
                   )}
                   key={day.toISOString()}
@@ -406,7 +406,7 @@ export function WeeklyGridView({
                 {/* Time label */}
                 <div
                   className={cn(
-                    "sticky left-0 z-10 flex items-center justify-end border-r bg-background/95 px-2 py-1 text-muted-foreground text-xs",
+                    "bg-background/95 text-muted-foreground sticky left-0 z-10 flex items-center justify-end border-r px-2 py-1 text-xs",
                     slotIndex === timeSlots.length - 1
                       ? "rounded-bl-md"
                       : "border-b"
@@ -474,7 +474,7 @@ export function WeeklyGridView({
                       top: `${topPosition}px`,
                     }}
                   >
-                    <div className="absolute top-1/2 left-0 -translate-x-full -translate-y-1/2 rounded bg-red-500 px-1.5 py-0.5 font-semibold text-[10px] text-white">
+                    <div className="absolute top-1/2 left-0 -translate-x-full -translate-y-1/2 rounded bg-red-500 px-1.5 py-0.5 text-[10px] font-semibold text-white">
                       {format(now, "HH:mm")}
                     </div>
                   </div>

@@ -663,7 +663,7 @@ export const fetchtv: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "MyZen TV",
           from: 2024.4,
-          to: 2026.4
+          to: 2026.4,
         },
       ],
       "142": [
@@ -948,8 +948,17 @@ export const fetchtv: TimelineProvider = {
         },
       ],
       "172": [
-        { channel_genre: "News", channel_name: "CNBC Australia", from: 2019.6, to: 2026.5 },
-        { channel_genre: "News", channel_name: "CNBC Australia HD", from: 2026.5 },
+        {
+          channel_genre: "News",
+          channel_name: "CNBC Australia",
+          from: 2019.6,
+          to: 2026.5,
+        },
+        {
+          channel_genre: "News",
+          channel_name: "CNBC Australia HD",
+          from: 2026.5,
+        },
       ],
       "173": [
         { channel_genre: "News", channel_name: "GB News HD", from: 2023.11 },
@@ -977,7 +986,7 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "News",
           channel_name: "Bloomberg Originals",
-          from: 2026.6
+          from: 2026.6,
         },
       ],
       "177": [
@@ -1151,7 +1160,8 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Streaming",
           channel_name: "ABC iview (Virtual Playlist)",
-          from: "2021.10",to: 2026.5
+          from: "2021.10",
+          to: 2026.5,
         },
       ],
       "197": [
@@ -1164,7 +1174,8 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Streaming",
           channel_name: "ABC Kids iview (Virtual Playlist)",
-          from: 2023.3, to: 2026.5
+          from: 2023.3,
+          to: 2026.5,
         },
       ],
       "198": [
@@ -1587,7 +1598,8 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Music",
           channel_name: "Stingray CMusic",
-          from: "2023.10", to: "2026.7",
+          from: "2023.10",
+          to: "2026.7",
         },
       ],
       "243": [

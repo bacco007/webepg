@@ -1,7 +1,7 @@
 interface ChannelLogoProps {
+  className?: string;
   logoUrl?: string;
   size?: "sm" | "md" | "lg";
-  className?: string;
 }
 
 export function ChannelLogo({
@@ -31,7 +31,7 @@ export function ChannelLogo({
 
   return (
     <div
-      className={`flex ${sizeClasses[size]} items-center justify-center rounded-md bg-muted/50 ${className}`}
+      className={`flex ${sizeClasses[size]} bg-muted/50 items-center justify-center rounded-md ${className}`}
     >
       <img
         alt=""

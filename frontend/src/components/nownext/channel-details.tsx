@@ -7,7 +7,7 @@ interface ChannelDetailsProps {
 export function ChannelDetails({ channel }: ChannelDetailsProps) {
   return (
     <div className="space-y-2">
-      <h3 className="font-semibold text-lg">{channel.name.real}</h3>
+      <h3 className="text-lg font-semibold">{channel.name.real}</h3>
       <p className="text-sm">
         <span className="font-medium">Clean Name:</span> {channel.name.clean}
       </p>

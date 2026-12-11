@@ -27,10 +27,10 @@ import { detectTimezone } from "@/lib/timezone";
 import { cn } from "@/lib/utils";
 
 interface Timezone {
-  value: string;
-  label: string;
   group: string;
+  label: string;
   offset: number;
+  value: string;
 }
 
 interface GroupedTimezones {
@@ -202,7 +202,7 @@ export function TimezoneDropdown() {
           {(() => {
             if (error) {
               return (
-                <div className="p-4 text-center text-destructive text-sm">
+                <div className="text-destructive p-4 text-center text-sm">
                   {error}
                 </div>
               );
@@ -210,7 +210,7 @@ export function TimezoneDropdown() {
 
             if (filteredGroups.length === 0) {
               return (
-                <div className="p-4 text-center text-muted-foreground text-sm">
+                <div className="text-muted-foreground p-4 text-center text-sm">
                   No timezones found
                 </div>
               );

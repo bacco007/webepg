@@ -25,6 +25,7 @@ Events are stored in collections. To add a new event:
 ## Event Types
 
 Available event types:
+
 - `launch` - Service or channel launches
 - `closure` - Service or channel closures
 - `merger` - Company mergers
@@ -40,6 +41,7 @@ Available event types:
 ## Provider IDs
 
 Current subscription TV providers:
+
 - `austar` - Austar
 - `foxtelanalogue` - Foxtel Analogue
 - `foxteldigital` - Foxtel Digital
@@ -53,10 +55,12 @@ Current subscription TV providers:
 ## Date Format
 
 Dates use a decimal format where:
+
 - Integer part = year
 - Decimal part = month (0.1 = Jan, 0.2 = Feb, ..., 0.12 = Dec)
 
 Examples:
+
 - `1995` - Year 1995 (no specific month)
 - `1995.1` - January 1995
 - `1995.6` - June 1995
@@ -68,7 +72,8 @@ Examples:
 export const subscriptionTVEvents: VerticalTimelineEventCollection = {
   metadata: {
     title: "Australian Subscription TV History",
-    description: "Major milestones and events in Australian subscription television history",
+    description:
+      "Major milestones and events in Australian subscription television history",
     lastUpdated: "2025-10-19",
   },
   events: [
@@ -100,4 +105,3 @@ export const subscriptionTVEvents: VerticalTimelineEventCollection = {
 3. **Descriptions**: Keep descriptions concise but informative
 4. **Chronological Order**: While not required (events are sorted automatically), maintaining chronological order in the file helps with maintenance
 5. **Update Metadata**: Remember to update the `lastUpdated` field when adding new events
-

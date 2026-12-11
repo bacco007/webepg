@@ -63,20 +63,20 @@ export function VerticalTimeline({
   return (
     <div className={cn("relative", className)}>
       {/* Timeline line - centered */}
-      <div className="absolute top-2 left-1/2 h-[calc(100%-2rem)] w-[2px] -translate-x-1/2 bg-border" />
+      <div className="bg-border absolute top-2 left-1/2 h-[calc(100%-2rem)] w-[2px] -translate-x-1/2" />
       {children}
     </div>
   );
 }
 
 interface TimelineItemProps {
-  date: string;
-  title: string;
-  description?: string;
-  tags?: string[];
   children?: ReactNode;
   className?: string;
+  date: string;
+  description?: string;
   spacingMultiplier?: number; // Multiplier for spacing based on time gap (default: 1)
+  tags?: string[];
+  title: string;
 }
 
 type TimelineItemPropsWithIndex = TimelineItemProps & {
@@ -120,26 +120,26 @@ export function TimelineItem({
     >
       {/* Dot - absolutely positioned at center */}
       <div className="absolute top-0 left-1/2 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center">
-        <div className="h-3 w-3 rounded-full border-2 border-primary bg-background transition-all group-hover:scale-125 group-hover:border-primary group-hover:bg-primary" />
+        <div className="border-primary bg-background group-hover:border-primary group-hover:bg-primary h-3 w-3 rounded-full border-2 transition-all group-hover:scale-125" />
       </div>
 
       {/* Content - Left side */}
       {!isRight && (
-        <div className="group absolute top-0 right-1/2 mr-8 w-1/4 cursor-pointer overflow-hidden rounded-lg border border-border/50 bg-card text-right shadow-sm transition-all hover:scale-[1.02] hover:border-primary/50 hover:shadow-lg">
-          <div className="absolute inset-0 bg-linear-to-r from-primary/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+        <div className="group border-border/50 bg-card hover:border-primary/50 absolute top-0 right-1/2 mr-8 w-1/4 cursor-pointer overflow-hidden rounded-lg border text-right shadow-sm transition-all hover:scale-[1.02] hover:shadow-lg">
+          <div className="from-primary/5 absolute inset-0 bg-linear-to-r to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
           <div className="relative p-5">
-            <div className="mb-3 inline-flex items-center rounded-full bg-primary/10 px-3 py-1">
-              <time className="font-semibold text-primary text-xs uppercase tracking-wide">
+            <div className="bg-primary/10 mb-3 inline-flex items-center rounded-full px-3 py-1">
+              <time className="text-primary text-xs font-semibold tracking-wide uppercase">
                 {date}
               </time>
             </div>
-            <h3 className="mt-3 font-bold text-foreground text-xl leading-tight tracking-tight">
+            <h3 className="text-foreground mt-3 text-xl leading-tight font-bold tracking-tight">
               {title}
             </h3>
             {/* eslint-disable react/no-danger */}
             {description && (
               <div
-                className="mt-4 text-muted-foreground text-sm leading-relaxed"
+                className="text-muted-foreground mt-4 text-sm leading-relaxed"
                 dangerouslySetInnerHTML={{
                   __html: sanitizeDescriptionHtml(description),
                 }}
@@ -153,7 +153,7 @@ export function TimelineItem({
                   const displayName = getProviderName(tag);
                   return (
                     <span
-                      className="inline-flex items-center rounded-md bg-primary/10 px-2.5 py-0.5 font-medium text-primary text-xs ring-1 ring-primary/20 ring-inset"
+                      className="bg-primary/10 text-primary ring-primary/20 inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset"
                       key={tag}
                     >
                       {displayName}
@@ -169,21 +169,21 @@ export function TimelineItem({
 
       {/* Content - Right side */}
       {isRight && (
-        <div className="group absolute top-0 left-1/2 ml-8 w-1/4 cursor-pointer overflow-hidden rounded-lg border border-border/50 bg-card text-left shadow-sm transition-all hover:scale-[1.02] hover:border-primary/50 hover:shadow-lg">
-          <div className="absolute inset-0 bg-linear-to-l from-primary/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+        <div className="group border-border/50 bg-card hover:border-primary/50 absolute top-0 left-1/2 ml-8 w-1/4 cursor-pointer overflow-hidden rounded-lg border text-left shadow-sm transition-all hover:scale-[1.02] hover:shadow-lg">
+          <div className="from-primary/5 absolute inset-0 bg-linear-to-l to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
           <div className="relative p-5">
-            <div className="mb-3 inline-flex items-center rounded-full bg-primary/10 px-3 py-1">
-              <time className="font-semibold text-primary text-xs uppercase tracking-wide">
+            <div className="bg-primary/10 mb-3 inline-flex items-center rounded-full px-3 py-1">
+              <time className="text-primary text-xs font-semibold tracking-wide uppercase">
                 {date}
               </time>
             </div>
-            <h3 className="mt-3 font-bold text-foreground text-xl leading-tight tracking-tight">
+            <h3 className="text-foreground mt-3 text-xl leading-tight font-bold tracking-tight">
               {title}
             </h3>
             {/* eslint-disable react/no-danger */}
             {description && (
               <div
-                className="mt-4 text-muted-foreground text-sm leading-relaxed"
+                className="text-muted-foreground mt-4 text-sm leading-relaxed"
                 dangerouslySetInnerHTML={{
                   __html: sanitizeDescriptionHtml(description),
                 }}
@@ -197,7 +197,7 @@ export function TimelineItem({
                   const displayName = getProviderName(tag);
                   return (
                     <span
-                      className="inline-flex items-center rounded-md bg-primary/10 px-2.5 py-0.5 font-medium text-primary text-xs ring-1 ring-primary/20 ring-inset"
+                      className="bg-primary/10 text-primary ring-primary/20 inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset"
                       key={tag}
                     >
                       {displayName}

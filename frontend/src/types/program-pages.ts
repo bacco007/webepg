@@ -1,25 +1,25 @@
 export interface Channel {
-  id: string;
-  name: string;
+  group: string;
   icon: {
     light: string;
     dark: string;
   };
-  slug: string;
+  id: string;
   lcn: string;
-  group: string;
+  name: string;
+  slug: string;
 }
 
 export interface Program {
-  title: string;
-  start: string;
-  end: string;
-  description: string;
   categories: string[];
-  subtitle: string;
+  description: string;
+  end: string;
   episode: string;
   original_air_date: string;
   rating: string;
+  start: string;
+  subtitle: string;
+  title: string;
 }
 
 export interface ChannelPrograms {
@@ -30,13 +30,13 @@ export interface ChannelPrograms {
 }
 
 export interface ProgramPageData {
+  channels: ChannelPrograms[];
   date_pulled: string;
+  end_date: string;
   query: string;
   source: string;
   start_date: string;
-  end_date: string;
   timezone: string;
-  channels: ChannelPrograms[];
 }
 
 export interface ChannelCardProps {

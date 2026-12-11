@@ -35,10 +35,10 @@ import { getCookie, setCookie } from "@/lib/cookies";
 import { cn } from "@/lib/utils";
 
 interface Source {
-  id: string;
   group: string;
-  subgroup: string;
+  id: string;
   location: string;
+  subgroup: string;
   url: string;
 }
 
@@ -243,7 +243,7 @@ export function SourcesDropdown({ onSourceSelect }: SourcesDropdownProps = {}) {
     <DropdownMenu onOpenChange={handleOpenChange} open={isOpen}>
       <DropdownMenuTrigger asChild>
         <Button
-          className="w-full hover:bg-muted/50 sm:w-auto"
+          className="hover:bg-muted/50 w-full sm:w-auto"
           variant="outline"
         >
           <Tv
@@ -322,7 +322,7 @@ export function SourcesDropdown({ onSourceSelect }: SourcesDropdownProps = {}) {
               {inputValue && (
                 <button
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2"
                   onClick={() => setInputValue("")}
                   type="button"
                 >
@@ -343,13 +343,13 @@ export function SourcesDropdown({ onSourceSelect }: SourcesDropdownProps = {}) {
                 </DropdownMenuLabel>
                 {group.subgroups.map((subgroup) => (
                   <React.Fragment key={subgroup.name}>
-                    <DropdownMenuLabel className="px-2 py-1 font-normal text-muted-foreground text-xs">
+                    <DropdownMenuLabel className="text-muted-foreground px-2 py-1 text-xs font-normal">
                       {subgroup.name}
                     </DropdownMenuLabel>
                     {subgroup.sources.map((source) => (
                       <DropdownMenuItem
                         className={cn(
-                          "flex items-start gap-2 px-2 py-1.5 hover:bg-muted/50",
+                          "hover:bg-muted/50 flex items-start gap-2 px-2 py-1.5",
                           selectedSource?.id === source.id && "bg-muted/50"
                         )}
                         key={source.id}
@@ -363,7 +363,7 @@ export function SourcesDropdown({ onSourceSelect }: SourcesDropdownProps = {}) {
                         </span>
                         {source.id === selectedSource?.id && (
                           <Badge
-                            className="ml-2 shrink-0 bg-primary/10 text-primary"
+                            className="bg-primary/10 text-primary ml-2 shrink-0"
                             variant="secondary"
                           >
                             Active

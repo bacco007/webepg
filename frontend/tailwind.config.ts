@@ -1,6 +1,5 @@
 import tailwindScrollbar from "tailwind-scrollbar";
 import type { Config } from "tailwindcss";
-import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   content: [
@@ -10,7 +9,7 @@ export default {
     "*.{js,ts,jsx,tsx,mdx}",
   ],
   darkMode: "class",
-  plugins: [tailwindcssAnimate, tailwindScrollbar],
+  plugins: [tailwindScrollbar],
   theme: {
     container: {
       center: true,

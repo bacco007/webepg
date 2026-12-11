@@ -59,8 +59,8 @@ export const handleError = (error: unknown): string => {
 // Error boundary component
 interface ErrorBoundaryProps {
   children: React.ReactNode;
-  source?: string;
   onError?: (error: Error) => void;
+  source?: string;
 }
 
 function storeErrorDetails(error: Error, source?: string) {

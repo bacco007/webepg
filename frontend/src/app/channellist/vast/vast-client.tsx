@@ -155,7 +155,7 @@ export default function VastClient() {
     return (
       <div className="flex h-full items-center justify-center">
         <Card className="p-6">
-          <h2 className="mb-4 font-bold text-destructive text-xl">Error</h2>
+          <h2 className="text-destructive mb-4 text-xl font-bold">Error</h2>
           <p>{error}</p>
           <Button className="mt-4" onClick={fetchAllChannelData}>
             <RotateCw className="mr-2 h-4 w-4" />
@@ -174,7 +174,7 @@ export default function VastClient() {
     >
       {loading ? (
         <div className="flex h-full items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
           <span className="ml-2 text-lg">Loading channel data...</span>
         </div>
       ) : (

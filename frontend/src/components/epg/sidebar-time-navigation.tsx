@@ -31,20 +31,20 @@ export function SidebarTimeNavigation({
 
   return (
     <Collapsible className="border-b" onOpenChange={setIsOpen} open={isOpen}>
-      <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 hover:bg-muted/10">
+      <CollapsibleTrigger className="hover:bg-muted/10 flex w-full items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-muted-foreground text-sm">
+          <span className="text-muted-foreground text-sm font-medium">
             Time Navigation
           </span>
-          <Badge className="font-normal text-xs" variant="outline">
+          <Badge className="text-xs font-normal" variant="outline">
             Jump
           </Badge>
         </div>
         <div className="flex items-center">
           {isOpen ? (
-            <ChevronDown className="size-4 rotate-180 text-muted-foreground transition-transform" />
+            <ChevronDown className="text-muted-foreground size-4 rotate-180 transition-transform" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground transition-transform" />
+            <ChevronDown className="text-muted-foreground size-4 transition-transform" />
           )}
         </div>
       </CollapsibleTrigger>

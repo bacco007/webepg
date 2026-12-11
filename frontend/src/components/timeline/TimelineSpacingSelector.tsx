@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
 export type TimelineSpacingMode = "standard" | "half" | "fill";
 
 interface TimelineSpacingSelectorProps {
-  value: TimelineSpacingMode;
-  onChange: (mode: TimelineSpacingMode) => void;
   className?: string;
+  onChange: (mode: TimelineSpacingMode) => void;
+  value: TimelineSpacingMode;
 }
 
 export function TimelineSpacingSelector({

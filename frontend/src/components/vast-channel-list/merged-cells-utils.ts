@@ -1,4 +1,5 @@
-import { ALL_STATES, type ChannelData, type MergedCell } from "./types";
+import type { ChannelData, MergedCell } from "./types";
+import { ALL_STATES } from "./types";
 
 // Helper function to create a placeholder channel for merged cells
 function createPlaceholderChannel(channelName: string): ChannelData {

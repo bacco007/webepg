@@ -66,7 +66,12 @@ export const skynz: TimelineProvider = {
         { channel_genre: "FTA", channel_name: "TVNZ 2 HD", from: 2016.1 },
       ],
       "3": [
-        { channel_genre: "FTA", channel_name: "TV Three", from: 1999, to: 2008.7 },
+        {
+          channel_genre: "FTA",
+          channel_name: "TV Three",
+          from: 1999,
+          to: 2008.7,
+        },
         {
           channel_genre: "FTA",
           channel_name: "TV3",
@@ -3172,7 +3177,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Radio",
           channel_name: "WTV New Supremo (Mandarin Radio)",
-          from: 2006.3
+          from: 2006.3,
         },
       ],
       "313": [
@@ -3399,7 +3404,12 @@ export const skynz: TimelineProvider = {
         { channel_genre: "FTA", channel_name: "TVNZ 2 +1", from: 2016.1 },
       ],
       "503": [
-        { channel_genre: "FTA", channel_name: "TV3 +1", from: 2005.2, to: 2017 },
+        {
+          channel_genre: "FTA",
+          channel_name: "TV3 +1",
+          from: 2005.2,
+          to: 2017,
+        },
         { channel_genre: "FTA", channel_name: "Three +1", from: 2017 },
       ],
       "504": [

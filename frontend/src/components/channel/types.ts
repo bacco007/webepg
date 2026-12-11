@@ -1,6 +1,10 @@
 export interface Channel {
+  channel_group: string;
   channel_id: string;
-  channel_slug: string;
+  channel_logo: {
+    light: string;
+    dark: string;
+  };
   channel_name: string;
   channel_names?: {
     clean: string;
@@ -8,13 +12,9 @@ export interface Channel {
     real: string;
   };
   channel_number: string | number | null;
-  chlogo: string;
-  channel_group: string;
+  channel_slug: string;
   channel_url: string;
-  channel_logo: {
-    light: string;
-    dark: string;
-  };
+  chlogo: string;
   other_data: {
     channel_type: string;
     channel_specs: string;
@@ -27,12 +27,12 @@ export interface Channel {
 }
 
 export interface ApiResponse {
-  date_pulled: string;
-  query: string;
-  source: string;
   data: {
     channels: Channel[];
   };
+  date_pulled: string;
+  query: string;
+  source: string;
 }
 
 export type ViewMode = "card" | "table";
@@ -45,7 +45,7 @@ export type GroupBy =
 
 export interface FilterCounts {
   groupCounts: Record<string, number>;
-  typeCounts: Record<string, number>;
-  specsCounts: Record<string, number>;
   nameGroupCounts: Record<string, number>;
+  specsCounts: Record<string, number>;
+  typeCounts: Record<string, number>;
 }

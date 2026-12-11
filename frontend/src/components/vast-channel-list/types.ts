@@ -1,18 +1,18 @@
 export interface ChannelData {
-  channel_id: string;
-  channel_slug: string;
-  channel_name: string;
-  channel_number: string;
   channel_group: string;
+  channel_id: string;
   channel_logo: {
     light: string;
     dark: string;
   };
+  channel_name: string;
   channel_names: {
     clean: string;
     location: string;
     real: string;
   };
+  channel_number: string;
+  channel_slug: string;
   other_data?: {
     channel_type?: string;
     channel_specs?: string;
@@ -20,27 +20,27 @@ export interface ChannelData {
 }
 
 export interface ApiResponse {
-  date_pulled: string;
-  query: string;
-  source: string;
   data: {
     channels: ChannelData[];
   };
+  date_pulled: string;
+  query: string;
+  source: string;
 }
 
 export interface ZoneConfig {
+  color: string;
   name: string;
   states: {
     code: string;
     name: string;
   }[];
-  color: string;
 }
 
 export interface MergedCell {
-  startIndex: number;
-  endIndex: number;
   channel: ChannelData | null; // Allow null for empty cells
+  endIndex: number;
+  startIndex: number;
 }
 
 export const ZONES: ZoneConfig[] = [
@@ -82,10 +82,10 @@ export interface ChannelMap {
 
 export interface FilterState {
   globalFilter: string;
-  selectedNetworks: string[];
-  selectedChannelTypes: string[];
-  selectedChannelSpecs: string[];
   networkSearch: string;
-  typeSearch: string;
+  selectedChannelSpecs: string[];
+  selectedChannelTypes: string[];
+  selectedNetworks: string[];
   specsSearch: string;
+  typeSearch: string;
 }

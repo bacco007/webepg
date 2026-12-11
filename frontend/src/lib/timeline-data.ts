@@ -19,6 +19,7 @@ export type StationAffiliation =
   | "ABC"
   | "Independent"
   | "Nine"
+  | "None"
   | "SBS"
   | "Seven"
   | "Ten";

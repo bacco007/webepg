@@ -1,38 +1,38 @@
 export interface Program {
-  title: string;
-  subtitle: string;
+  category: string[];
+  desc: string | null;
   episode: string | null;
+  lengthstring: string;
+  rating: string;
   start: string;
   stop: string;
-  desc: string | null;
-  category: string[];
-  rating: string;
-  lengthstring: string;
+  subtitle: string;
+  title: string;
 }
 
 export interface Channel {
-  nextProgram: Program | null;
   afterNextProgram: Program | null;
+  group: string;
+  icon: {
+    light: string;
+    dark: string;
+  };
   id: string;
+  lcn: string;
   name: {
     clean: string;
     location: string;
     real: string;
   };
-  icon: {
-    light: string;
-    dark: string;
-  };
+  nextProgram: Program | null;
   slug: string;
-  lcn: string;
-  group: string;
 }
 
 export interface ChannelData {
+  afterNextProgram: Program | null;
   channel: Channel;
   currentProgram: Program | null;
   nextProgram: Program | null;
-  afterNextProgram: Program | null;
 }
 
 export type GroupBy = "none" | "channel_group" | "channel_type";

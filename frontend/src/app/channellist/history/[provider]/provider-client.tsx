@@ -14,10 +14,8 @@ import {
 import LoadingState from "@/components/loading-state";
 import { GENRE_COLORS } from "@/components/timeline/constants";
 import { calculatePxPerYear } from "@/components/timeline/spacing-utils";
-import {
-  type TimelineSpacingMode,
-  TimelineSpacingSelector,
-} from "@/components/timeline/TimelineSpacingSelector";
+import type { TimelineSpacingMode } from "@/components/timeline/TimelineSpacingSelector";
+import { TimelineSpacingSelector } from "@/components/timeline/TimelineSpacingSelector";
 import { TimelineUnified } from "@/components/timeline/TimelineUnified";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -33,8 +31,8 @@ import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useIsMobile } from "@/hooks/use-mobile";
+import type { ChannelEntry } from "@/lib/timeline-data";
 import {
-  type ChannelEntry,
   channelSpans,
   getAllProviderIds,
   // getProvidersByCategory,
@@ -128,7 +126,7 @@ function IndicatorLegend({
         .filter(({ key }) => activeIndicators.has(key))
         .map(({ key, label, color }) => (
           <div
-            className="flex items-center gap-2 rounded-md border-2 bg-muted px-2 py-1.5"
+            className="bg-muted flex items-center gap-2 rounded-md border-2 px-2 py-1.5"
             key={key}
             style={{ borderColor: color }}
           >
@@ -220,10 +218,10 @@ function ChannelHistorySidebar({
         >
           <div className="flex w-full items-center gap-1">
             <CollapsibleTrigger
-              className="flex flex-1 items-center justify-between rounded-md p-2 text-left transition-colors hover:bg-muted/50"
+              className="hover:bg-muted/50 flex flex-1 items-center justify-between rounded-md p-2 text-left transition-colors"
               type="button"
             >
-              <span className="font-semibold text-xs">
+              <span className="text-xs font-semibold">
                 Filter by Year Range
               </span>
               <ChevronDown
@@ -233,7 +231,7 @@ function ChannelHistorySidebar({
             <button
               className={cn(
                 buttonVariants({ size: "sm", variant: "ghost" }),
-                "inline-flex h-6 cursor-pointer items-center justify-center rounded-md px-2 transition-colors hover:bg-accent hover:text-accent-foreground"
+                "hover:bg-accent hover:text-accent-foreground inline-flex h-6 cursor-pointer items-center justify-center rounded-md px-2 transition-colors"
               )}
               onClick={(e) => {
                 e.stopPropagation();
@@ -245,7 +243,7 @@ function ChannelHistorySidebar({
             </button>
           </div>
           <CollapsibleContent className="pt-2">
-            <div className="flex min-w-0 max-w-full flex-col gap-2">
+            <div className="flex max-w-full min-w-0 flex-col gap-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="year-slider">Year Range</Label>
                 <span className="text-muted-foreground text-xs">
@@ -261,7 +259,7 @@ function ChannelHistorySidebar({
                 step={1}
                 value={yearRange}
               />
-              <div className="flex items-center justify-between text-muted-foreground text-xs">
+              <div className="text-muted-foreground flex items-center justify-between text-xs">
                 <span>{selectedProvider.data.axis.start}</span>
                 <span>{selectedProvider.data.axis.end}</span>
               </div>
@@ -277,14 +275,14 @@ function ChannelHistorySidebar({
         <Collapsible onOpenChange={onNetworksOpenChange} open={isNetworksOpen}>
           <div className="flex w-full items-center gap-1">
             <CollapsibleTrigger
-              className="flex flex-1 items-center justify-between rounded-md p-2 text-left transition-colors hover:bg-muted/50"
+              className="hover:bg-muted/50 flex flex-1 items-center justify-between rounded-md p-2 text-left transition-colors"
               type="button"
             >
-              <span className="text-left font-semibold text-xs">
+              <span className="text-left text-xs font-semibold">
                 Filter by Network
                 <br />
                 {selectedNetworks.size > 0 && (
-                  <span className="ml-2 font-normal text-muted-foreground">
+                  <span className="text-muted-foreground ml-2 font-normal">
                     ({selectedNetworks.size} selected)
                   </span>
                 )}
@@ -297,7 +295,7 @@ function ChannelHistorySidebar({
               <button
                 className={cn(
                   buttonVariants({ size: "sm", variant: "ghost" }),
-                  "inline-flex h-6 cursor-pointer items-center justify-center rounded-md px-2 transition-colors hover:bg-accent hover:text-accent-foreground"
+                  "hover:bg-accent hover:text-accent-foreground inline-flex h-6 cursor-pointer items-center justify-center rounded-md px-2 transition-colors"
                 )}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -326,7 +324,7 @@ function ChannelHistorySidebar({
                       }
                     />
                     <Label
-                      className="cursor-pointer truncate font-normal text-xs"
+                      className="cursor-pointer truncate text-xs font-normal"
                       htmlFor={`network-${network}`}
                     >
                       {network}
@@ -347,10 +345,10 @@ function ChannelHistorySidebar({
           open={isIndicatorsOpen}
         >
           <CollapsibleTrigger
-            className="flex w-full items-center justify-between rounded-md p-2 transition-colors hover:bg-muted/50"
+            className="hover:bg-muted/50 flex w-full items-center justify-between rounded-md p-2 transition-colors"
             type="button"
           >
-            <span className="font-semibold text-xs">
+            <span className="text-xs font-semibold">
               Legend: Channel Indicators
             </span>
             <ChevronDown
@@ -369,10 +367,10 @@ function ChannelHistorySidebar({
       {activeColorValues.size > 0 && (
         <Collapsible onOpenChange={onGenresOpenChange} open={isGenresOpen}>
           <CollapsibleTrigger
-            className="flex w-full items-center justify-between rounded-md p-2 transition-colors hover:bg-muted/50"
+            className="hover:bg-muted/50 flex w-full items-center justify-between rounded-md p-2 transition-colors"
             type="button"
           >
-            <span className="font-semibold text-xs">
+            <span className="text-xs font-semibold">
               Legend: Channel{" "}
               {colorBy === "channel_network" ? "Networks" : "Genres"}
             </span>
@@ -798,14 +796,14 @@ export default function ChannelHistoryClient({
               )
               .map(([country, categories]) => (
                 <div className="mb-6" key={country}>
-                  <h3 className="mb-3 px-2 font-semibold text-foreground text-sm">
+                  <h3 className="text-foreground mb-3 px-2 text-sm font-semibold">
                     {country}
                   </h3>
                   {Object.entries(categories)
                     .sort(([catA], [catB]) => catA.localeCompare(catB))
                     .map(([category, providers]) => (
                       <div className="mb-4" key={`${country}-${category}`}>
-                        <h4 className="mb-2 px-2 font-medium text-muted-foreground text-xs uppercase tracking-wider">
+                        <h4 className="text-muted-foreground mb-2 px-2 text-xs font-medium tracking-wider uppercase">
                           {category}
                         </h4>
                         <div className="space-y-1">
@@ -847,7 +845,7 @@ export default function ChannelHistoryClient({
         </SidebarContent>
       </ScrollArea>
       <SidebarFooter className="min-w-0 shrink-0 overflow-visible">
-        <div className="w-full min-w-0 max-w-full">
+        <div className="w-full max-w-full min-w-0">
           <ChannelHistorySidebar
             activeColorValues={activeColorValues}
             activeIndicators={activeIndicators}

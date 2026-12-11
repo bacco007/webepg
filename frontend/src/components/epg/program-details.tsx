@@ -66,12 +66,12 @@ export function ProgramDetails({ program }: ProgramDetailsProps) {
       <Card className="space-y-3 p-4">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-primary" />
+            <Calendar className="text-primary h-4 w-4" />
             <span>{formattedDate}</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-primary" />
+            <Clock className="text-primary h-4 w-4" />
             <span>
               {duration} ({durationMinutes} min)
             </span>
@@ -79,7 +79,7 @@ export function ProgramDetails({ program }: ProgramDetailsProps) {
 
           {program.categories && program.categories.length > 0 && (
             <div className="col-span-full flex items-center gap-2">
-              <Tag className="h-4 w-4 text-primary" />
+              <Tag className="text-primary h-4 w-4" />
               <div className="flex flex-wrap gap-1">
                 {program.categories.map((category) => (
                   <Badge
@@ -100,7 +100,7 @@ export function ProgramDetails({ program }: ProgramDetailsProps) {
       {program.description && program.description !== "N/A" && (
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Info className="h-4 w-4 text-primary" />
+            <Info className="text-primary h-4 w-4" />
             <h3 className="font-medium">Description</h3>
           </div>
           <p className="text-sm">{program.description}</p>
@@ -111,7 +111,7 @@ export function ProgramDetails({ program }: ProgramDetailsProps) {
       {program.channel && (
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Tv className="h-4 w-4 text-primary" />
+            <Tv className="text-primary h-4 w-4" />
             <h3 className="font-medium">Channel</h3>
           </div>
           <p className="text-sm">{program.channel}</p>

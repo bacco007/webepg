@@ -8,15 +8,14 @@ import {
   formatYearMonth,
   yearMonthToDecimal,
 } from "@/components/timeline/utils";
-import {
-  type ChannelSpan,
-  channelMetadata,
-  channelSpans,
-  type StationEvent,
-  type StationLink,
-  type StationMetadata,
-  type TimelineProvider,
+import type {
+  ChannelSpan,
+  StationEvent,
+  StationLink,
+  StationMetadata,
+  TimelineProvider,
 } from "@/lib/timeline-data";
+import { channelMetadata, channelSpans } from "@/lib/timeline-data";
 import { ausfta } from "@/lib/timeline-providers/aus_fta";
 import type {
   FtaGraphEvent,
@@ -712,6 +711,7 @@ const AFFILIATION_ORDER = [
   "ABC",
   "SBS",
   "Independent",
+  "None",
 ] as const;
 const STATE_ORDER = [
   "NSW",

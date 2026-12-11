@@ -1,13 +1,15 @@
+import type {
+  ColumnDef,
+  ColumnFiltersState,
+  SortingState,
+  VisibilityState,
+} from "@tanstack/react-table";
 import {
-  type ColumnDef,
-  type ColumnFiltersState,
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
   getSortedRowModel,
-  type SortingState,
   useReactTable,
-  type VisibilityState,
 } from "@tanstack/react-table";
 import { ArrowRight, ChevronDown, ChevronUp, Sliders } from "lucide-react";
 import Link from "next/link";
@@ -40,8 +42,8 @@ const PURE_NUMERIC_PATTERN = /^\d+$/;
 
 interface TableViewProps {
   filteredChannels: Channel[];
-  xmltvDataSource: string;
   hasNameGroups: boolean;
+  xmltvDataSource: string;
 }
 
 // Define table columns using TanStack Table
@@ -53,7 +55,7 @@ function getColumns(
     {
       accessorFn: (row) => {
         const num = getChannelNumber(row);
-        return num !== "N/A" ? num : "";
+        return num === "N/A" ? "" : num;
       },
       cell: ({ row }) => {
         const channel = row.original;
@@ -78,7 +80,7 @@ function getColumns(
 
         return (
           <Button
-            className="flex items-center p-0 font-medium hover:bg-accent hover:text-accent-foreground"
+            className="hover:bg-accent hover:text-accent-foreground flex items-center p-0 font-medium"
             onClick={() => column.toggleSorting(isSorted === "asc")}
             variant="ghost"
           >
@@ -132,7 +134,7 @@ function getColumns(
         const channel = row.original;
         if (channel.chlogo === "N/A") {
           return (
-            <div className="flex size-12 items-center justify-center rounded-md bg-muted">
+            <div className="bg-muted flex size-12 items-center justify-center rounded-md">
               <span className="text-muted-foreground text-xs">No logo</span>
             </div>
           );
@@ -173,7 +175,7 @@ function getColumns(
 
         return (
           <Button
-            className="flex items-center p-0 font-medium hover:bg-accent hover:text-accent-foreground"
+            className="hover:bg-accent hover:text-accent-foreground flex items-center p-0 font-medium"
             onClick={() => column.toggleSorting(isSorted === "asc")}
             variant="ghost"
           >
@@ -207,7 +209,7 @@ function getColumns(
 
         return (
           <Button
-            className="flex items-center p-0 font-medium hover:bg-accent hover:text-accent-foreground"
+            className="hover:bg-accent hover:text-accent-foreground flex items-center p-0 font-medium"
             onClick={() => column.toggleSorting(isSorted === "asc")}
             variant="ghost"
           >
@@ -295,7 +297,7 @@ function getColumns(
 
         return (
           <Button
-            className="flex items-center p-0 font-medium hover:bg-accent hover:text-accent-foreground"
+            className="hover:bg-accent hover:text-accent-foreground flex items-center p-0 font-medium"
             onClick={() => column.toggleSorting(isSorted === "asc")}
             variant="ghost"
           >
@@ -313,7 +315,7 @@ function getColumns(
           <div className="text-right">
             <Button asChild size="sm" variant="ghost">
               <Link
-                className="inline-flex items-center font-medium hover:text-primary"
+                className="hover:text-primary inline-flex items-center font-medium"
                 href={`/channel/${channel.channel_slug}?source=${xmltvDataSource}`}
               >
                 View
@@ -413,7 +415,7 @@ export function TableView({
 
       <div className="rounded-md border">
         <Table>
-          <TableHeader className="sticky top-0 z-20 bg-muted shadow-xs">
+          <TableHeader className="bg-muted sticky top-0 z-20 shadow-xs">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (

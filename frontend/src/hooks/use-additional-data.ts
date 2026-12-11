@@ -14,33 +14,33 @@ import type {
 } from "@/types/additional-data";
 
 interface NormalizedAdditionalDataResponse {
-  source_id: string;
+  channel_count: number;
+  channels: AdditionalDataChannel[];
   file_path: string;
   filename: string;
   is_xmlepg: boolean;
-  channels: AdditionalDataChannel[];
-  channel_count: number;
+  source_id: string;
 }
 
 interface UseAdditionalDataReturn {
-  files: AdditionalDataFile[];
-  loading: boolean;
-  error: string | null;
-  refetch: () => Promise<void>;
-  getSourceData: (
-    sourceId: string
-  ) => Promise<NormalizedAdditionalDataResponse>;
   createSourceData: (
     sourceId: string,
     data: CreateAdditionalDataRequest,
     isXmlepg?: boolean
   ) => Promise<void>;
+  deleteSourceData: (sourceId: string) => Promise<void>;
+  error: string | null;
+  files: AdditionalDataFile[];
+  getSourceData: (
+    sourceId: string
+  ) => Promise<NormalizedAdditionalDataResponse>;
+  loading: boolean;
+  refetch: () => Promise<void>;
   updateSourceData: (
     sourceId: string,
     data: UpdateAdditionalDataRequest,
     isXmlepg?: boolean
   ) => Promise<void>;
-  deleteSourceData: (sourceId: string) => Promise<void>;
 }
 
 export function useAdditionalData(): UseAdditionalDataReturn {

@@ -16,8 +16,8 @@ import type { TimelineSpan } from "./types";
 import { formatYearMonth } from "./utils";
 
 interface TimelineSpanPopoverProps {
-  span: TimelineSpan;
   children: React.ReactNode;
+  span: TimelineSpan;
 }
 
 interface ChildProps {
@@ -78,7 +78,7 @@ export const TimelineSpanPopover: React.FC<TimelineSpanPopoverProps> = ({
           {/* Header with genre badge */}
           <div
             className={cn(
-              "border-b bg-accent p-3 text-accent-foreground transition-colors"
+              "bg-accent text-accent-foreground border-b p-3 transition-colors"
             )}
           >
             <div className="flex items-start justify-between">
@@ -86,7 +86,7 @@ export const TimelineSpanPopover: React.FC<TimelineSpanPopoverProps> = ({
                 <div className="flex items-center gap-1">
                   {span.genre && (
                     <Badge
-                      className="bg-background px-2 py-0.5 font-bold text-[10px] text-primary"
+                      className="bg-background text-primary px-2 py-0.5 text-[10px] font-bold"
                       variant="secondary"
                     >
                       {span.genre.toUpperCase()}
@@ -98,7 +98,7 @@ export const TimelineSpanPopover: React.FC<TimelineSpanPopoverProps> = ({
                   {isInteractive && (
                     <Presentation className="h-4 w-4 shrink-0" />
                   )}
-                  <h4 className="font-bold text-lg leading-tight">
+                  <h4 className="text-lg leading-tight font-bold">
                     {span.text}
                   </h4>
                 </div>
@@ -107,12 +107,12 @@ export const TimelineSpanPopover: React.FC<TimelineSpanPopoverProps> = ({
           </div>
 
           {/* Content */}
-          <div className="space-y-3 bg-card p-3">
+          <div className="bg-card space-y-3 p-3">
             {/* Time period */}
             <div className="flex flex-wrap gap-3">
               <div className="flex items-center gap-1.5 text-xs">
-                <Calendar className="h-3.5 w-3.5 text-primary" />
-                <span className="font-medium text-muted-foreground">
+                <Calendar className="text-primary h-3.5 w-3.5" />
+                <span className="text-muted-foreground font-medium">
                   {fromYear} - {toYear}
                 </span>
               </div>

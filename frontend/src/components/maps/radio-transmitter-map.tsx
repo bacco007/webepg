@@ -1,14 +1,8 @@
 "use client";
 
 import L from "leaflet";
-import {
-  type FormEvent,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import type { FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMap } from "react-leaflet";
 import "leaflet.markercluster";
 import "leaflet.markercluster/dist/MarkerCluster.css";
@@ -122,16 +116,16 @@ if (typeof document !== "undefined") {
 
 // API types
 interface RadioServiceBase {
-  Callsign: string;
-  Operator: string;
-  Network: string;
-  Frequency: string;
-  Purpose: string;
-  Polarisation: string;
   AntennaHeight: string;
-  MaxERP: string;
-  LicenceNo: string;
+  Callsign: string;
+  Frequency: string;
   LicenceArea: string;
+  LicenceNo: string;
+  MaxERP: string;
+  Network: string;
+  Operator: string;
+  Polarisation: string;
+  Purpose: string;
 }
 
 interface AmService extends RadioServiceBase {
@@ -146,25 +140,25 @@ interface DrService extends RadioServiceBase {
 
 interface RadioSite {
   ACMASiteID: number;
-  SiteName: string;
+  AMServiceCnt: string;
   AreaServed: string;
+  am: AmService[];
+  DRServiceCnt: string;
+  dr: DrService[];
+  FMServiceCnt: string;
+  fm: FmService[];
   Lat: string;
   Long: string;
+  SiteName: string;
   State: string;
-  FMServiceCnt: string;
-  AMServiceCnt: string;
-  DRServiceCnt: string;
-  am: AmService[];
-  fm: FmService[];
-  dr: DrService[];
 }
 
 type RadioServiceType = "AM" | "FM" | "DR";
 
 interface NormalizedRadioService extends RadioServiceBase {
-  Type: RadioServiceType;
   DayNight?: string;
   FreqBlock?: string;
+  Type: RadioServiceType;
 }
 
 // Create cluster icon function
@@ -233,15 +227,15 @@ function parseCoord(v: string | number): number {
 }
 
 interface RadioFilterState {
-  callSignFilters: string[];
   areaServedFilters: string[];
-  licenceAreaFilters: string[];
-  purposeFilters: string[];
+  callSignFilters: string[];
+  debouncedGlobalSearch: string;
   freqBlockFilters: string[];
+  frequencyRange: [number, number];
+  licenceAreaFilters: string[];
   networkFilters: string[];
   operatorFilters: string[];
-  frequencyRange: [number, number];
-  debouncedGlobalSearch: string;
+  purposeFilters: string[];
 }
 
 function radioSearchMatches(
@@ -412,9 +406,9 @@ const getCombinedFrequencyRange = (types: ("FM" | "AM" | "DAB")[]) => {
 function MapLegend() {
   return (
     <div className="absolute bottom-5 left-5 z-1000">
-      <Card className="w-32 rounded-lg border border-border bg-background/90 py-1 shadow-md">
+      <Card className="border-border bg-background/90 w-32 rounded-lg border py-1 shadow-md">
         <CardContent className="p-2">
-          <h3 className="mb-1 font-bold text-xs">Transmitters</h3>
+          <h3 className="mb-1 text-xs font-bold">Transmitters</h3>
           <div className="flex items-center gap-2">
             <div
               className="h-2.5 w-2.5 rounded-full border border-white shadow-sm"
@@ -475,7 +469,7 @@ const MinimapControl = () => {
   return (
     <div className="absolute right-20 bottom-16 z-1000">
       <div
-        className="h-20 w-20 rounded-lg border border-border bg-background/90 shadow-lg"
+        className="border-border bg-background/90 h-20 w-20 rounded-lg border shadow-lg"
         ref={minimapRef}
       />
     </div>
@@ -996,7 +990,7 @@ export default function RadioTransmitterMap() {
         </Button>
       </form>
       {searchError && (
-        <span className="ml-2 text-destructive text-xs">{searchError}</span>
+        <span className="text-destructive ml-2 text-xs">{searchError}</span>
       )}
       <Button
         className="h-8 w-8"
@@ -1044,12 +1038,12 @@ export default function RadioTransmitterMap() {
   const sidebar = (
     <SidebarContainer>
       {/* Band Switcher at the very top */}
-      <div className="mb-2 flex w-full justify-center gap-2 border-border border-b py-2">
+      <div className="border-border mb-2 flex w-full justify-center gap-2 border-b py-2">
         {(["FM", "AM", "DAB"] as const).map((band) => {
           const isSelected = selectedTypes.includes(band);
           return (
             <button
-              className={`rounded border px-3 py-1 font-medium text-xs transition-colors duration-100 ${isSelected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-accent"} `}
+              className={`rounded border px-3 py-1 text-xs font-medium transition-colors duration-100 ${isSelected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-accent"} `}
               key={band}
               onClick={() => {
                 setSelectedTypes((prev) =>
@@ -1201,7 +1195,7 @@ export default function RadioTransmitterMap() {
           <div className="mt-2 space-y-2">
             <div className="flex gap-4">
               <div className="flex-1">
-                <div className="mb-1 text-muted-foreground text-xs">Min.</div>
+                <div className="text-muted-foreground mb-1 text-xs">Min.</div>
                 <div className="flex items-center gap-1">
                   <Input
                     className="h-8 w-16 text-xs"
@@ -1221,7 +1215,7 @@ export default function RadioTransmitterMap() {
                 </div>
               </div>
               <div className="flex-1">
-                <div className="mb-1 text-muted-foreground text-xs">Max.</div>
+                <div className="text-muted-foreground mb-1 text-xs">Max.</div>
                 <div className="flex items-center gap-1">
                   <Input
                     className="h-8 w-16 text-xs"
@@ -1249,7 +1243,7 @@ export default function RadioTransmitterMap() {
               step={selectedTypes.includes("FM") ? 0.1 : 1}
               value={frequencyRange}
             />
-            <div className="flex justify-between text-muted-foreground text-xs">
+            <div className="text-muted-foreground flex justify-between text-xs">
               <span>{frequencyRange[0]} MHz</span>
               <span>{frequencyRange[1]} MHz</span>
             </div>
@@ -1265,7 +1259,7 @@ export default function RadioTransmitterMap() {
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredSites.length} of {sitesData.length} sites
         </div>
       </SidebarFooter>

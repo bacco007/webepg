@@ -26,7 +26,7 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(
     return (
       <TimelineEventPopover events={row.events || []}>
         <div
-          className="relative flex w-full border-border/50 border-b last:border-b-0 hover:bg-muted/20"
+          className="border-border/50 hover:bg-muted/20 relative flex w-full border-b last:border-b-0"
           style={{
             contain: "layout style paint",
             height: style.rowHeight,
@@ -34,7 +34,7 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(
         >
           {/* Left label */}
           <div
-            className="sticky left-0 z-10 flex shrink-0 items-center justify-center border-r bg-background px-2 font-medium text-sm"
+            className="bg-background sticky left-0 z-10 flex shrink-0 items-center justify-center border-r px-2 text-sm font-medium"
             style={{
               height: style.rowHeight,
               width: labelWidth,
@@ -64,7 +64,7 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(
           {/* Right track */}
           <div className="relative" style={{ width: "100%" }}>
             <div
-              className="relative bg-linear-to-r from-transparent via-muted/5 to-transparent"
+              className="via-muted/5 relative bg-linear-to-r from-transparent to-transparent"
               style={{
                 height: style.rowHeight,
                 marginLeft: 20,
@@ -80,7 +80,7 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(
                 return (
                   <div
                     aria-hidden="true"
-                    className="absolute top-0 bottom-0 border-border/30 border-l border-dashed"
+                    className="border-border/30 absolute top-0 bottom-0 border-l border-dashed"
                     key={`grid-${row.id}-${year}`}
                     style={{ left: toPx(x) }}
                   />

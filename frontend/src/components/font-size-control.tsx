@@ -54,7 +54,7 @@ export function FontSizeControl({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex h-8 rounded-full bg-background p-1 ring-1 ring-border",
+        "bg-background ring-border relative flex h-8 rounded-full p-1 ring-1",
         className
       )}
     >
@@ -71,7 +71,7 @@ export function FontSizeControl({ className }: { className?: string }) {
           >
             {isActive && (
               <motion.div
-                className="absolute inset-0 rounded-full bg-secondary"
+                className="bg-secondary absolute inset-0 rounded-full"
                 layoutId="activeFontSize"
                 transition={{ duration: 0.5, type: "spring" }}
               />

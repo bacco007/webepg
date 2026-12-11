@@ -5,8 +5,8 @@ import type { Channel, Program } from "@/lib/nownext-types";
 import { formatTime, getTimeDisplay } from "@/utils/nownext";
 
 interface ProgramDetailsProps {
-  program: Program | null;
   channel: Channel;
+  program: Program | null;
 }
 
 function ProgramActions() {
@@ -28,13 +28,13 @@ function ProgramDescription({ program }: { program: Program }) {
   }
 
   return (
-    <div className="space-y-2 rounded-lg bg-muted p-4 text-sm">
+    <div className="bg-muted space-y-2 rounded-lg p-4 text-sm">
       <p>{program.desc}</p>
       {program.category.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {program.category.map((cat) => (
             <span
-              className="rounded-full bg-primary/10 px-2 py-0.5 text-xs"
+              className="bg-primary/10 rounded-full px-2 py-0.5 text-xs"
               key={cat}
             >
               {cat}
@@ -68,7 +68,7 @@ function ChannelSchedule({
       <div className="space-y-2">
         {programs.map((p, index) => (
           <div
-            className="flex items-center justify-between rounded-lg bg-muted p-3"
+            className="bg-muted flex items-center justify-between rounded-lg p-3"
             key={`${p.title}-${p.start}`}
           >
             <div className="min-w-0 flex-1">
@@ -95,8 +95,8 @@ export function ProgramDetails({ program, channel }: ProgramDetailsProps) {
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h3 className="font-semibold text-xl">{program.title}</h3>
-        <div className="flex items-center gap-2 text-muted-foreground text-sm">
+        <h3 className="text-xl font-semibold">{program.title}</h3>
+        <div className="text-muted-foreground flex items-center gap-2 text-sm">
           <span>
             {formatTime(program.start)} - {formatTime(program.stop)}
           </span>

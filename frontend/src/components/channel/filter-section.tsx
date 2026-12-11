@@ -3,11 +3,11 @@ import { useMemo, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 
 interface FilterSectionProps {
-  title: string;
-  options: string[];
+  counts: Record<string, number>;
   filters: string[];
   onFilterChange: (value: string) => void;
-  counts: Record<string, number>;
+  options: string[];
+  title: string;
 }
 
 export function FilterSection({
@@ -39,20 +39,20 @@ export function FilterSection({
   return (
     <div className="border-b">
       <div
-        className="flex w-full cursor-pointer items-center justify-between px-4 py-3 hover:bg-muted/10"
+        className="hover:bg-muted/10 flex w-full cursor-pointer items-center justify-between px-4 py-3"
         onClick={() => setIsOpen(!isOpen)}
       >
         <div className="flex items-center gap-2">
-          <span className="font-medium text-sm">{title}</span>
+          <span className="text-sm font-medium">{title}</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="text-muted-foreground text-xs">
             {totalAvailableOptions}
           </span>
           {isOpen ? (
-            <ChevronUp className="size-4 text-muted-foreground" />
+            <ChevronUp className="text-muted-foreground size-4" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground" />
+            <ChevronDown className="text-muted-foreground size-4" />
           )}
         </div>
       </div>
@@ -79,7 +79,7 @@ export function FilterSection({
                 </label>
               ))
             ) : (
-              <div className="py-2 text-center text-muted-foreground text-sm">
+              <div className="text-muted-foreground py-2 text-center text-sm">
                 No options available
               </div>
             )}

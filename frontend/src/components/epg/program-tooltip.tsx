@@ -15,12 +15,12 @@ import type { Program } from "./types";
 export type ProgramStatus = "now-playing" | "upcoming" | "ended";
 
 interface ProgramTooltipProps {
+  className?: string;
   program: Program;
-  status: ProgramStatus;
   progressPercentage?: number;
   side?: "top" | "right" | "bottom" | "left";
   sideOffset?: number;
-  className?: string;
+  status: ProgramStatus;
 }
 
 export function ProgramTooltip({
@@ -81,7 +81,7 @@ export function ProgramTooltip({
               <div className="flex items-center gap-1">
                 {status === "now-playing" && (
                   <Badge
-                    className="bg-background px-2 py-0.5 font-bold text-[10px] text-primary"
+                    className="bg-background text-primary px-2 py-0.5 text-[10px] font-bold"
                     variant="secondary"
                   >
                     NOW PLAYING
@@ -89,7 +89,7 @@ export function ProgramTooltip({
                 )}
                 {isPremiere && (
                   <Badge
-                    className="bg-background px-2 py-0.5 font-bold text-[10px] text-[oklch(var(--program-premiere))]"
+                    className="bg-background px-2 py-0.5 text-[10px] font-bold text-[oklch(var(--program-premiere))]"
                     variant="secondary"
                   >
                     PREMIERE
@@ -97,25 +97,25 @@ export function ProgramTooltip({
                 )}
                 {isNew && !isPremiere && (
                   <Badge
-                    className="bg-background px-2 py-0.5 font-bold text-[10px] text-[oklch(var(--program-new))]"
+                    className="bg-background px-2 py-0.5 text-[10px] font-bold text-[oklch(var(--program-new))]"
                     variant="secondary"
                   >
                     NEW
                   </Badge>
                 )}
               </div>
-              <h4 className="font-bold text-lg leading-tight">
+              <h4 className="text-lg leading-tight font-bold">
                 {decodeHtml(program.title)}
               </h4>
               {hasValidSubtitle && (
-                <p className="font-medium text-sm opacity-90">
+                <p className="text-sm font-medium opacity-90">
                   {decodeHtml(program.subtitle || "")}
                 </p>
               )}
             </div>
             {program.rating && program.rating !== "N/A" && (
               <Badge
-                className="border-2 bg-background px-2 py-1 font-bold text-foreground text-xs"
+                className="bg-background text-foreground border-2 px-2 py-1 text-xs font-bold"
                 variant="outline"
               >
                 {program.rating}
@@ -125,18 +125,18 @@ export function ProgramTooltip({
         </div>
 
         {/* Content */}
-        <div className="space-y-3 bg-card p-3">
+        <div className="bg-card space-y-3 p-3">
           {/* Time and duration */}
           <div className="flex flex-wrap gap-3">
             <div className="flex items-center gap-1.5 text-xs">
-              <Calendar className="h-3.5 w-3.5 text-primary" />
-              <span className="font-medium text-muted-foreground">
+              <Calendar className="text-primary h-3.5 w-3.5" />
+              <span className="text-muted-foreground font-medium">
                 {formattedDate}
               </span>
             </div>
             <div className="flex items-center gap-1.5 text-xs">
-              <Clock className="h-3.5 w-3.5 text-primary" />
-              <span className="font-medium text-muted-foreground">
+              <Clock className="text-primary h-3.5 w-3.5" />
+              <span className="text-muted-foreground font-medium">
                 {duration}
               </span>
               <span className="text-muted-foreground">
@@ -145,8 +145,8 @@ export function ProgramTooltip({
             </div>
             {program.categories && program.categories.length > 0 && (
               <div className="flex items-center gap-1.5 text-xs">
-                <Tag className="h-3.5 w-3.5 text-primary" />
-                <span className="font-medium text-muted-foreground">
+                <Tag className="text-primary h-3.5 w-3.5" />
+                <span className="text-muted-foreground font-medium">
                   {program.categories.join(", ")}
                 </span>
               </div>
@@ -155,9 +155,9 @@ export function ProgramTooltip({
 
           {/* Progress bar for currently airing */}
           {status === "now-playing" && progressPercentage > 0 && (
-            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+            <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
               <div
-                className="h-full bg-primary transition-all duration-300 ease-in-out"
+                className="bg-primary h-full transition-all duration-300 ease-in-out"
                 style={{ width: `${progressPercentage}%` }}
               />
             </div>

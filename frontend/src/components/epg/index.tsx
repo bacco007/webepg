@@ -70,7 +70,7 @@ const MobileNavigation = ({
         {prevDate ? formatDateLabelFn(prevDate) : "Prev"}
       </Button>
 
-      <div className="text-center font-medium text-sm">
+      <div className="text-center text-sm font-medium">
         {formatDateLabelFn(selectedDate, true)}
       </div>
 
@@ -196,7 +196,7 @@ const GridView = ({
       <ScrollBar orientation="horizontal" />
       <div className="grid grid-cols-[180px_1fr]" ref={scrollContainerRef}>
         {/* Channel sidebar - fixed position */}
-        <div className="sticky left-0 z-10 border-r bg-card">
+        <div className="bg-card sticky left-0 z-10 border-r">
           <div className="flex h-12 items-center border-b px-4 font-medium">
             Channels{" "}
             {processedChannels.length !== data.channels.length &&
@@ -224,7 +224,7 @@ const GridView = ({
                       <div className="line-clamp-2 font-medium">
                         <Link
                           className={cn(
-                            "wrap-break-word block font-medium text-xs hover:underline"
+                            "block text-xs font-medium wrap-break-word hover:underline"
                           )}
                           href={`/channel/${channel.channel.slug}?source=${dataSource}`}
                         >
@@ -265,7 +265,7 @@ const GridView = ({
                 }}
               >
                 <div
-                  className="truncate bg-background/80 px-2 py-1 font-semibold text-xs shadow"
+                  className="bg-background/80 truncate px-2 py-1 text-xs font-semibold shadow"
                   style={{ width: "100%" }}
                 >
                   {overlay.title}
@@ -294,9 +294,9 @@ const GridView = ({
 // No channels found component
 const NoChannelsFound = () => (
   <div className="flex h-full flex-col items-center justify-center p-8 text-center">
-    <div className="mb-2 text-muted-foreground">
+    <div className="text-muted-foreground mb-2">
       <Search className="mx-auto mb-4 size-12 opacity-20" />
-      <h3 className="font-medium text-lg">No channels found</h3>
+      <h3 className="text-lg font-medium">No channels found</h3>
       <p className="text-sm">Try adjusting your search or filter criteria</p>
     </div>
   </div>
@@ -324,7 +324,7 @@ const ProgramDetailsSheet = ({
           </SheetClose>
         </div>
       </SheetHeader>
-      <div className="h-full overflow-auto pb-safe">
+      <div className="pb-safe h-full overflow-auto">
         {selectedProgram && <ProgramDetails program={selectedProgram} />}
       </div>
     </SheetContent>
@@ -351,22 +351,22 @@ const formatDateLabel = (dateStr: string, isLong = false) => {
 };
 
 interface TVGuideProps {
+  categoryFilters?: string[];
+  channelFilters?: string[];
+  channelNetworkMap?: Record<string, string>;
+  className?: string;
+  dataSource?: string;
+  debug?: boolean;
+  displayNameType?: "clean" | "real" | "location";
+  groupBy?: string;
+  hideDateHeader?: boolean;
   initialDate?: string;
   initialViewMode?: "grid" | "list";
-  channelFilters?: string[];
-  categoryFilters?: string[];
   networkFilters?: string[];
-  searchTerm?: string;
-  className?: string;
-  hideDateHeader?: boolean;
-  dataSource?: string;
-  timezone?: string;
   rowHeight?: number;
-  channelNetworkMap?: Record<string, string>;
-  displayNameType?: "clean" | "real" | "location";
+  searchTerm?: string;
   sortBy?: string;
-  groupBy?: string;
-  debug?: boolean;
+  timezone?: string;
 }
 
 // Main TV Guide Component
@@ -731,7 +731,7 @@ export function TVGuide({
   if (loading) {
     return (
       <div className="flex h-full items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-muted-foreground" />
+        <Loader2 className="text-muted-foreground size-8 animate-spin" />
         <span className="ml-2">Loading TV guide data...</span>
       </div>
     );
@@ -764,7 +764,7 @@ export function TVGuide({
       {!(hideDateHeader || isMobile) && (
         <div className="mb-4 flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <h1 className="font-bold text-2xl">Daily EPG - {formattedDate}</h1>
+            <h1 className="text-2xl font-bold">Daily EPG - {formattedDate}</h1>
 
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1">
@@ -810,7 +810,7 @@ export function TVGuide({
       {isMobile && <MobileTimeNav jumpToTime={jumpToTime} />}
 
       <div
-        className={`relative min-h-0 flex-1 overflow-hidden rounded-md border bg-background ${hideDateHeader ? "" : ""}`}
+        className={`bg-background relative min-h-0 flex-1 overflow-hidden rounded-md border ${hideDateHeader ? "" : ""}`}
         style={{ width: isMobile ? "100%" : "calc(100%)" }}
       >
         {processedChannels.length === 0 && <NoChannelsFound />}

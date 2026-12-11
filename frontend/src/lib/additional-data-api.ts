@@ -198,7 +198,7 @@ export async function updateAdditionalData(
     .trim()
     .replace(TRAILING_UNDERSCORES_REGEX, "");
   const encodedSourceId = encodeURIComponent(trimmedSourceId);
-  const queryParam = isXmlepg !== undefined ? `?is_xmlepg=${isXmlepg}` : "";
+  const queryParam = isXmlepg === undefined ? "" : `?is_xmlepg=${isXmlepg}`;
 
   // Convert channels from flat format to nested API format
   const apiChannels = data.channels.map(denormalizeAdditionalDataChannel);

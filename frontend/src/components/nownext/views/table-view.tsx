@@ -18,8 +18,8 @@ import {
 
 interface TableViewProps {
   filteredChannels: ChannelData[];
-  onNavigateToNext24Hours: () => void;
   onNavigateToFullWeek: (channelSlug: string) => void;
+  onNavigateToNext24Hours: () => void;
 }
 
 export function TableView({
@@ -74,7 +74,7 @@ export function TableView({
               {channelData.currentProgram && (
                 <div className="mt-1 h-1 w-full bg-gray-200 dark:bg-gray-700">
                   <div
-                    className="h-1 bg-primary"
+                    className="bg-primary h-1"
                     style={{
                       width: `${calculateProgress(channelData.currentProgram.start, channelData.currentProgram.stop)}%`,
                     }}

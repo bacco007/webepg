@@ -1,17 +1,17 @@
 export interface Program {
-  guideid: string;
-  start_time: string;
-  end_time: string;
-  start: string;
-  end: string;
-  title: string;
-  subtitle?: string;
-  description?: string;
   categories?: string[];
-  rating?: string;
+  channel?: string;
+  description?: string;
+  end: string;
+  end_time: string;
+  guideid: string;
   new?: boolean;
   premiere?: boolean;
-  channel?: string;
+  rating?: string;
+  start: string;
+  start_time: string;
+  subtitle?: string;
+  title: string;
 }
 
 export interface Channel {
@@ -29,56 +29,56 @@ export interface Channel {
     slug: string;
     lcn: string;
   };
-  programs: Program[];
   channel_group?: string;
+  programs: Program[];
 }
 
 export interface TVGuideData {
+  channels: Channel[];
+  date: string;
   date_pulled: string;
   query: string;
   source: string;
-  date: string;
-  channels: Channel[];
 }
 
 export interface DateData {
+  data: string[];
   date: string;
   query: string;
   source: string;
-  data: string[];
 }
 
 // Add channel data types based on the API response
 export interface ChannelData {
-  guidelink: string;
-  channel_id: string;
-  channel_slug: string;
-  channel_name: string;
-  channel_url: string;
-  channel_number: string;
   channel_group: string;
-  chlogo: string;
-  program_count: number;
+  channel_id: string;
   channel_logo: {
     light: string;
     dark: string;
   };
+  channel_name: string;
   channel_names: {
     clean: string;
     location: string;
     real: string;
   };
+  channel_number: string;
+  channel_slug: string;
+  channel_url: string;
+  chlogo: string;
+  guidelink: string;
   other_data: {
     channel_type: string;
     channel_specs: string;
   };
+  program_count: number;
 }
 
 export interface ChannelsResponse {
-  date_pulled: string;
-  query: string;
-  source: string;
   data: {
     channels: ChannelData[];
   };
+  date_pulled: string;
+  query: string;
+  source: string;
 }

@@ -16,12 +16,12 @@ import {
 import { cn } from "@/lib/utils";
 
 interface ChannelListRoute {
-  title: string;
+  badge?: string;
   description: string;
+  features?: string[];
   href: string;
   icon: React.ReactNode;
-  badge?: string;
-  features?: string[];
+  title: string;
 }
 
 const channelListRoutesData: ChannelListRoute[] = [
@@ -117,14 +117,14 @@ const ChannelCard = memo(({ route }: { route: ChannelListRoute }) => (
       <div
         className={cn(
           "absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100",
-          "bg-linear-to-r from-primary/10 to-transparent"
+          "from-primary/10 bg-linear-to-r to-transparent"
         )}
       />
 
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-primary/10 p-2 text-primary">
+            <div className="bg-primary/10 text-primary rounded-lg p-2">
               {route.icon}
             </div>
             <div>
@@ -162,7 +162,7 @@ const ChannelCard = memo(({ route }: { route: ChannelListRoute }) => (
         <div className="pt-2">
           <Button
             asChild
-            className="w-full transition-colors group-hover:bg-primary/90"
+            className="group-hover:bg-primary/90 w-full transition-colors"
           >
             <div>
               View Channels
@@ -185,10 +185,10 @@ function ChannelListContent() {
           {/* Header Section */}
           <div className="mb-8 text-center">
             <div className="mb-4 flex items-center justify-center gap-2">
-              <Globe className="h-8 w-8 text-primary" />
-              <h1 className="font-bold text-4xl">Channel Lists</h1>
+              <Globe className="text-primary h-8 w-8" />
+              <h1 className="text-4xl font-bold">Channel Lists</h1>
             </div>
-            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+            <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
               Explore comprehensive channel listings and program guides for
               various television services across Australia and New Zealand.
             </p>

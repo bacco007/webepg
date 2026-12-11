@@ -39,7 +39,7 @@ export function FreeviewChannelCard({
   className,
 }: FreeviewChannelCardProps) {
   return (
-    <Card className={`flex flex-col gap-2 bg-card p-0 ${className ?? ""}`}>
+    <Card className={`bg-card flex flex-col gap-2 p-0 ${className ?? ""}`}>
       <CardHeader className="flex flex-row items-center justify-between px-4 py-1 pb-0">
         {channel.channel_logo.light !== "N/A" && (
           <div>
@@ -56,7 +56,7 @@ export function FreeviewChannelCard({
           </div>
         )}
         <div className="text-right">
-          <CardTitle className="font-bold text-sm">
+          <CardTitle className="text-sm font-bold">
             {channel.isGrouped
               ? channel.channel_names.location
               : channel.channel_names.location}
@@ -70,11 +70,11 @@ export function FreeviewChannelCard({
       </CardHeader>
       <CardContent className="grow px-4 py-1">
         <ScrollArea className="w-full">
-          <div className="flex flex-wrap gap-2 pt-1 text-10px">
+          <div className="text-10px flex flex-wrap gap-2 pt-1">
             {channel.other_data?.channel_specs &&
             channel.other_data.channel_specs !== "N/A" ? (
               <Badge
-                className="px-1.5 py-0.5 text-card-foreground/60 text-xs"
+                className="text-card-foreground/60 px-1.5 py-0.5 text-xs"
                 variant="outline"
               >
                 <RadioIcon className="size-3" />
@@ -93,7 +93,7 @@ export function FreeviewChannelCard({
             channel.other_data.channel_type !== "N/A" &&
             channel.other_data.channel_type !== "(none)" ? (
               <Badge
-                className="px-1.5 py-0.5 text-card-foreground/60 text-xs"
+                className="text-card-foreground/60 px-1.5 py-0.5 text-xs"
                 variant="outline"
               >
                 <GroupIcon className="size-3" />

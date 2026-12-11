@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 
 interface HeaderActionsProps {
   channelSlug: string;
-  viewMode: "grid" | "list";
   isLoading: boolean;
   onRefresh: () => void;
   onScrollToCurrentTime: () => void;
+  viewMode: "grid" | "list";
 }
 
 export function HeaderActions({

@@ -19,37 +19,36 @@ import { cn } from "@/lib/utils";
 type DensityOption = "compact" | "normal" | "detailed";
 
 interface ChannelSidebarProps {
-  // Search
-  searchTerm: string;
-  setSearchTerm: (term: string) => void;
-
-  // View controls
-  viewMode: "grid" | "list";
-  setViewMode: (mode: "grid" | "list") => void;
-  density: DensityOption;
-  setDensity: (density: DensityOption) => void;
-
-  // Display options
-  useCategories: boolean;
-  setUseCategories: (use: boolean) => void;
-  showPastPrograms: boolean;
-  setShowPastPrograms: (show: boolean) => void;
-  showTimeBlocks: boolean;
-  setShowTimeBlocks: (show: boolean) => void;
-
-  // Filters
-  uniqueCategories: string[];
-  filteredCategory: string | null;
-  setFilteredCategory: (category: string | null) => void;
-
   // Channel info
   channelData: Channel | null;
 
   // Navigation info
   days: Date[];
-  startDayIndex: number;
-  visibleDays: number;
   daysLength: number;
+  density: DensityOption;
+  filteredCategory: string | null;
+  // Search
+  searchTerm: string;
+  setDensity: (density: DensityOption) => void;
+  setFilteredCategory: (category: string | null) => void;
+  setSearchTerm: (term: string) => void;
+  setShowPastPrograms: (show: boolean) => void;
+  setShowTimeBlocks: (show: boolean) => void;
+  setUseCategories: (use: boolean) => void;
+  setViewMode: (mode: "grid" | "list") => void;
+  showPastPrograms: boolean;
+  showTimeBlocks: boolean;
+  startDayIndex: number;
+
+  // Filters
+  uniqueCategories: string[];
+
+  // Display options
+  useCategories: boolean;
+
+  // View controls
+  viewMode: "grid" | "list";
+  visibleDays: number;
 }
 
 export function ChannelSidebar({
@@ -87,7 +86,7 @@ export function ChannelSidebar({
         <div className="border-b px-4 py-3">
           <div className="flex flex-col space-y-4">
             <div className="flex items-center justify-between">
-              <span className="font-medium text-sm">View Mode</span>
+              <span className="text-sm font-medium">View Mode</span>
               <Tabs
                 className="w-auto"
                 onValueChange={(v) => setViewMode(v as "grid" | "list")}
@@ -107,7 +106,7 @@ export function ChannelSidebar({
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="font-medium text-sm">Display Density</span>
+              <span className="text-sm font-medium">Display Density</span>
               <ToggleGroup
                 onValueChange={(value) =>
                   value && setDensity(value as DensityOption)
@@ -128,7 +127,7 @@ export function ChannelSidebar({
             </div>
 
             <div className="flex items-center justify-between">
-              <label className="font-medium text-sm" htmlFor="use-categories">
+              <label className="text-sm font-medium" htmlFor="use-categories">
                 Color by category
               </label>
               <Switch
@@ -140,7 +139,7 @@ export function ChannelSidebar({
             </div>
 
             <div className="flex items-center justify-between">
-              <label className="font-medium text-sm" htmlFor="show-past">
+              <label className="text-sm font-medium" htmlFor="show-past">
                 Show past programs
               </label>
               <Switch
@@ -154,7 +153,7 @@ export function ChannelSidebar({
             {viewMode === "list" && (
               <div className="flex items-center justify-between">
                 <label
-                  className="font-medium text-sm"
+                  className="text-sm font-medium"
                   htmlFor="show-timeblocks"
                 >
                   Group by time blocks
@@ -172,11 +171,11 @@ export function ChannelSidebar({
 
         {uniqueCategories.length > 0 && (
           <div className="border-b px-4 py-3">
-            <div className="mb-2 font-medium text-sm">Filter by Category</div>
+            <div className="mb-2 text-sm font-medium">Filter by Category</div>
             <div className="max-h-[300px] space-y-1 overflow-y-auto">
               <div
                 className={cn(
-                  "cursor-pointer rounded px-2 py-1 text-sm hover:bg-muted",
+                  "hover:bg-muted cursor-pointer rounded px-2 py-1 text-sm",
                   !filteredCategory && "bg-muted font-medium"
                 )}
                 onClick={() => setFilteredCategory(null)}
@@ -190,7 +189,7 @@ export function ChannelSidebar({
                 return (
                   <div
                     className={cn(
-                      "flex cursor-pointer items-center gap-1 rounded px-2 py-1 text-sm hover:bg-muted",
+                      "hover:bg-muted flex cursor-pointer items-center gap-1 rounded px-2 py-1 text-sm",
                       filteredCategory === category && "bg-muted font-medium"
                     )}
                     key={category}
@@ -212,7 +211,7 @@ export function ChannelSidebar({
         {/* Channel info */}
         {channelData && (
           <div className="border-b px-4 py-3">
-            <div className="mb-2 font-medium text-sm">Channel Information</div>
+            <div className="mb-2 text-sm font-medium">Channel Information</div>
             <div className="flex items-center space-x-3">
               {channelData.channel.icon.light && (
                 <div className="flex-shrink-0">
@@ -243,7 +242,7 @@ export function ChannelSidebar({
         )}
       </SidebarContent>
       <SidebarFooter>
-        <div className="text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground text-center text-xs">
           {days[startDayIndex] && format(days[startDayIndex], "MMM d")} -{" "}
           {days[startDayIndex + visibleDays - 1] &&
             format(days[startDayIndex + visibleDays - 1], "MMM d")}{" "}

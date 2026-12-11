@@ -1,11 +1,12 @@
 import { TableCell, TableRow } from "@/components/ui/table";
 import { getChannelDisplayName } from "./channel-map-utils";
 import { getMergedCells } from "./merged-cells-utils";
-import { ALL_STATES, type ChannelData } from "./types";
+import type { ChannelData } from "./types";
+import { ALL_STATES } from "./types";
 
 interface ChannelRowProps {
-  network: string;
   channelNumber: string;
+  network: string;
   stateChannels: Record<string, ChannelData>;
 }
 
@@ -22,7 +23,7 @@ export function ChannelRow({
         <div className="flex items-center gap-2">
           {/* Show channel logo if available */}
           {Object.values(stateChannels)[0]?.channel_logo?.light && (
-            <div className="flex size-10 items-center justify-center rounded-md bg-muted/50">
+            <div className="bg-muted/50 flex size-10 items-center justify-center rounded-md">
               <img
                 alt=""
                 className="max-h-full max-w-full object-contain p-1"
@@ -66,7 +67,7 @@ export function ChannelRow({
                 colSpan={colspan}
                 key={`state-${state.code}`}
               >
-                <div className="font-medium text-sm">
+                <div className="text-sm font-medium">
                   {mergedCell.channel.channel_names.location ||
                     mergedCell.channel.channel_name}
                 </div>

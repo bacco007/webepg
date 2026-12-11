@@ -1,8 +1,5 @@
 {
-  "extends": [
-    "ultracite/biome/core",
-    "ultracite/biome/next"
-  ],
+  "extends": ["ultracite/biome/core", "ultracite/biome/next"],
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": {
     "enabled": true,
@@ -196,28 +193,13 @@
         "noUnresolvedImports": "off"
       },
       "nursery": {
-        "noShadow": "error",
         "useExhaustiveSwitchCases": "error",
         "useExplicitType": "off",
-        "useSortedClasses": {
-          "fix": "safe",
-          "level": "error",
-          "options": {
-            "attributes": [
-              "className"
-            ],
-            "functions": [
-              "clsx",
-              "cva",
-              "tw",
-              "twMerge",
-              "cn",
-              "twJoin"
-            ]
-          }
-        },
         "noFloatingPromises": "off",
-        "noLeakedRender": "off"
+        "useTailwindSortedClasses": {
+          "fix": "safe",
+          "level": "error"
+        }
       },
       "performance": {
         "noAccumulatingSpread": "error",
@@ -275,9 +257,7 @@
           "level": "off",
           "options": {
             "requireAscii": true,
-            "filenameCases": [
-              "kebab-case"
-            ],
+            "filenameCases": ["kebab-case"],
             "match": "[-?%]?(.+?)[.](.+)"
           }
         },
@@ -394,7 +374,9 @@
         "noConstantBinaryExpressions": "error",
         "useStaticResponseMethods": "error",
         "noUnknownAtRules": "off",
-        "noImportCycles": "off"
+        "noImportCycles": "off",
+        "noShadow": "error",
+        "noLeakedRender": "off"
       }
     }
   },
@@ -439,5 +421,10 @@
       "allowComments": false,
       "allowTrailingCommas": false
     }
+  },
+  "tailwind": {
+    "attributes": ["class", "className"],
+    "mergeFunctions": ["clsx", "tw", "twMerge", "cn", "twJoin"],
+    "variantFunctions": ["cva"]
   }
 }

@@ -13,12 +13,12 @@ import type {
 
 interface UseAdditionalChannelsReturn {
   channels: AdditionalChannel[];
-  loading: boolean;
-  error: string | null;
-  refetch: () => Promise<void>;
   createChannel: (data: CreateChannelRequest) => Promise<void>;
-  updateChannel: (id: string, data: UpdateChannelRequest) => Promise<void>;
   deleteChannel: (id: string) => Promise<void>;
+  error: string | null;
+  loading: boolean;
+  refetch: () => Promise<void>;
+  updateChannel: (id: string, data: UpdateChannelRequest) => Promise<void>;
 }
 
 export function useAdditionalChannels(): UseAdditionalChannelsReturn {

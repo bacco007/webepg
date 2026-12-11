@@ -122,27 +122,27 @@ export default function Home() {
                       className="group relative inline-flex items-center transition-transform hover:scale-105"
                       href="/"
                     >
-                      <span className="bg-linear-to-r from-primary to-primary/80 bg-clip-text font-extrabold text-5xl text-primary tracking-tight sm:text-6xl md:text-7xl">
+                      <span className="from-primary to-primary/80 text-primary bg-linear-to-r bg-clip-text text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl">
                         {siteConfig.name}
                       </span>
                       <Badge
-                        className="ml-3 bg-primary/10 px-3 py-1.5 font-semibold text-lg text-primary transition-colors hover:bg-primary/20"
+                        className="bg-primary/10 text-primary hover:bg-primary/20 ml-3 px-3 py-1.5 text-lg font-semibold transition-colors"
                         variant="secondary"
                       >
                         Beta
                       </Badge>
                     </Link>
                   </div>
-                  <h1 className="mb-6 bg-linear-to-r from-foreground to-foreground/80 bg-clip-text font-extrabold text-4xl text-transparent tracking-tight sm:text-5xl md:text-6xl">
+                  <h1 className="from-foreground to-foreground/80 mb-6 bg-linear-to-r bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl md:text-6xl">
                     Your Ultimate EPG Experience
                   </h1>
-                  <p className="mx-auto mb-10 max-w-4xl text-muted-foreground text-xl leading-relaxed">
+                  <p className="text-muted-foreground mx-auto mb-10 max-w-4xl text-xl leading-relaxed">
                     Discover a new way to explore TV schedules with our
                     innovative Electronic Program Guide. <br />
                     Stay up-to-date with your favorite shows and never miss a
                     moment of entertainment.
                   </p>
-                  <div className="flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+                  <div className="flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
                     <SourcesDropdown />
                     <TimezoneDropdown />
                   </div>
@@ -154,8 +154,8 @@ export default function Home() {
                     <Suspense
                       fallback={
                         <div className="space-y-4">
-                          <div className="h-20 animate-pulse rounded-lg bg-muted/50" />
-                          <div className="h-20 animate-pulse rounded-lg bg-muted/50" />
+                          <div className="bg-muted/50 h-20 animate-pulse rounded-lg" />
+                          <div className="bg-muted/50 h-20 animate-pulse rounded-lg" />
                         </div>
                       }
                     >
@@ -183,15 +183,15 @@ export default function Home() {
                         <Card className="p-4" key={card.link}>
                           <div className="flex items-center justify-between">
                             <div>
-                              <p className="font-semibold text-primary text-xl">
+                              <p className="text-primary text-xl font-semibold">
                                 {card.title}
                               </p>
                               <p className="font-muted-foreground">
                                 {card.description}
                               </p>
                             </div>
-                            <div className="w-fit rounded-full bg-primary/10 p-3 group-hover:bg-primary/20">
-                              <card.icon className="h-8 w-8 text-primary" />
+                            <div className="bg-primary/10 group-hover:bg-primary/20 w-fit rounded-full p-3">
+                              <card.icon className="text-primary h-8 w-8" />
                             </div>
                           </div>
                           <CardFooter className="px-1">
@@ -202,7 +202,7 @@ export default function Home() {
                                     size: "sm",
                                     variant: "ghost",
                                   }),
-                                  "inline-flex w-full group-hover:bg-primary/10"
+                                  "group-hover:bg-primary/10 inline-flex w-full"
                                 )}
                               >
                                 Explore

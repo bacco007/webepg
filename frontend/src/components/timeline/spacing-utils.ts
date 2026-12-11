@@ -7,11 +7,11 @@ import { TIMELINE_CONSTANTS } from "./constants";
 import type { TimelineSpacingMode } from "./TimelineSpacingSelector";
 
 interface SpacingCalculationParams {
-  mode: TimelineSpacingMode;
   isMobile: boolean;
-  viewportWidth?: number;
-  timelineStart: number;
+  mode: TimelineSpacingMode;
   timelineEnd: number;
+  timelineStart: number;
+  viewportWidth?: number;
 }
 
 /**

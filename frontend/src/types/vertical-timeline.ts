@@ -24,13 +24,13 @@ export type VerticalTimelineEventType =
   | "other";
 
 export interface VerticalTimelineEvent {
-  id: string;
   date: number | string; // Format: 1995 or 1995.8 (August 1995)
-  title: string;
   description?: string;
-  providers: string[]; // IDs of providers this event relates to
   event_type: VerticalTimelineEventType[]; // Array of event types
+  id: string;
+  providers: string[]; // IDs of providers this event relates to
   tags?: string[]; // Additional custom tags
+  title: string;
 }
 
 export interface VerticalTimelineEventCollection {

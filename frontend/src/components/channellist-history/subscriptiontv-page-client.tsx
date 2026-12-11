@@ -166,8 +166,8 @@ function SubscriptionTVHistoryContent() {
     <SidebarContainer>
       <SidebarHeader>
         <div className="p-2">
-          <h2 className="font-medium text-sm">Filters</h2>
-          <p className="mt-1 text-muted-foreground text-xs">
+          <h2 className="text-sm font-medium">Filters</h2>
+          <p className="text-muted-foreground mt-1 text-xs">
             Filter timeline events by provider and type
           </p>
         </div>
@@ -177,8 +177,8 @@ function SubscriptionTVHistoryContent() {
           {/* Providers Filter */}
           <Collapsible onOpenChange={setIsProvidersOpen} open={isProvidersOpen}>
             <div className="flex w-full items-center gap-1">
-              <CollapsibleTrigger className="flex flex-1 items-center justify-between rounded-md p-2 transition-colors hover:bg-muted/50">
-                <h3 className="font-semibold text-xs">Providers</h3>
+              <CollapsibleTrigger className="hover:bg-muted/50 flex flex-1 items-center justify-between rounded-md p-2 transition-colors">
+                <h3 className="text-xs font-semibold">Providers</h3>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform ${isProvidersOpen ? "rotate-180" : ""}`}
                 />
@@ -223,8 +223,8 @@ function SubscriptionTVHistoryContent() {
             open={isEventTypesOpen}
           >
             <div className="flex w-full items-center gap-1">
-              <CollapsibleTrigger className="flex flex-1 items-center justify-between rounded-md p-2 transition-colors hover:bg-muted/50">
-                <h3 className="font-semibold text-xs">Event Types</h3>
+              <CollapsibleTrigger className="hover:bg-muted/50 flex flex-1 items-center justify-between rounded-md p-2 transition-colors">
+                <h3 className="text-xs font-semibold">Event Types</h3>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform ${isEventTypesOpen ? "rotate-180" : ""}`}
                 />
@@ -263,7 +263,7 @@ function SubscriptionTVHistoryContent() {
         </div>
       </SidebarContent>
       <SidebarFooter>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {events.length} {events.length === 1 ? "event" : "events"}
           {selectedProviders.length > 0 && (
             <>
@@ -293,7 +293,7 @@ function SubscriptionTVHistoryContent() {
       <div className="relative flex h-full flex-col" ref={contentRef}>
         {/* Progress bar above timeline */}
         {events.length > 0 && (
-          <div className="shrink-0 border-b bg-background">
+          <div className="bg-background shrink-0 border-b">
             <VerticalTimelineProgress
               events={events}
               scrollContainerRef={scrollContainerRef}

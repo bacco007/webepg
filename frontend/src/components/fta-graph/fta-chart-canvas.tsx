@@ -1,6 +1,7 @@
 "use client";
 
-import { type Ref, useEffect } from "react";
+import type { Ref } from "react";
+import { useEffect } from "react";
 import { FtaAxis } from "@/components/fta-graph/fta-axis";
 import { FtaGroupHeader } from "@/components/fta-graph/fta-group-header";
 import { FtaLinkOverlay } from "@/components/fta-graph/fta-link-overlay";
@@ -174,13 +175,13 @@ export function FtaChartCanvas({
   return (
     <section
       aria-label="Australian FTA History Chart"
-      className="flex h-full min-h-0 flex-col overflow-hidden bg-background text-foreground"
+      className="bg-background text-foreground flex h-full min-h-0 flex-col overflow-hidden"
     >
       <div className="min-h-0 flex-1 overflow-auto" ref={scrollerRef}>
         <div style={{ width: FTA_LABEL_WIDTH + chartWidth }}>
-          <div className="sticky top-0 z-30 flex border-border border-b bg-background">
+          <div className="border-border bg-background sticky top-0 z-30 flex border-b">
             <div
-              className="sticky left-0 z-40 shrink-0 self-stretch border-border border-r bg-background"
+              className="border-border bg-background sticky left-0 z-40 shrink-0 self-stretch border-r"
               style={{ width: FTA_LABEL_WIDTH }}
             />
             <FtaAxis
@@ -193,7 +194,7 @@ export function FtaChartCanvas({
             />
           </div>
           {groups.length === 0 ? (
-            <p className="px-3 py-8 text-muted-foreground text-sm">
+            <p className="text-muted-foreground px-3 py-8 text-sm">
               No stations match the search and network filters.
             </p>
           ) : (

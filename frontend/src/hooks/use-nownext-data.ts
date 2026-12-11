@@ -5,8 +5,8 @@ import { sortChannelsByLCN } from "@/utils/nownext";
 
 interface UseNowNextDataReturn {
   channels: ChannelData[];
-  isLoading: boolean;
   error: string | null;
+  isLoading: boolean;
   refresh: () => Promise<void>;
 }
 

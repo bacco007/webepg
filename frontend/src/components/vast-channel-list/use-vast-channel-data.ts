@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { type ApiResponse, type ChannelData, ZONES } from "./types";
+import type { ApiResponse, ChannelData } from "./types";
+import { ZONES } from "./types";
 
 export function useVastChannelData() {
   const [channelData, setChannelData] = useState<Record<string, ChannelData[]>>(

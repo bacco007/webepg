@@ -15,9 +15,9 @@ import { Label } from "@/components/ui/label";
 import { getStoredApiKey, storeApiKey } from "@/lib/additional-channels-api";
 
 interface ApiKeyDialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
   onApiKeySet: () => void;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
 }
 
 export function ApiKeyDialog({

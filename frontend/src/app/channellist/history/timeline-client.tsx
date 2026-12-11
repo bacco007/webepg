@@ -123,14 +123,14 @@ const TimelineCard = memo(({ route }: { route: TimelineRoute }) => (
       <div
         className={cn(
           "absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100",
-          "bg-linear-to-r from-primary/10 to-transparent"
+          "from-primary/10 bg-linear-to-r to-transparent"
         )}
       />
 
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-primary/10 p-2 text-primary">
+            <div className="bg-primary/10 text-primary rounded-lg p-2">
               {route.icon}
             </div>
             <div>
@@ -168,7 +168,7 @@ const TimelineCard = memo(({ route }: { route: TimelineRoute }) => (
         <div className="pt-2">
           <Button
             asChild
-            className="w-full transition-colors group-hover:bg-primary/90"
+            className="group-hover:bg-primary/90 w-full transition-colors"
           >
             <div>
               {route.actionLabel}
@@ -353,7 +353,7 @@ function TimelineContent() {
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredTimelineRoutes.length} of {allTimelineRoutes.length}{" "}
           timelines
         </div>

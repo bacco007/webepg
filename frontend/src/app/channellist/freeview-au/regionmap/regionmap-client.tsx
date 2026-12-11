@@ -57,58 +57,58 @@ import { channelSpecColors } from "@/lib/ticker-constants";
 
 // Define the ChannelData type that matches the API response structure
 interface ChannelData {
-  channel_id: string;
-  channel_slug: string;
-  channel_name: string;
-  channel_number: string;
   channel_group: string;
+  channel_id: string;
   channel_logo: {
     light: string;
     dark: string;
   };
+  channel_name: string;
   channel_names: {
     clean: string;
     location: string;
     real: string;
   };
+  channel_network?: string;
+  channel_number: string;
+  channel_slug: string;
   other_data?: {
     channel_type?: string;
     channel_specs?: string;
   };
-  channel_network?: string;
 }
 
 interface ApiResponse {
-  date_pulled: string;
-  query: string;
-  source: string;
   data: {
     channels: ChannelData[];
   };
+  date_pulled: string;
+  query: string;
+  source: string;
 }
 
 interface SourceData {
-  id: string;
   group: string;
-  subgroup: string;
+  id: string;
   location: string;
-  url: string;
   logo: {
     light: string;
     dark: string;
   };
+  subgroup: string;
+  url: string;
 }
 
 interface AdditionalSourceMapping {
-  sourceId: string;
   additionalRegions: string[];
   customLocationName?: string;
+  sourceId: string;
 }
 
 interface MergedCell {
-  startIndex: number;
-  endIndex: number;
   channel: ChannelData | null; // Allow null for empty cells
+  endIndex: number;
+  startIndex: number;
 }
 
 // Custom hook to manage all the state and logic
@@ -833,13 +833,13 @@ function useChannelMapData() {
 
       return (
         <TableCell
-          className={`whitespace-normal border py-2 text-center ${backgroundColor}`}
+          className={`border py-2 text-center whitespace-normal ${backgroundColor}`}
           colSpan={colspan}
           key={`location-${location}`}
         >
           <div className="flex flex-col items-center justify-center gap-1">
             {logoUrl && (
-              <div className="flex size-10 items-center justify-center rounded-md bg-muted/50">
+              <div className="bg-muted/50 flex size-10 items-center justify-center rounded-md">
                 <img
                   alt=""
                   className="max-h-full max-w-full object-contain p-1"
@@ -853,7 +853,7 @@ function useChannelMapData() {
                 />
               </div>
             )}
-            <div className="font-medium text-xs">{abbreviatedChannelName}</div>
+            <div className="text-xs font-medium">{abbreviatedChannelName}</div>
           </div>
         </TableCell>
       );
@@ -865,7 +865,7 @@ function useChannelMapData() {
   const renderNotAvailableCell = useCallback(
     (location: string, colspan: number) => (
       <TableCell
-        className="whitespace-normal border bg-muted/50 py-2 text-center"
+        className="bg-muted/50 border py-2 text-center whitespace-normal"
         colSpan={colspan}
         key={`location-${location}`}
       >
@@ -892,7 +892,7 @@ function useChannelMapData() {
           className="hover:bg-muted/50"
           key={`${network}-${channelNumber}`}
         >
-          <TableCell className="sticky left-0 z-10 w-[100px] min-w-[100px] border bg-background py-2 font-medium shadow-sm">
+          <TableCell className="bg-background sticky left-0 z-10 w-[100px] min-w-[100px] border py-2 font-medium shadow-sm">
             <div className="flex items-center justify-center">
               <div className="text-center">
                 <div className="font-medium">Ch {channelNumber}</div>
@@ -1355,7 +1355,7 @@ const renderFlatViewLocationCell = ({
   if (!channel) {
     return (
       <td
-        className="h-10 border border-border px-3 text-center text-muted-foreground text-sm"
+        className="border-border text-muted-foreground h-10 border px-3 text-center text-sm"
         key={`location-${location}`}
       >
         <span className="text-muted-foreground text-xs">Not available</span>
@@ -1389,13 +1389,13 @@ const renderFlatViewLocationCell = ({
 
   return (
     <td
-      className={`h-10 border border-border px-3 text-center ${backgroundColor}`}
+      className={`border-border h-10 border px-3 text-center ${backgroundColor}`}
       colSpan={colspan}
       key={`location-${location}`}
     >
       <div className="flex flex-col items-center justify-center gap-1">
         {channel.channel_logo?.light && (
-          <div className="flex size-8 items-center justify-center rounded-md bg-muted/50">
+          <div className="bg-muted/50 flex size-8 items-center justify-center rounded-md">
             <img
               alt=""
               className="max-h-full max-w-full object-contain p-1"
@@ -1409,7 +1409,7 @@ const renderFlatViewLocationCell = ({
             />
           </div>
         )}
-        <div className="font-medium text-xs">{abbreviatedChannelName}</div>
+        <div className="text-xs font-medium">{abbreviatedChannelName}</div>
         {channel.channel_network && (
           <div className="text-muted-foreground text-xs">
             {channel.channel_network}
@@ -1475,8 +1475,8 @@ const renderFlatViewRow = ({
   );
 
   return (
-    <tr className="border-b hover:bg-muted/50" key={`channel-${channelNumber}`}>
-      <td className="sticky left-0 z-20 h-10 w-[100px] min-w-[100px] border border-border bg-background px-3 text-center font-medium shadow-sm">
+    <tr className="hover:bg-muted/50 border-b" key={`channel-${channelNumber}`}>
+      <td className="border-border bg-background sticky left-0 z-20 h-10 w-[100px] min-w-[100px] border px-3 text-center font-medium shadow-sm">
         Ch {channelNumber}
       </td>
 
@@ -1551,15 +1551,15 @@ const renderMobileFlatView = ({
 
   return (
     <div className="relative">
-      <table className="w-full border-collapse border border-border">
+      <table className="border-border w-full border-collapse border">
         <thead className="sticky top-0 z-10">
-          <tr className="border-b bg-muted/50">
-            <th className="h-10 w-[100px] min-w-[100px] border border-border bg-muted/50 px-3 text-center font-medium text-muted-foreground text-xs">
+          <tr className="bg-muted/50 border-b">
+            <th className="border-border bg-muted/50 text-muted-foreground h-10 w-[100px] min-w-[100px] border px-3 text-center text-xs font-medium">
               Channel
             </th>
             {visibleLocations.map((location) => (
               <th
-                className="h-10 border border-border px-3 text-center font-medium text-muted-foreground text-xs"
+                className="border-border text-muted-foreground h-10 border px-3 text-center text-xs font-medium"
                 key={location}
               >
                 {location}
@@ -1618,7 +1618,7 @@ const renderMobileNetworksView = ({
       return (
         <div className="mb-6" key={network}>
           <div
-            className="mb-3 flex cursor-pointer items-center justify-between rounded-md bg-muted/50 p-3"
+            className="bg-muted/50 mb-3 flex cursor-pointer items-center justify-between rounded-md p-3"
             onClick={() => toggleNetworkCollapse(network)}
           >
             <h3 className="font-bold">{network}</h3>
@@ -1697,11 +1697,11 @@ const renderDesktopNetworksView = ({
           return (
             <React.Fragment key={network}>
               <TableRow
-                className="cursor-pointer bg-muted/50 hover:bg-muted/70"
+                className="bg-muted/50 hover:bg-muted/70 cursor-pointer"
                 onClick={() => toggleNetworkCollapse(network)}
               >
                 <TableCell
-                  className="sticky left-0 z-10 border bg-muted/50 font-bold"
+                  className="bg-muted/50 sticky left-0 z-10 border font-bold"
                   colSpan={1 + visibleLocations.length}
                 >
                   <div className="flex items-center justify-between">
@@ -1724,12 +1724,12 @@ const renderDesktopNetworksView = ({
               {!isCollapsed && (
                 <>
                   <TableRow>
-                    <TableHead className="sticky left-0 z-10 w-[100px] min-w-[100px] border bg-muted py-2">
+                    <TableHead className="bg-muted sticky left-0 z-10 w-[100px] min-w-[100px] border py-2">
                       Channel
                     </TableHead>
                     {visibleLocations.map((location) => (
                       <TableHead
-                        className="w-auto whitespace-normal border py-2 text-center"
+                        className="w-auto border py-2 text-center whitespace-normal"
                         key={location}
                       >
                         {location}
@@ -1809,15 +1809,15 @@ const renderDesktopFlatView = ({
 
   return (
     <div className="w-full" style={{ height: "calc(100vh - 200px)" }}>
-      <table className="w-full table-fixed border-collapse border border-border">
+      <table className="border-border w-full table-fixed border-collapse border">
         <thead>
-          <tr className="sticky top-0 z-20 bg-background shadow-sm">
-            <th className="w-[100px] min-w-[100px] border border-border bg-background py-2 text-center text-xs shadow-sm">
+          <tr className="bg-background sticky top-0 z-20 shadow-sm">
+            <th className="border-border bg-background w-[100px] min-w-[100px] border py-2 text-center text-xs shadow-sm">
               Channel
             </th>
             {visibleLocations.map((location) => (
               <th
-                className="border border-border bg-background py-2 text-center text-xs"
+                className="border-border bg-background border py-2 text-center text-xs"
                 key={location}
               >
                 {location}
@@ -1888,7 +1888,7 @@ const ChannelMapContent = ({
   if (loading) {
     return (
       <div className="flex h-full items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
         <span className="ml-2 text-lg">Loading channel data...</span>
       </div>
     );
@@ -1922,7 +1922,7 @@ const ChannelMapContent = ({
                 })}
 
             {Object.keys(filteredChannelMap).length === 0 && (
-              <div className="rounded-md bg-muted/20 p-8 text-center">
+              <div className="bg-muted/20 rounded-md p-8 text-center">
                 {selectedSubgroup
                   ? "No results found. Try adjusting your filters."
                   : "Please select a region to view channels."}
@@ -2151,8 +2151,8 @@ export default function ChannelMapSourcesPage() {
         <div className="space-y-3">
           {/* Channel Specs Legend */}
           <Collapsible onOpenChange={setIsLegendOpen} open={isLegendOpen}>
-            <CollapsibleTrigger className="flex w-full items-center justify-between rounded-md p-2 transition-colors hover:bg-muted/50">
-              <h4 className="font-semibold text-xs">Legend: Channel Specs</h4>
+            <CollapsibleTrigger className="hover:bg-muted/50 flex w-full items-center justify-between rounded-md p-2 transition-colors">
+              <h4 className="text-xs font-semibold">Legend: Channel Specs</h4>
               <ChevronDown
                 className={`h-4 w-4 transition-transform ${isLegendOpen ? "rotate-180" : ""}`}
               />
@@ -2184,7 +2184,7 @@ export default function ChannelMapSourcesPage() {
                 >
                   <span className="text-xs">Radio</span>
                 </div>
-                <div className="rounded-md border bg-muted/50 px-2 py-1 text-center">
+                <div className="bg-muted/50 rounded-md border px-2 py-1 text-center">
                   <span className="text-xs">Not Available</span>
                 </div>
               </div>
@@ -2201,7 +2201,7 @@ export default function ChannelMapSourcesPage() {
           >
             Clear All Filters
           </Button>
-          <div className="text-center text-muted-foreground text-xs">
+          <div className="text-muted-foreground text-center text-xs">
             Showing {filteredChannels} of {totalChannels} channels
           </div>
         </div>
@@ -2213,7 +2213,7 @@ export default function ChannelMapSourcesPage() {
     return (
       <div className="flex h-full items-center justify-center">
         <Card className="p-6">
-          <h2 className="mb-4 font-bold text-destructive text-xl">Error</h2>
+          <h2 className="text-destructive mb-4 text-xl font-bold">Error</h2>
           <p>{error}</p>
           <Button className="mt-4" onClick={fetchSources}>
             <RotateCw className="mr-2 h-4 w-4" />

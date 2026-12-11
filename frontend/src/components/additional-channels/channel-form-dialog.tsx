@@ -99,11 +99,11 @@ function getChannelFormValues(
 }
 
 interface ChannelFormDialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSubmit: (data: CreateChannelRequest) => Promise<void>;
   channel?: AdditionalChannel | null;
   loading?: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSubmit: (data: CreateChannelRequest) => Promise<void>;
+  open: boolean;
 }
 
 export function ChannelFormDialog({

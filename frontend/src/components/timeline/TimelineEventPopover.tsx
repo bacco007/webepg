@@ -16,9 +16,9 @@ import { EVENT_TYPE_BADGES } from "./constants";
 import type { TimelineEvent } from "./types";
 
 interface TimelineEventPopoverProps {
-  events: TimelineEvent[];
   children: React.ReactNode;
   className?: string;
+  events: TimelineEvent[];
 }
 
 export const TimelineEventPopover: React.FC<TimelineEventPopoverProps> = ({
@@ -38,7 +38,7 @@ export const TimelineEventPopover: React.FC<TimelineEventPopoverProps> = ({
       <PopoverContent align="start" className="w-80">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="font-medium text-sm">
+            <CardTitle className="text-sm font-medium">
               Timeline Events ({events.length})
             </CardTitle>
           </CardHeader>
@@ -46,12 +46,12 @@ export const TimelineEventPopover: React.FC<TimelineEventPopoverProps> = ({
             {events.map((event, index) => (
               <div key={`${event.when}-${event.type}-${index}`}>
                 <div className="flex items-start gap-3">
-                  <div className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-xs">
+                  <div className="bg-primary/10 mt-0.5 flex h-6 w-6 items-center justify-center rounded-full text-xs">
                     {EVENT_TYPE_BADGES[event.type]}
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-sm">
+                      <span className="text-sm font-medium">
                         {event.label || event.type}
                       </span>
                       <Badge className="text-xs" variant="secondary">

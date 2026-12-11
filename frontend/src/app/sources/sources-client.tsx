@@ -13,24 +13,24 @@ import { getCookie, setCookie } from "@/lib/cookies";
 import { cn } from "@/lib/utils";
 
 interface Source {
-  id: string;
   group: string;
-  subgroup: string;
+  id: string;
   location: string;
-  url: string;
   logo?: {
     light: string;
     dark: string;
   };
+  subgroup: string;
+  url: string;
 }
 
 interface SourceStatus {
-  source_file: { status: string; date: string };
   channels: { status: string; date: string };
-  programs: { status: string; date: string };
   group: string | null;
-  subgroup: string | null;
   location: string | null;
+  programs: { status: string; date: string };
+  source_file: { status: string; date: string };
+  subgroup: string | null;
 }
 
 const STALE_THRESHOLD_HOURS = 24;
@@ -323,7 +323,7 @@ export default function SourcesPageClient() {
     <div className="flex h-full flex-col overflow-hidden">
       <div className="border-b p-3">
         <div className="relative">
-          <Search className="absolute top-2.5 left-2 size-4 text-muted-foreground" />
+          <Search className="text-muted-foreground absolute top-2.5 left-2 size-4" />
           <Input
             aria-label="Search sources"
             className="pl-8 text-sm"
@@ -367,7 +367,7 @@ export default function SourcesPageClient() {
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredSources.length} of {sources.length} sources
         </div>
       </div>
@@ -420,16 +420,16 @@ export default function SourcesPageClient() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
             {Array.from({ length: 12 }, (_, index) => (
               <div
-                className="animate-pulse rounded-lg border bg-card p-3"
+                className="bg-card animate-pulse rounded-lg border p-3"
                 key={`loading-skeleton-${index + 1}`}
               >
-                <div className="mb-2 h-8 w-24 rounded bg-muted" />
-                <div className="mb-2 h-4 w-full rounded bg-muted" />
+                <div className="bg-muted mb-2 h-8 w-24 rounded" />
+                <div className="bg-muted mb-2 h-4 w-full rounded" />
                 <div className="mb-2 flex gap-1">
-                  <div className="h-6 w-16 rounded-full bg-muted" />
-                  <div className="h-6 w-20 rounded-full bg-muted" />
+                  <div className="bg-muted h-6 w-16 rounded-full" />
+                  <div className="bg-muted h-6 w-20 rounded-full" />
                 </div>
-                <div className="h-8 w-full rounded bg-muted" />
+                <div className="bg-muted h-8 w-full rounded" />
               </div>
             ))}
           </div>
@@ -438,9 +438,9 @@ export default function SourcesPageClient() {
             {filteredSources.map((source) => (
               <div
                 className={cn(
-                  "group relative flex flex-col rounded-xl border bg-card p-4 shadow-sm transition-all focus-within:ring-2 focus-within:ring-primary/60 hover:shadow-lg",
+                  "group bg-card focus-within:ring-primary/60 relative flex flex-col rounded-xl border p-4 shadow-sm transition-all focus-within:ring-2 hover:shadow-lg",
                   selectedSourceId === source.id
-                    ? "bg-primary/5 ring-2 ring-primary/80"
+                    ? "bg-primary/5 ring-primary/80 ring-2"
                     : ""
                 )}
                 key={source.id}
@@ -460,29 +460,29 @@ export default function SourcesPageClient() {
                       />
                     </>
                   ) : (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                      <span className="font-bold text-lg text-primary">
+                    <div className="bg-primary/10 flex h-10 w-10 items-center justify-center rounded-full">
+                      <span className="text-primary text-lg font-bold">
                         {source.location.charAt(0)}
                       </span>
                     </div>
                   )}
                 </div>
 
-                <h3 className="mb-1 line-clamp-1 text-center font-bold text-base text-foreground">
+                <h3 className="text-foreground mb-1 line-clamp-1 text-center text-base font-bold">
                   {source.location}
                 </h3>
 
                 {(() => {
                   if (statusLoading) {
                     return (
-                      <div className="mb-2 flex items-center justify-center text-muted-foreground text-xs">
+                      <div className="text-muted-foreground mb-2 flex items-center justify-center text-xs">
                         Loading status...
                       </div>
                     );
                   }
                   if (statusError) {
                     return (
-                      <div className="mb-2 flex items-center justify-center text-destructive text-xs">
+                      <div className="text-destructive mb-2 flex items-center justify-center text-xs">
                         Status unavailable
                       </div>
                     );
@@ -540,7 +540,7 @@ export default function SourcesPageClient() {
 
             {filteredSources.length === 0 && (
               <div className="col-span-full flex h-40 items-center justify-center">
-                <p className="text-center text-muted-foreground">
+                <p className="text-muted-foreground text-center">
                   No sources found matching your filters. Try adjusting your
                   search criteria.
                 </p>

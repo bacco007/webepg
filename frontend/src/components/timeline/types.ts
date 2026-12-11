@@ -16,11 +16,11 @@ export type TimelineEventType =
   | "News";
 
 export interface TimelineEventBase {
-  when: YearNumber; // decimal year allowed (e.g., 2001.5 = mid-2001)
-  type: TimelineEventType;
+  href?: string; // optional link to more details
   label?: string; // short text for display
   note?: string; // longer description (tooltip/popover)
-  href?: string; // optional link to more details
+  type: TimelineEventType;
+  when: YearNumber; // decimal year allowed (e.g., 2001.5 = mid-2001)
 }
 
 export type RenameEvent = TimelineEventBase & {
@@ -62,46 +62,45 @@ export type TimelineEvent =
   | SimpleEvent;
 
 export interface TimelineSpan {
+  channelGenre?: string; // Original channel genre (preserved for icon detection)
+  class?: string; // CSS token for styling
   from: YearNumber; // inclusive
-  to?: YearNumber; // exclusive, if not provided, assumes timeline end year
-  text: string;
+  genre?: string; // Channel genre for color coding
   href?: string;
   note?: string;
-  class?: string; // CSS token for styling
-  genre?: string; // Channel genre for color coding
-  channelGenre?: string; // Original channel genre (preserved for icon detection)
+  text: string;
+  to?: YearNumber; // exclusive, if not provided, assumes timeline end year
 }
 
 export interface TimelineRow {
+  events?: TimelineEvent[];
   id: string; // unique key
   label: string; // e.g., "Channel number 5"
   spans: TimelineSpan[];
-  events?: TimelineEvent[];
 }
 
 // Unified timeline item that can be either a span or event
 export interface TimelineItem {
-  id: string;
-  type: "span" | "event";
-  when: YearNumber;
-  to?: YearNumber; // Only for spans
-  text: string;
-  eventType?: TimelineEventType; // Only for events
-  label?: string;
-  note?: string;
-  href?: string;
-  genre?: string;
-  class?: string;
   // Channel information
   channelId: string;
   channelLabel: string;
+  class?: string;
+  eventType?: TimelineEventType; // Only for events
+  genre?: string;
+  href?: string;
+  id: string;
+  label?: string;
+  note?: string;
+  text: string;
+  to?: YearNumber; // Only for spans
+  type: "span" | "event";
+  when: YearNumber;
 }
 
 // Single unified timeline document
 export interface TimelineDocV2 {
-  title: string;
-  description: string;
   axis: TimelineAxis;
+  description: string;
   eventTypes?: Record<TimelineEventType, string>;
   items: TimelineItem[]; // Single flat array of all items
   style?: {
@@ -111,72 +110,73 @@ export interface TimelineDocV2 {
     rowHeight: number;
     spanPadding: number;
   };
+  title: string;
 }
 
 export interface TimelineAxis {
-  unit: "year";
-  start: YearNumber;
   end: YearNumber; // exclusive upper bound
+  start: YearNumber;
   tickEvery?: number;
+  unit: "year";
 }
 
 export interface TimelineStyle {
-  rowHeight?: number; // px
-  labelWidth?: number; // px
   gap?: number; // px between rows
-  spanPadding?: number; // px inner padding
+  labelWidth?: number; // px
   pxPerYear?: number; // px per year (controls overall width)
+  rowHeight?: number; // px
+  spanPadding?: number; // px inner padding
 }
 
 export interface TimelineDoc {
-  title?: string;
   axis: TimelineAxis;
+  colorMap?: Record<string, string>; // Custom color mapping for genres/networks
   eventTypes?: Record<TimelineEventType, string>; // dictionary for legend/tooltip
   rows: TimelineRow[];
   style?: TimelineStyle;
-  colorMap?: Record<string, string>; // Custom color mapping for genres/networks
+  title?: string;
 }
 
 export interface TimelineProps {
-  doc: TimelineDoc;
   className?: string;
-  isLoading?: boolean;
+  doc: TimelineDoc;
   error?: string | null;
+  isLoading?: boolean;
   onEventClick?: (event: TimelineEvent) => void;
   onSpanClick?: (span: TimelineSpan) => void;
 }
 
 export interface TimelineHeaderProps {
   axis: TimelineAxis;
-  style: Required<TimelineStyle>;
   labelWidth: number;
+  style: Required<TimelineStyle>;
 }
 
 export interface TimelineRowProps {
-  row: TimelineRow;
   axis: TimelineAxis;
-  style: Required<TimelineStyle>;
-  labelWidth: number;
-  trackWidth: number;
-  ticks: number[];
+  colorMap?: Record<string, string>; // Custom color mapping
   eventTypeBadge: Record<TimelineEventType, string>;
+  labelWidth: number;
   onEventClick?: (event: TimelineEvent) => void;
   onSpanClick?: (span: TimelineSpan) => void;
-  colorMap?: Record<string, string>; // Custom color mapping
+  row: TimelineRow;
+  style: Required<TimelineStyle>;
+  ticks: number[];
+  trackWidth: number;
 }
 
 export interface TimelineEventProps {
-  event: TimelineEvent;
   axis: TimelineAxis;
-  style: Required<TimelineStyle>;
+  event: TimelineEvent;
   eventTypeBadge: Record<TimelineEventType, string>;
   onEventClick?: (event: TimelineEvent) => void;
+  style: Required<TimelineStyle>;
 }
 
 export interface TimelineSpanProps {
-  span: TimelineSpan;
   axis: TimelineAxis;
-  style: Required<TimelineStyle>;
-  onSpanClick?: (span: TimelineSpan) => void;
   colorMap?: Record<string, string>; // Custom color mapping
+  onSpanClick?: (span: TimelineSpan) => void;
+  span: TimelineSpan;
+  style: Required<TimelineStyle>;
 }

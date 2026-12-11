@@ -179,7 +179,7 @@ function MoviesPageContent() {
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredAndSortedChannels.length} of{" "}
           {data?.channels.length || 0} channels
         </div>

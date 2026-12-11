@@ -10,10 +10,10 @@ import { Switch } from "@/components/ui/switch";
 import type { Channel } from "./types";
 
 interface DebugPanelProps {
-  rawChannels: Channel[];
-  processedChannels: Channel[];
-  onToggleDeduplication: (strategy: string) => void;
   currentStrategy: string;
+  onToggleDeduplication: (strategy: string) => void;
+  processedChannels: Channel[];
+  rawChannels: Channel[];
 }
 
 export function DebugPanel({
@@ -68,7 +68,7 @@ export function DebugPanel({
         style={{ borderColor: isDuplicate ? "red" : "transparent" }}
       >
         <div
-          className="flex cursor-pointer items-center justify-between bg-muted/20 p-2 hover:bg-muted/30"
+          className="bg-muted/20 hover:bg-muted/30 flex cursor-pointer items-center justify-between p-2"
           onClick={() => toggleChannel(channelKey)}
         >
           <div className="flex items-center gap-2">
@@ -92,7 +92,7 @@ export function DebugPanel({
           <div className="bg-muted/10 p-2 text-xs">
             <div className="mb-2">
               <strong>Channel Data:</strong>
-              <pre className="mt-1 overflow-x-auto rounded bg-muted/20 p-2">
+              <pre className="bg-muted/20 mt-1 overflow-x-auto rounded p-2">
                 {JSON.stringify(
                   {
                     id: channel.channel.id,
@@ -108,7 +108,7 @@ export function DebugPanel({
 
             <div>
               <strong>Programs ({channel.programs.length}):</strong>
-              <div className="mt-1 max-h-40 overflow-x-auto rounded bg-muted/20 p-2">
+              <div className="bg-muted/20 mt-1 max-h-40 overflow-x-auto rounded p-2">
                 <table className="w-full text-left">
                   <thead>
                     <tr>
@@ -169,9 +169,9 @@ export function DebugPanel({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="flex h-[80vh] w-[90vw] max-w-4xl flex-col rounded-lg bg-background shadow-lg">
+      <div className="bg-background flex h-[80vh] w-[90vw] max-w-4xl flex-col rounded-lg shadow-lg">
         <div className="flex items-center justify-between border-b p-4">
-          <h2 className="font-bold text-xl">EPG Debug Panel</h2>
+          <h2 className="text-xl font-bold">EPG Debug Panel</h2>
           <Button onClick={() => setIsOpen(false)} size="sm" variant="ghost">
             <X size={18} />
           </Button>
@@ -182,22 +182,22 @@ export function DebugPanel({
             <div>
               <h3 className="mb-2 font-medium">Channel Statistics</h3>
               <div className="flex gap-4">
-                <div className="rounded-md bg-muted/20 p-3">
-                  <div className="font-bold text-2xl">{rawChannels.length}</div>
+                <div className="bg-muted/20 rounded-md p-3">
+                  <div className="text-2xl font-bold">{rawChannels.length}</div>
                   <div className="text-muted-foreground text-sm">
                     Raw Channels
                   </div>
                 </div>
-                <div className="rounded-md bg-muted/20 p-3">
-                  <div className="font-bold text-2xl">
+                <div className="bg-muted/20 rounded-md p-3">
+                  <div className="text-2xl font-bold">
                     {processedChannels.length}
                   </div>
                   <div className="text-muted-foreground text-sm">
                     Processed Channels
                   </div>
                 </div>
-                <div className="rounded-md bg-muted/20 p-3">
-                  <div className="font-bold text-2xl">
+                <div className="bg-muted/20 rounded-md p-3">
+                  <div className="text-2xl font-bold">
                     {duplicateChannels.length}
                   </div>
                   <div className="text-muted-foreground text-sm">
@@ -265,7 +265,7 @@ export function DebugPanel({
             <>
               <h3 className="mb-2 font-medium">Raw Channels (from API)</h3>
               {duplicateChannels.length > 0 && (
-                <div className="mb-4 rounded-md border border-destructive/20 bg-destructive/10 p-3">
+                <div className="border-destructive/20 bg-destructive/10 mb-4 rounded-md border p-3">
                   <h4 className="mb-2 font-medium">Duplicate Channel IDs</h4>
                   <div className="space-y-1">
                     {duplicateChannels.map(({ id, count, lcns }) => (

@@ -5,6 +5,7 @@ This file documents how to add new TV providers and their historical channel dat
 ## Overview
 
 The Channel History Timeline uses URL-based routing to display different providers. Each provider is accessible at:
+
 - `/channellist/history/foxtel` - Foxtel timeline
 - `/channellist/history/skynz` - Sky NZ timeline
 - `/channellist/history/freeviewau` - Freeview Australia timeline
@@ -62,7 +63,7 @@ Each provider is defined in the `timelineProviders` object in `timeline-data.ts`
 ```typescript
 export const timelineProviders: Record<string, TimelineProvider> = {
   // ... existing providers ...
-  
+
   mynewprovider: {
     id: "mynewprovider",
     name: "My New Provider",
@@ -78,32 +79,32 @@ export const timelineProviders: Record<string, TimelineProvider> = {
         end: 2024,
       },
       events: [
-        { 
-          when: 2015.3, 
-          type: "Launch", 
+        {
+          when: 2015.3,
+          type: "Launch",
           label: "Service Launches",
-          note: "Service officially launched in March 2015"
+          note: "Service officially launched in March 2015",
         },
       ],
       channels: {
         "1": [
-          { 
-            from: 2015.3, 
-            to: 2020.6, 
+          {
+            from: 2015.3,
+            to: 2020.6,
             channel_name: "Channel One",
-            channel_genre: "General"
+            channel_genre: "General",
           },
-          { 
-            from: 2020.6, 
+          {
+            from: 2020.6,
             channel_name: "Channel One HD",
-            channel_genre: "General"
+            channel_genre: "General",
           },
         ],
         "2": [
-          { 
-            from: 2015.3, 
+          {
+            from: 2015.3,
             channel_name: "Channel Two",
-            channel_genre: "Movies"
+            channel_genre: "Movies",
           },
         ],
       },
@@ -117,6 +118,7 @@ export const timelineProviders: Record<string, TimelineProvider> = {
 ## Categories
 
 Providers are automatically grouped in the sidebar by these categories:
+
 - **Pay TV** - Subscription-based traditional TV services
 - **Free-to-Air** - Free digital terrestrial television
 - **Satellite** - Satellite-based services
@@ -125,6 +127,7 @@ Providers are automatically grouped in the sidebar by these categories:
 ## Tips
 
 ### Date Format
+
 - Use decimal notation for dates within a year:
   - `2020` = Start of 2020
   - `2020.25` = End of Q1 (March)
@@ -133,15 +136,18 @@ Providers are automatically grouped in the sidebar by these categories:
   - `2020.12` = December
 
 ### Channel Numbers
+
 - Can be any string: `"1"`, `"100"`, `"HD1"`, etc.
 - Displayed in the order they appear in the data
 
 ### Event Types
+
 - `"Launch"` - New service/channel launches
 - `"Change"` - Significant changes (mergers, rebrand, etc.)
 - `"News"` - Industry news/announcements
 
 ### Optional Fields
+
 - `to` in channel spans - Omit for ongoing channels
 - `channel_genre` - Genre classification
 - `channel_notes` - Additional context
@@ -211,14 +217,15 @@ bbcone: {
 ## Data Sources
 
 When adding providers, ensure you have reliable sources for:
+
 - Launch dates
 - Channel number changes
 - Rebranding events
 - Service milestones
 
 Common sources include:
+
 - Company press releases
 - Industry archives
 - Wikipedia (verify against primary sources)
 - Historical EPG data
-

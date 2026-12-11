@@ -24,45 +24,19 @@ interface UseChannelWeeklyDataProps {
 interface UseChannelWeeklyDataReturn {
   // Data
   allPrograms: Program[];
+  calculateProgress: (start: string, end: string) => number;
   channelData: Channel | null;
+  clientTimezone: string;
   days: Date[];
   daysLength: number;
-  totalDays: number;
-  startDate: Date | null;
-
-  // State
-  isLoading: boolean;
-  error: string | null;
-  now: Date;
-  clientTimezone: string;
-  visibleDays: number;
-  startDayIndex: number;
-  useCategories: boolean;
-  viewMode: "grid" | "list";
-  selectedDay: number;
-  filteredCategory: string | null;
-  showPastPrograms: boolean;
-  searchTerm: string;
   debouncedSearchTerm: string;
   density: DensityOption;
-  showTimeBlocks: boolean;
+  error: string | null;
+  fetchData: () => Promise<void>;
+  filteredCategory: string | null;
 
   // Computed data
   filteredPrograms: Program[];
-  groupedPrograms: Record<string, Program[]>;
-  uniqueCategories: string[];
-
-  // Actions
-  setStartDayIndex: (index: number) => void;
-  setUseCategories: (use: boolean) => void;
-  setViewMode: (mode: "grid" | "list") => void;
-  setSelectedDay: (day: number) => void;
-  setFilteredCategory: (category: string | null) => void;
-  setShowPastPrograms: (show: boolean) => void;
-  setSearchTerm: (term: string) => void;
-  setDensity: (density: DensityOption) => void;
-  setShowTimeBlocks: (show: boolean) => void;
-  fetchData: () => Promise<void>;
 
   // Utility functions
   getProgramStatus: (program: Program) => {
@@ -70,36 +44,62 @@ interface UseChannelWeeklyDataReturn {
     hasEnded: boolean;
     isUpNext: boolean;
   };
-  calculateProgress: (start: string, end: string) => number;
-  handlePreviousDay: () => void;
+  groupedPrograms: Record<string, Program[]>;
   handleNextDay: () => void;
+  handlePreviousDay: () => void;
+
+  // State
+  isLoading: boolean;
+  now: Date;
+  searchTerm: string;
+  selectedDay: number;
+  setDensity: (density: DensityOption) => void;
+  setFilteredCategory: (category: string | null) => void;
+  setSearchTerm: (term: string) => void;
+  setSelectedDay: (day: number) => void;
+  setShowPastPrograms: (show: boolean) => void;
+  setShowTimeBlocks: (show: boolean) => void;
+
+  // Actions
+  setStartDayIndex: (index: number) => void;
+  setUseCategories: (use: boolean) => void;
+  setViewMode: (mode: "grid" | "list") => void;
+  showPastPrograms: boolean;
+  showTimeBlocks: boolean;
+  startDate: Date | null;
+  startDayIndex: number;
+  totalDays: number;
+  uniqueCategories: string[];
+  useCategories: boolean;
+  viewMode: "grid" | "list";
+  visibleDays: number;
 }
 
 // API response types
 interface ApiProgram {
-  start_time: string;
-  end_time: string;
-  title: string;
-  subtitle?: string;
-  description?: string;
   categories?: string[];
+  description?: string;
+  end_time: string;
   rating?: string;
+  start_time: string;
+  subtitle?: string;
+  title: string;
 }
 
 interface ApiChannel {
   channel_id: string;
+  channel_logo: {
+    light: string;
+    dark: string;
+  };
+  channel_name: string;
   channel_names: {
     clean: string;
     location: string;
     real: string;
   };
-  channel_logo: {
-    light: string;
-    dark: string;
-  };
-  channel_slug: string;
   channel_number: string;
-  channel_name: string;
+  channel_slug: string;
 }
 
 interface ApiResponse {

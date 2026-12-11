@@ -48,10 +48,10 @@ const SKELETON_COUNT = 12;
 const RELATIVE_DAY_THRESHOLD = 7;
 
 interface ApiResponse {
+  data: string[];
   date: string;
   query: string;
   source: string;
-  data: string[];
 }
 
 interface DateCardProps {
@@ -155,18 +155,18 @@ const DateCard = memo(({ date, xmltvDataSource }: DateCardProps) => {
           <div className="mb-3 flex items-start justify-between">
             <div
               className={cn(
-                "flex h-8 w-14 shrink-0 items-center justify-center rounded-lg font-bold text-base text-white shadow-sm",
+                "flex h-8 w-14 shrink-0 items-center justify-center rounded-lg text-base font-bold text-white shadow-sm",
                 isToday(date) ? "bg-primary" : getDayColor()
               )}
             >
               {dayjs(date, "YYYYMMDD").format("D/M")}
             </div>
 
-            <ChevronRight className="size-8 text-muted-foreground/90 transition-all group-hover:translate-x-0.5 group-hover:text-muted-foreground" />
+            <ChevronRight className="text-muted-foreground/90 group-hover:text-muted-foreground size-8 transition-all group-hover:translate-x-0.5" />
           </div>
 
           <div className="mb-3 flex-1 space-y-0.5">
-            <h3 className="font-semibold text-base text-foreground">
+            <h3 className="text-foreground text-base font-semibold">
               {getDayOfWeek(date)}
             </h3>
           </div>
@@ -232,7 +232,7 @@ const DateListItem = memo(({ date, xmltvDataSource }: DateListItemProps) => {
     <Link href={`/epg/${date}?source=${xmltvDataSource}`} key={date} passHref>
       <Card
         className={cn(
-          "group transition-all duration-200 hover:bg-muted/5 hover:shadow-md",
+          "group hover:bg-muted/5 transition-all duration-200 hover:shadow-md",
           isToday(date)
             ? "border-primary bg-primary/5 shadow-sm"
             : "border-border"
@@ -242,7 +242,7 @@ const DateListItem = memo(({ date, xmltvDataSource }: DateListItemProps) => {
           <div className="flex items-center gap-3">
             <div
               className={cn(
-                "flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-semibold text-sm",
+                "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
                 isToday(date)
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground"
@@ -252,7 +252,7 @@ const DateListItem = memo(({ date, xmltvDataSource }: DateListItemProps) => {
             </div>
 
             <div>
-              <h3 className="mb-1 flex items-center font-bold text-base">
+              <h3 className="mb-1 flex items-center text-base font-bold">
                 {getDayOfWeek(date)}
                 {getRelativeDay(date) && (
                   <Badge className="ml-2 px-2 text-[10px]" variant="outline">
@@ -382,9 +382,9 @@ function EPGDayListContent() {
     if (dates.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center py-12 text-center">
-          <Calendar className="mb-4 size-12 text-muted-foreground" />
-          <h3 className="mb-2 font-semibold text-lg">No dates available</h3>
-          <p className="mb-4 text-muted-foreground text-sm">
+          <Calendar className="text-muted-foreground mb-4 size-12" />
+          <h3 className="mb-2 text-lg font-semibold">No dates available</h3>
+          <p className="text-muted-foreground mb-4 text-sm">
             There are no EPG dates available for the selected source.
           </p>
           <Button onClick={handleRefresh} variant="outline">

@@ -64,11 +64,11 @@ function ProgramButton({
           variant="ghost"
         >
           <div className="w-full">
-            <div className="font-medium text-muted-foreground text-xs">
+            <div className="text-muted-foreground text-xs font-medium">
               {label}
             </div>
             <div
-              className={`truncate font-medium text-sm ${
+              className={`truncate text-sm font-medium ${
                 !program?.title || program.title === "No Program Data"
                   ? "text-muted-foreground"
                   : ""
@@ -85,7 +85,7 @@ function ProgramButton({
             {showProgress && program && (
               <div className="mt-1 h-1 w-full bg-gray-200 dark:bg-gray-700">
                 <div
-                  className="h-1 bg-primary"
+                  className="bg-primary h-1"
                   style={{
                     width: `${calculateProgress(program.start, program.stop)}%`,
                   }}
@@ -103,8 +103,8 @@ function ProgramButton({
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-1">
-            <h3 className="font-semibold text-xl">{program?.title}</h3>
-            <div className="flex items-center gap-2 text-muted-foreground text-sm">
+            <h3 className="text-xl font-semibold">{program?.title}</h3>
+            <div className="text-muted-foreground flex items-center gap-2 text-sm">
               <span>
                 {program
                   ? `${formatTime(program.start)} - ${formatTime(program.stop)}`

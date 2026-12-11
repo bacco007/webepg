@@ -3,20 +3,20 @@ import { useEffect } from "react";
 import { useMap } from "react-leaflet";
 
 interface GeoJSONFeature {
-  type: "Feature";
-  properties: {
-    NAME: string;
-    [key: string]: unknown;
-  };
   geometry: {
     type: string;
     coordinates: number[][][] | number[][];
   };
+  properties: {
+    NAME: string;
+    [key: string]: unknown;
+  };
+  type: "Feature";
 }
 
 interface GeoJSONData {
-  type: "FeatureCollection";
   features: GeoJSONFeature[];
+  type: "FeatureCollection";
 }
 
 interface TVLicenceAreasLayerProps {

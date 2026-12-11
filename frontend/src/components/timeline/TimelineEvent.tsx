@@ -61,8 +61,8 @@ export const TimelineEvent: React.FC<TimelineEventProps> = ({
           tabIndex={isClickable ? 0 : -1}
           type="button"
         >
-          <div className="h-4 w-px bg-muted-foreground/40 transition-colors group-hover:bg-primary" />
-          <div className="mt-1 select-none rounded-full border border-muted-foreground/40 bg-muted p-1.5 text-xs leading-none shadow-sm transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+          <div className="bg-muted-foreground/40 group-hover:bg-primary h-4 w-px transition-colors" />
+          <div className="border-muted-foreground/40 bg-muted group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground mt-1 rounded-full border p-1.5 text-xs leading-none shadow-sm transition-colors select-none">
             {badge || "?"}
           </div>
           {event.note && (
@@ -80,13 +80,13 @@ export const TimelineEvent: React.FC<TimelineEventProps> = ({
       >
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <div className="rounded border bg-muted px-2 py-0.5 text-xs">
+            <div className="bg-muted rounded border px-2 py-0.5 text-xs">
               {badge || "?"}
             </div>
-            <div className="font-semibold text-sm">{event.type}</div>
+            <div className="text-sm font-semibold">{event.type}</div>
           </div>
           {event.label && (
-            <div className="font-medium text-sm">{event.label}</div>
+            <div className="text-sm font-medium">{event.label}</div>
           )}
           {event.note && (
             <div className="text-muted-foreground text-xs">{event.note}</div>

@@ -15,10 +15,10 @@ import { detectTimezone } from "@/lib/timezone";
 import { cn } from "@/lib/utils";
 
 interface Timezone {
-  value: string;
-  label: string;
   group: string;
+  label: string;
   offset: number;
+  value: string;
 }
 
 interface GroupedTimezones {
@@ -144,13 +144,13 @@ export function TimezoneSelector() {
     return (
       <div className="space-y-4">
         <div className="flex items-center space-x-2">
-          <Label className="font-medium text-sm">Browser Timezone:</Label>
+          <Label className="text-sm font-medium">Browser Timezone:</Label>
           <span className="text-sm">{browserTimezone}</span>
         </div>
         <div className="space-y-2">
-          <div className="h-8 w-full animate-pulse rounded-md bg-muted" />
-          <div className="h-8 w-full animate-pulse rounded-md bg-muted" />
-          <div className="h-8 w-full animate-pulse rounded-md bg-muted" />
+          <div className="bg-muted h-8 w-full animate-pulse rounded-md" />
+          <div className="bg-muted h-8 w-full animate-pulse rounded-md" />
+          <div className="bg-muted h-8 w-full animate-pulse rounded-md" />
         </div>
       </div>
     );
@@ -159,7 +159,7 @@ export function TimezoneSelector() {
   return (
     <div className="space-y-4">
       <div className="flex items-center space-x-2">
-        <Label className="font-medium text-sm">Browser Timezone:</Label>
+        <Label className="text-sm font-medium">Browser Timezone:</Label>
         <span className="text-sm">{browserTimezone}</span>
       </div>
       <RadioGroup
@@ -191,7 +191,7 @@ export function TimezoneSelector() {
             >
               <AccordionTrigger className="py-2 hover:no-underline">
                 <div className="flex items-center space-x-2">
-                  <span className="font-medium text-sm">{groupData.group}</span>
+                  <span className="text-sm font-medium">{groupData.group}</span>
                   <span className="text-muted-foreground text-xs">
                     ({groupData.timezones.length} timezones)
                   </span>
@@ -219,19 +219,19 @@ export function TimezoneSelector() {
                         htmlFor={timezone.value}
                       >
                         <div className="flex min-w-0 items-center space-x-3">
-                          <CalendarClock className="h-4 w-4 shrink-0 text-muted-foreground" />
+                          <CalendarClock className="text-muted-foreground h-4 w-4 shrink-0" />
                           <div className="min-w-0">
                             <p className="truncate font-medium">
                               {timezone.label}
                             </p>
-                            <p className="truncate text-muted-foreground text-sm">
+                            <p className="text-muted-foreground truncate text-sm">
                               GMT{timezone.offset >= 0 ? "+" : ""}
                               {timezone.offset / 100}
                             </p>
                           </div>
                         </div>
                         {selectedTimezone?.value === timezone.value && (
-                          <Check className="h-4 w-4 shrink-0 text-primary" />
+                          <Check className="text-primary h-4 w-4 shrink-0" />
                         )}
                       </Label>
                     </div>

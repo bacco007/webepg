@@ -70,9 +70,9 @@ export default function SettingsPageClient() {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex flex-col items-start justify-between gap-4 border-b bg-background/95 p-4 backdrop-blur supports-backdrop-filter:bg-background/60 sm:flex-row sm:items-center sm:gap-0">
+      <div className="bg-background/95 supports-backdrop-filter:bg-background/60 flex flex-col items-start justify-between gap-4 border-b p-4 backdrop-blur sm:flex-row sm:items-center sm:gap-0">
         <div>
-          <h1 className="font-bold text-xl sm:text-2xl">Settings</h1>
+          <h1 className="text-xl font-bold sm:text-2xl">Settings</h1>
           <p className="text-muted-foreground text-sm">
             Manage your application preferences
           </p>
@@ -126,7 +126,7 @@ export default function SettingsPageClient() {
               <Link href="/settings/additional-channels" passHref>
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-primary/10 p-2 text-primary">
+                    <div className="bg-primary/10 text-primary rounded-lg p-2">
                       <Tv className="size-5" />
                     </div>
                     <div>
@@ -148,7 +148,7 @@ export default function SettingsPageClient() {
               <Link href="/settings/sources/remote" passHref>
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-primary/10 p-2 text-primary">
+                    <div className="bg-primary/10 text-primary rounded-lg p-2">
                       <Database className="size-5" />
                     </div>
                     <div>
@@ -170,7 +170,7 @@ export default function SettingsPageClient() {
               <Link href="/settings/sources/local" passHref>
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-primary/10 p-2 text-primary">
+                    <div className="bg-primary/10 text-primary rounded-lg p-2">
                       <Database className="size-5" />
                     </div>
                     <div>
@@ -192,7 +192,7 @@ export default function SettingsPageClient() {
               <Link href="/settings/additional-data" passHref>
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-primary/10 p-2 text-primary">
+                    <div className="bg-primary/10 text-primary rounded-lg p-2">
                       <Database className="size-5" />
                     </div>
                     <div>

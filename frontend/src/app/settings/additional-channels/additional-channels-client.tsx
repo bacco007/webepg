@@ -226,7 +226,7 @@ export default function AdditionalChannelsClient() {
             </CardHeader>
             <CardContent>
               {channels.length === 0 ? (
-                <div className="py-8 text-center text-muted-foreground">
+                <div className="text-muted-foreground py-8 text-center">
                   No channels found. Create your first channel to get started.
                 </div>
               ) : (

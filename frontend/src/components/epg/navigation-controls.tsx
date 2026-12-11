@@ -11,12 +11,12 @@ import {
 } from "@/components/ui/tooltip";
 
 interface NavigationControlsProps {
+  days: Date[];
+  daysLength: number;
+  onNext: () => void;
+  onPrevious: () => void;
   startDayIndex: number;
   visibleDays: number;
-  daysLength: number;
-  days: Date[];
-  onPrevious: () => void;
-  onNext: () => void;
 }
 
 export function NavigationControls({
@@ -28,7 +28,7 @@ export function NavigationControls({
   onNext,
 }: NavigationControlsProps) {
   return (
-    <div className="border-b bg-background px-4 py-2">
+    <div className="bg-background border-b px-4 py-2">
       <div className="flex items-center justify-between">
         <TooltipProvider>
           <Tooltip>

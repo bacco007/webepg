@@ -2,7 +2,8 @@
 
 import { AlertCircle, Bug, Home, Info, RefreshCw } from "lucide-react";
 import Link from "next/link";
-import { Component, type ErrorInfo, type ReactNode } from "react";
+import type { ErrorInfo, ReactNode } from "react";
+import { Component } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,20 +26,20 @@ interface Props {
 }
 
 interface State {
-  hasError: boolean;
   error: Error | null;
-  errorInfo: ErrorInfo | null;
   errorId: string | null;
+  errorInfo: ErrorInfo | null;
+  hasError: boolean;
   retryCount: number;
 }
 
 // Error categorization for better user experience
 interface ErrorCategory {
-  type: "network" | "runtime" | "component" | "unknown";
-  title: string;
   message: string;
-  suggestions: string[];
   severity: "low" | "medium" | "high";
+  suggestions: string[];
+  title: string;
+  type: "network" | "runtime" | "component" | "unknown";
 }
 
 function categorizeError(error: Error): ErrorCategory {
@@ -259,13 +260,13 @@ export class GlobalErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="flex min-h-screen items-center justify-center bg-background p-4">
+        <div className="bg-background flex min-h-screen items-center justify-center p-4">
           <Card className="w-full max-w-2xl">
             <CardHeader className="text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
-                <AlertCircle className="h-8 w-8 text-destructive" />
+              <div className="bg-destructive/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+                <AlertCircle className="text-destructive h-8 w-8" />
               </div>
-              <CardTitle className="font-bold text-2xl">
+              <CardTitle className="text-2xl font-bold">
                 {category?.title || "Something went wrong"}
               </CardTitle>
               <p className="text-muted-foreground">
@@ -287,7 +288,7 @@ export class GlobalErrorBoundary extends Component<Props, State> {
                     <Info className="h-4 w-4" />
                     What you can try:
                   </h4>
-                  <ul className="list-inside list-disc space-y-1 text-muted-foreground text-sm">
+                  <ul className="text-muted-foreground list-inside list-disc space-y-1 text-sm">
                     {category.suggestions.map((suggestion) => (
                       <li key={`suggestion-${suggestion}`}>{suggestion}</li>
                     ))}
@@ -305,7 +306,7 @@ export class GlobalErrorBoundary extends Component<Props, State> {
                     </Button>
                   </CollapsibleTrigger>
                   <CollapsibleContent className="mt-2">
-                    <div className="rounded-md bg-muted p-3 font-mono text-xs">
+                    <div className="bg-muted rounded-md p-3 font-mono text-xs">
                       <div className="mb-2">
                         <strong>Error:</strong> {error.message}
                       </div>

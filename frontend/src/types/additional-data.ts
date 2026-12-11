@@ -1,21 +1,38 @@
 // API response structure (nested)
 export interface AdditionalDataChannelApi {
+  chanbouq?: string;
+  chancomp?: string | null;
+  chanlcnfet?: number | null;
+  chanlcnfox?: number | null;
+  chanlcnfta1?: number | null;
+  chanlcnfta2?: number | null;
+  chanlcnfta3?: number | null;
+  channel_availability?: string;
+  channel_group?: string;
   channel_id: string;
-  channel_slug?: string;
+  channel_logo?: {
+    light?: string;
+    dark?: string;
+  };
   channel_name?: string;
+  // Legacy flat fields (for backward compatibility)
+  channel_name_location?: string;
+  channel_name_real?: string;
   channel_names?: {
     clean?: string;
     location?: string;
     real?: string;
   };
   channel_number?: string;
-  chlogo?: string;
-  channel_group?: string;
+  channel_packages?: string;
+  channel_slug?: string;
+  channel_type?: string;
   channel_url?: string;
-  channel_logo?: {
-    light?: string;
-    dark?: string;
-  };
+  chantype?: string;
+  chlogo?: string;
+  chlogo_dark?: string;
+  chlogo_light?: string;
+  guidelink?: string;
   other_data?: {
     channel_type?: string;
     channel_specs?: string;
@@ -23,59 +40,42 @@ export interface AdditionalDataChannelApi {
     channel_packages?: string;
   };
   program_count?: string | number;
-  // Legacy flat fields (for backward compatibility)
-  channel_name_location?: string;
-  channel_name_real?: string;
-  chantype?: string;
-  chancomp?: string | null;
-  chanbouq?: string;
-  chanlcnfta1?: number | null;
-  chanlcnfta2?: number | null;
-  chanlcnfta3?: number | null;
-  chanlcnfox?: number | null;
-  chanlcnfet?: number | null;
-  chlogo_light?: string;
-  chlogo_dark?: string;
-  channel_type?: string;
-  channel_availability?: string;
-  channel_packages?: string;
-  guidelink?: string;
 }
 
 // Internal normalized structure (flat)
 export interface AdditionalDataChannel {
-  channel_id: string;
-  channel_slug?: string;
-  channel_name?: string;
-  channel_name_location?: string;
-  channel_name_real?: string;
-  chantype?: string;
-  chancomp?: string | null;
-  channel_url?: string | null;
   chanbouq?: string;
+  chancomp?: string | null;
+  chanlcnfet?: number | null;
+  chanlcnfox?: number | null;
   chanlcnfta1?: number | null;
   chanlcnfta2?: number | null;
   chanlcnfta3?: number | null;
-  chanlcnfox?: number | null;
-  chanlcnfet?: number | null;
-  channel_number?: string;
-  chlogo_light?: string;
-  chlogo_dark?: string;
-  channel_group?: string;
-  channel_type?: string;
-  chlogo?: string;
   channel_availability?: string;
+  channel_group?: string;
+  channel_id: string;
+  channel_name?: string;
+  channel_name_location?: string;
+  channel_name_real?: string;
+  channel_number?: string;
   channel_packages?: string;
+  channel_slug?: string;
+  channel_type?: string;
+  channel_url?: string | null;
+  chantype?: string;
+  chlogo?: string;
+  chlogo_dark?: string;
+  chlogo_light?: string;
   guidelink?: string;
 }
 
 export interface AdditionalDataFile {
-  source_id: string;
   file_path: string;
+  file_size: number;
   filename: string;
   is_xmlepg: boolean;
-  file_size: number;
   last_modified: string;
+  source_id: string;
 }
 
 export interface AdditionalDataListResponse {
@@ -84,12 +84,12 @@ export interface AdditionalDataListResponse {
 }
 
 export interface AdditionalDataResponse {
-  source_id: string;
+  channel_count: number;
+  channels: AdditionalDataChannelApi[];
   file_path: string;
   filename: string;
   is_xmlepg: boolean;
-  channels: AdditionalDataChannelApi[];
-  channel_count: number;
+  source_id: string;
 }
 
 export interface CreateAdditionalDataRequest {
@@ -101,26 +101,26 @@ export interface UpdateAdditionalDataRequest {
 }
 
 export interface CreateAdditionalDataResponse {
-  message: string;
-  source_id: string;
+  channel_count: number;
   file_path: string;
   filename: string;
   is_xmlepg: boolean;
-  channel_count: number;
+  message: string;
+  source_id: string;
 }
 
 export interface UpdateAdditionalDataResponse {
-  message: string;
-  source_id: string;
+  channel_count: number;
   file_path: string;
   filename: string;
   is_xmlepg: boolean;
-  channel_count: number;
+  message: string;
+  source_id: string;
 }
 
 export interface DeleteAdditionalDataResponse {
-  message: string;
   file_path: string;
+  message: string;
 }
 
 export interface ApiErrorResponse {

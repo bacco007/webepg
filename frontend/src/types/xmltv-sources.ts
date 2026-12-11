@@ -1,15 +1,15 @@
 export interface SourceLogo {
-  light: string;
   dark: string;
+  light: string;
 }
 
 export interface XmltvSource {
-  id: string;
   group: string;
-  subgroup: string;
+  id: string;
   location: string;
-  url: string;
   logo?: SourceLogo;
+  subgroup: string;
+  url: string;
 }
 
 export interface SourcesResponse {
@@ -18,20 +18,20 @@ export interface SourcesResponse {
 }
 
 export interface CreateSourceRequest {
-  id: string;
   group: string;
-  subgroup: string;
+  id: string;
   location: string;
-  url: string;
   logo?: SourceLogo;
+  subgroup: string;
+  url: string;
 }
 
 export interface UpdateSourceRequest extends Partial<CreateSourceRequest> {}
 
 export interface ApiErrorResponse {
   error: string;
-  error_type: string;
   error_code: string;
+  error_type: string;
   status_code: number;
 }
 

@@ -16,11 +16,11 @@ import type { GroupBy, ViewMode } from "@/lib/nownext-types";
 
 interface ViewControlsProps {
   groupBy: GroupBy;
-  viewMode: ViewMode;
-  onGroupByChange: (groupBy: GroupBy) => void;
-  onViewModeChange: (viewMode: ViewMode) => void;
-  onRefresh: () => void;
   isLoading?: boolean;
+  onGroupByChange: (groupBy: GroupBy) => void;
+  onRefresh: () => void;
+  onViewModeChange: (viewMode: ViewMode) => void;
+  viewMode: ViewMode;
 }
 
 export function ViewControls({

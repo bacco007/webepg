@@ -39,7 +39,7 @@ export function CardView({
     <div className="space-y-8">
       {sortedGroups.map((group) => (
         <div key={group}>
-          <h2 className="mb-4 font-bold text-2xl">{group}</h2>
+          <h2 className="mb-4 text-2xl font-bold">{group}</h2>
           <div className="g5">
             {groupedChannels[group].map((channel) => (
               <ChannelCard

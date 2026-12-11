@@ -9,38 +9,38 @@ import type { TimelineEvent, TimelineSpan } from "./types";
 import { convertSimplifiedToRows } from "./utils";
 
 interface ChannelItem {
-  from?: number | string;
-  to?: number | string;
-  channel_name: string;
   channel_genre?: string;
+  channel_name: string;
   channel_network?: string;
   channel_notes?: string;
+  from?: number | string;
+  to?: number | string;
 }
 
 interface EventData {
-  when: number | string;
-  type: string;
+  href?: string;
   label?: string;
   note?: string;
-  href?: string;
+  type: string;
+  when: number | string;
 }
 
 interface SimplifiedTimelineDoc {
-  title: string;
   axis: { start: number; end: number; unit: "year" };
   channels: Record<string, ChannelItem[]>;
   events?: EventData[];
   style?: Record<string, unknown>;
+  title: string;
 }
 
 interface TimelineUnifiedProps {
+  className?: string;
+  colorBy?: "channel_genre" | "channel_network"; // Which attribute to use for coloring
+  colorMap?: Record<string, string>; // Custom color mapping
   doc: SimplifiedTimelineDoc;
   onEventClick?: (event: TimelineEvent) => void;
   onSpanClick?: (span: TimelineSpan) => void;
-  className?: string;
   pxPerYear?: number; // Custom spacing override
-  colorBy?: "channel_genre" | "channel_network"; // Which attribute to use for coloring
-  colorMap?: Record<string, string>; // Custom color mapping
 }
 
 export const TimelineUnified: React.FC<TimelineUnifiedProps> = React.memo(

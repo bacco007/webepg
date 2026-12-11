@@ -119,7 +119,7 @@ function ChannelGrid() {
         >
           Clear All Filters
         </Button>
-        <div className="mt-2 text-center text-muted-foreground text-xs">
+        <div className="text-muted-foreground mt-2 text-center text-xs">
           Showing {filteredChannels.length} of {channels.length} channels
         </div>
       </SidebarFooter>

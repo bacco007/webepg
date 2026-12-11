@@ -1,17 +1,18 @@
 import type React from "react";
 import type { Density } from "@/types/channel-map";
-import { DensityToggle, type ViewMode } from "./density-toggle";
+import type { ViewMode } from "./density-toggle";
+import { DensityToggle } from "./density-toggle";
 import { LocationSelector } from "./location-selector";
 
 interface MobileControlsProps {
+  density: Density;
   isMobile: boolean;
   locations: string[];
-  visibleLocations: string[];
-  setVisibleLocations: (locations: string[]) => void;
-  density: Density;
   setDensity: (density: Density) => void;
-  viewMode: ViewMode;
   setViewMode: (viewMode: ViewMode) => void;
+  setVisibleLocations: (locations: string[]) => void;
+  viewMode: ViewMode;
+  visibleLocations: string[];
 }
 
 export const MobileControls: React.FC<MobileControlsProps> = ({

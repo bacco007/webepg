@@ -59,10 +59,7 @@ export function getCookie(name: string): string | undefined {
       const cookieValue = parts.pop()?.split(";").shift();
       return cookieValue ? decodeURIComponent(cookieValue) : undefined;
     }
-    return;
-  } catch {
-    return;
-  }
+  } catch {}
 }
 
 export function setCookie(name: string, value: string, days = 7): void {

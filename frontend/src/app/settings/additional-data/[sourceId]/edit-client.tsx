@@ -39,8 +39,8 @@ import type {
 import type { AdditionalDataChannel } from "@/types/additional-data";
 
 interface FormData {
-  sourceId: string;
   isXmlepg: boolean;
+  sourceId: string;
 }
 
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Cant
@@ -146,14 +146,14 @@ export default function AdditionalDataEditClient({
       guidelink: data.guidelink,
     };
 
-    if (editingChannelIndex !== null) {
+    if (editingChannelIndex === null) {
+      setChannels((prev) => [...prev, channelData]);
+    } else {
       setChannels((prev) => {
         const updated = [...prev];
         updated[editingChannelIndex] = channelData;
         return updated;
       });
-    } else {
-      setChannels((prev) => [...prev, channelData]);
     }
     setShowChannelDialog(false);
     setEditingChannelIndex(null);
@@ -199,7 +199,7 @@ export default function AdditionalDataEditClient({
   };
 
   const currentEditingChannel =
-    editingChannelIndex !== null ? channels[editingChannelIndex] : null;
+    editingChannelIndex === null ? null : channels[editingChannelIndex];
 
   const channelFormData: AdditionalChannel | null = currentEditingChannel
     ? {
@@ -352,7 +352,7 @@ export default function AdditionalDataEditClient({
                 </CardHeader>
                 <CardContent>
                   {channels.length === 0 ? (
-                    <div className="rounded-lg border-2 border-dashed p-8 text-center text-muted-foreground">
+                    <div className="text-muted-foreground rounded-lg border-2 border-dashed p-8 text-center">
                       No channels added. Click "Add Channel" to get started.
                     </div>
                   ) : (

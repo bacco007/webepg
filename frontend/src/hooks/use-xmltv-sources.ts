@@ -13,13 +13,13 @@ import type {
 } from "@/types/xmltv-sources";
 
 interface UseXmltvSourcesReturn {
-  sources: XmltvSource[];
-  loading: boolean;
-  error: string | null;
-  refetch: () => Promise<void>;
   createSource: (data: CreateSourceRequest) => Promise<void>;
-  updateSource: (id: string, data: UpdateSourceRequest) => Promise<void>;
   deleteSource: (id: string) => Promise<void>;
+  error: string | null;
+  loading: boolean;
+  refetch: () => Promise<void>;
+  sources: XmltvSource[];
+  updateSource: (id: string, data: UpdateSourceRequest) => Promise<void>;
 }
 
 export function useXmltvSources(sourceType: SourceType): UseXmltvSourcesReturn {

@@ -12,8 +12,8 @@ import {
 
 interface LocationSelectorProps {
   locations: string[];
-  visibleLocations: string[];
   setVisibleLocations: (locations: string[]) => void;
+  visibleLocations: string[];
 }
 
 export const LocationSelector: React.FC<LocationSelectorProps> = ({

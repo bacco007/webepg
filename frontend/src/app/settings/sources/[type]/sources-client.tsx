@@ -192,9 +192,9 @@ export default function SourcesClient({ sourceType }: SourcesClientProps) {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex flex-col items-start justify-between gap-4 border-b bg-background/95 p-4 backdrop-blur supports-backdrop-filter:bg-background/60 sm:flex-row sm:items-center sm:gap-0">
+      <div className="bg-background/95 supports-backdrop-filter:bg-background/60 flex flex-col items-start justify-between gap-4 border-b p-4 backdrop-blur sm:flex-row sm:items-center sm:gap-0">
         <div>
-          <h1 className="font-bold text-xl sm:text-2xl">
+          <h1 className="text-xl font-bold sm:text-2xl">
             {sourceTypeLabel} Sources
           </h1>
           <p className="text-muted-foreground text-sm">
@@ -247,7 +247,7 @@ export default function SourcesClient({ sourceType }: SourcesClientProps) {
             </CardHeader>
             <CardContent>
               {sources.length === 0 ? (
-                <div className="py-8 text-center text-muted-foreground">
+                <div className="text-muted-foreground py-8 text-center">
                   No sources found. Create your first source to get started.
                 </div>
               ) : (

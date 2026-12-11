@@ -1,5 +1,6 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import {
   Antenna,
   CableIcon,
@@ -15,7 +16,6 @@ import {
   Home,
   LayoutGrid,
   List,
-  type LucideIcon,
   Map as MapIcon,
   SatelliteDish,
   Smartphone,
@@ -44,9 +44,9 @@ import {
 
 interface MenuItem {
   icon: LucideIcon;
+  items?: SubMenuItem[];
   name: string;
   url: string;
-  items?: SubMenuItem[];
 }
 
 interface SubMenuItem {

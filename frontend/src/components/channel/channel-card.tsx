@@ -26,12 +26,12 @@ interface ChannelCardProps {
 export function ChannelCard({ channel, xmltvDataSource }: ChannelCardProps) {
   return (
     <Link
-      className="h-full focus:outline-hidden focus:ring-2 focus:ring-primary"
+      className="focus:ring-primary h-full focus:ring-2 focus:outline-hidden"
       href={`/channel/${channel.channel_slug}?source=${xmltvDataSource}`}
       passHref
     >
       <Card
-        className={`flex flex-col gap-2 bg-card p-0 ${
+        className={`bg-card flex flex-col gap-2 p-0 ${
           channel.program_count === 0 ? "bg-muted grayscale" : "bg-card"
         }`}
       >
@@ -51,7 +51,7 @@ export function ChannelCard({ channel, xmltvDataSource }: ChannelCardProps) {
             </div>
           )}
           <div className="text-right">
-            <CardTitle className="font-bold text-sm">
+            <CardTitle className="text-sm font-bold">
               {getChannelDisplayNameWithAbbreviations(channel)}
             </CardTitle>
             {channel.channel_number !== "N/A" && (
@@ -62,11 +62,11 @@ export function ChannelCard({ channel, xmltvDataSource }: ChannelCardProps) {
           </div>
         </CardHeader>
         <CardContent className="grow px-4 py-1">
-          <div className="flex flex-wrap gap-1 text-12px">
+          <div className="text-12px flex flex-wrap gap-1">
             {channel.channel_group &&
             channel.channel_group !== "N/A" &&
             channel.channel_group.toLowerCase() !== "unknown" ? (
-              <Badge className="bg-primary/10 px-1.5 py-0.5 font-medium text-primary text-xs focus-visible:outline-none focus-visible:ring-primary/20 dark:bg-primary/10 dark:text-primary dark:focus-visible:ring-primary/40 [a&]:hover:bg-primary/5 dark:[a&]:hover:bg-primary/5">
+              <Badge className="bg-primary/10 text-primary focus-visible:ring-primary/20 dark:bg-primary/10 dark:text-primary dark:focus-visible:ring-primary/40 [a&]:hover:bg-primary/5 dark:[a&]:hover:bg-primary/5 px-1.5 py-0.5 text-xs font-medium focus-visible:outline-none">
                 <Building2Icon className="size-3" />
                 &nbsp; {channel.channel_group}
               </Badge>
@@ -77,11 +77,11 @@ export function ChannelCard({ channel, xmltvDataSource }: ChannelCardProps) {
             )}
           </div>
           <ScrollArea className="w-full">
-            <div className="flex flex-wrap gap-2 pt-1 text-10px">
+            <div className="text-10px flex flex-wrap gap-2 pt-1">
               {channel.other_data?.channel_specs &&
               channel.other_data.channel_specs !== "N/A" ? (
                 <Badge
-                  className="px-1.5 py-0.5 text-card-foreground/60 text-xs"
+                  className="text-card-foreground/60 px-1.5 py-0.5 text-xs"
                   variant="outline"
                 >
                   <RadioIcon className="size-3" />
@@ -100,7 +100,7 @@ export function ChannelCard({ channel, xmltvDataSource }: ChannelCardProps) {
               channel.other_data.channel_type !== "N/A" &&
               channel.other_data.channel_type !== "(none)" ? (
                 <Badge
-                  className="px-1.5 py-0.5 text-card-foreground/60 text-card-foreground/60 text-xs"
+                  className="text-card-foreground/60 px-1.5 py-0.5 text-xs"
                   variant="outline"
                 >
                   <GroupIcon className="size-3" />
