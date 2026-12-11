@@ -5,7 +5,7 @@ export const fetchtv: TimelineProvider = {
   country: "Australia",
   data: {
     axis: {
-      end: 2027,
+      end: 2028,
       start: 2010,
       unit: "year",
     },
@@ -227,7 +227,7 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Sports",
           channel_name: "Optus Sport 1 HD",
-          from: "2016.10",
+          from: "2016.3",
           to: 2019.6,
         },
         {
@@ -663,6 +663,7 @@ export const fetchtv: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "MyZen TV",
           from: 2024.4,
+          to: 2026.4
         },
       ],
       "142": [
@@ -873,6 +874,13 @@ export const fetchtv: TimelineProvider = {
           from: 2024.4,
         },
       ],
+      "163": [
+        {
+          channel_genre: "Sports",
+          channel_name: "Unbeaten",
+          from: 2026.4,
+        },
+      ],
       "165": [
         {
           channel_genre: "Sports",
@@ -885,7 +893,7 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Sports",
           channel_name: "Chelsea TV",
-          from: 2011,
+          from: 2011.2,
           to: 2015,
         },
       ],
@@ -893,7 +901,7 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Sports",
           channel_name: "City TV (Manchester City)",
-          from: 2011,
+          from: 2011.2,
           to: 2015,
         },
       ],
@@ -909,7 +917,7 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Sports",
           channel_name: "Barca TV",
-          from: 2011,
+          from: 2011.2,
           to: 2015,
         },
       ],
@@ -940,7 +948,8 @@ export const fetchtv: TimelineProvider = {
         },
       ],
       "172": [
-        { channel_genre: "News", channel_name: "CNBC Australia", from: 2019.6 },
+        { channel_genre: "News", channel_name: "CNBC Australia", from: 2019.6, to: 2026.5 },
+        { channel_genre: "News", channel_name: "CNBC Australia HD", from: 2026.5 },
       ],
       "173": [
         { channel_genre: "News", channel_name: "GB News HD", from: 2023.11 },
@@ -964,6 +973,11 @@ export const fetchtv: TimelineProvider = {
           channel_name: "Ticker News",
           from: 2023.5,
           to: 2024,
+        },
+        {
+          channel_genre: "News",
+          channel_name: "Bloomberg Originals",
+          from: 2026.6
         },
       ],
       "177": [
@@ -1133,11 +1147,11 @@ export const fetchtv: TimelineProvider = {
           to: 2024,
         },
       ],
-      "194": [
+      "196": [
         {
           channel_genre: "Streaming",
           channel_name: "ABC iview (Virtual Playlist)",
-          from: "2021.10",
+          from: "2021.10",to: 2026.5
         },
       ],
       "197": [
@@ -1150,7 +1164,7 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Streaming",
           channel_name: "ABC Kids iview (Virtual Playlist)",
-          from: 2023.3,
+          from: 2023.3, to: 2026.5
         },
       ],
       "198": [
@@ -1573,7 +1587,7 @@ export const fetchtv: TimelineProvider = {
         {
           channel_genre: "Music",
           channel_name: "Stingray CMusic",
-          from: "2023.10",
+          from: "2023.10", to: "2026.7",
         },
       ],
       "243": [
@@ -1615,6 +1629,13 @@ export const fetchtv: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "Stingray Country",
           from: 2025.9,
+        },
+      ],
+      "248": [
+        {
+          channel_genre: "Music",
+          channel_name: "Qello Concerts",
+          from: 2026.7,
         },
       ],
       "249": [

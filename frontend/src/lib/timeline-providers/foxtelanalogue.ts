@@ -5,7 +5,7 @@ export const foxtelanalogue: TimelineProvider = {
   country: "Australia",
   data: {
     axis: {
-      end: 2007,
+      end: 2008,
       start: 1995,
       unit: "year",
     },
@@ -23,7 +23,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "TV1",
           from: 1998.11,
-          to: 2007,
+          to: 2008,
         },
       ],
       "2": [
@@ -31,7 +31,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "ABC Television",
           from: 1995.1,
-          to: 2007.12,
+          to: 2008.12,
         },
       ],
       "3": [
@@ -67,7 +67,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_name: "Showtime Greats",
           channel_notes: "Encore becomes Showtime Greats",
           from: 2004.3,
-          to: 2007,
+          to: 2008,
         },
       ],
       "5": [
@@ -81,7 +81,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Kids",
           channel_name: "Nickelodeon",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "6": [
@@ -102,7 +102,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_name: "Fox Classics",
           channel_notes: "Channel split into Fox Kids and Fox Classics",
           from: 2004.2,
-          to: 2007,
+          to: 2008,
         },
       ],
       "7": [
@@ -110,7 +110,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "Channel Seven",
           from: 1995.1,
-          to: 2007.12,
+          to: 2008.12,
         },
       ],
       "8": [
@@ -139,7 +139,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_notes:
             "Channel split, Fox Kids programming moves to share with Fox Classics",
           from: 1998.11,
-          to: 2007,
+          to: 2008,
         },
       ],
       "9": [
@@ -147,7 +147,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "Channel Nine",
           from: 1995.1,
-          to: 2007.12,
+          to: 2008.12,
         },
       ],
       "10": [
@@ -155,7 +155,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "Channel Ten",
           from: 1995.1,
-          to: 2007.12,
+          to: 2008.12,
         },
       ],
       "11": [
@@ -169,7 +169,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Fox Sports",
           from: 1996.3,
-          to: 2007,
+          to: 2008,
         },
       ],
       "12": [
@@ -189,7 +189,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Fox Sports 2",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "13": [
@@ -209,7 +209,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Information",
           channel_name: "Foxtel EPG",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "14": [
@@ -235,7 +235,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Fox Sports 3",
           from: 2006,
-          to: 2007,
+          to: 2008,
         },
       ],
       "15": [
@@ -263,7 +263,7 @@ export const foxtelanalogue: TimelineProvider = {
           from: 2002.9,
           to: 2003.12,
         },
-        { channel_name: "Animal Planet", from: 2003.12, to: 2007 },
+        { channel_name: "Animal Planet", from: 2003.12, to: 2008 },
       ],
       "16": [
         {
@@ -294,7 +294,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "ESPN",
           from: 2003.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "17": [
@@ -326,7 +326,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Documentary",
           channel_name: "The History Channel",
           from: 2003.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "18": [
@@ -340,7 +340,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Documentary",
           channel_name: "National Geographic Channel",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "19": [
@@ -360,7 +360,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Documentary",
           channel_name: "Discovery Channel",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "20": [
@@ -386,7 +386,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "UK.TV",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       "21": [
@@ -412,7 +412,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Lifestyle",
           channel_name: "The LifeStyle Channel",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "22": [
@@ -439,7 +439,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "Arena",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "23": [
@@ -472,7 +472,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "W",
           from: 2003.11,
-          to: 2007,
+          to: 2008,
         },
       ],
       "24": [
@@ -516,7 +516,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "Hallmark Entertainment Network",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       "25": [
@@ -548,7 +548,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "The Comedy Channel",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "26": [
@@ -586,7 +586,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Arts",
           channel_name: "Ovation",
           from: 2003,
-          to: 2007,
+          to: 2008,
         },
       ],
       "27": [
@@ -618,7 +618,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Kids",
           channel_name: "The Disney Channel",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "28": [
@@ -638,7 +638,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Kids",
           channel_name: "Cartoon Network",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "29": [
@@ -664,7 +664,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Movie One",
           from: 2002.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "30": [
@@ -690,7 +690,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Movie Extra",
           from: 2002.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "31": [
@@ -722,7 +722,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Movie Greats",
           from: 2002.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "32": [
@@ -756,7 +756,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "TCM",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "33": [
@@ -778,7 +778,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Showtime 2",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "34": [
@@ -810,7 +810,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "News",
           channel_name: "Sky News Australia",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "35": [
@@ -836,7 +836,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "News",
           channel_name: "Fox News Channel",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "36": [
@@ -856,7 +856,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "News",
           channel_name: "CNN International",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "37": [
@@ -876,7 +876,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "News",
           channel_name: "BBC World",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "38": [
@@ -902,7 +902,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "News",
           channel_name: "CNBC",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "39": [
@@ -922,7 +922,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "News",
           channel_name: "Bloomberg",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "40": [
@@ -951,7 +951,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "News",
           channel_name: "The Weather Channel",
           from: 2003.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "41": [
@@ -976,7 +976,7 @@ export const foxtelanalogue: TimelineProvider = {
           from: 2000.12,
           to: 2001.12,
         },
-        { channel_genre: "FTA", channel_name: "SBS", from: 2001.12, to: 2007 },
+        { channel_genre: "FTA", channel_name: "SBS", from: 2001.12, to: 2008 },
       ],
       "42": [
         {
@@ -998,7 +998,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "World Movies",
           from: 2000.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "43": [
@@ -1025,7 +1025,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "Channel [V]",
           from: 2003.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "44:": [
@@ -1058,7 +1058,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "Music Max",
           from: 2004.6,
-          to: 2007,
+          to: 2008,
         },
       ],
       "45": [
@@ -1072,7 +1072,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "MTV",
           from: 2002.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "46": [
@@ -1092,7 +1092,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Shared",
           channel_name: "Main Event / Adults Only / Fashion TV",
           from: 2003.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "49": [
@@ -1113,7 +1113,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Shopping",
           channel_name: "TVSN",
           from: 2001.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "50": [
@@ -1133,7 +1133,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Sky Racing",
           from: 2003.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "51": [
@@ -1141,7 +1141,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "International",
           channel_name: "RAI Internazionale (Italian)",
           from: 2003,
-          to: 2007,
+          to: 2008,
         },
       ],
       "52": [
@@ -1155,7 +1155,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_genre: "International",
           channel_name: "Antenna Pacific (Greek)",
           from: 2003.12,
-          to: 2007,
+          to: 2008,
         },
       ],
       "53": [
@@ -1164,7 +1164,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_name: "Prime Television (Gold Coast Only)",
           channel_notes: "Gold Coast Cable only",
           from: "2000.12",
-          to: 2007,
+          to: 2008,
         },
       ],
       "54": [
@@ -1173,7 +1173,7 @@ export const foxtelanalogue: TimelineProvider = {
           channel_name: "NBN Television (Gold Coast Only)",
           channel_notes: "Gold Coast Cable only",
           from: "2000.12",
-          to: 2007,
+          to: 2008,
         },
       ],
       "55": [
@@ -1182,11 +1182,11 @@ export const foxtelanalogue: TimelineProvider = {
           channel_name: "Ten Northern NSW (Gold Coast Only)",
           channel_notes: "Gold Coast Cable only",
           from: "2000.12",
-          to: 2007,
+          to: 2008,
         },
       ],
     },
-    description: "Timeline of channel changes from 1995 to 2007",
+    description: "Timeline of channel changes from 1995 to 2008",
     events: [
       {
         label: "News Corp & Telstra Agreement",
@@ -1279,9 +1279,9 @@ export const foxtelanalogue: TimelineProvider = {
         when: 2004.3,
       },
     ],
-    title: "Foxtel Channel History (1995-2007)",
+    title: "Foxtel Channel History (1995-2008)",
   },
-  description: "Foxtel's Analogue Cable Service - 1995 to 2007",
+  description: "Foxtel's Analogue Cable Service - 1995 to 2008",
   id: "foxtelanalogue",
   name: "Foxtel (Analogue)",
 };

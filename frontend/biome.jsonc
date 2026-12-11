@@ -1,5 +1,9 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.3/schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/next"
+  ],
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -9,7 +13,6 @@
   "files": {
     "ignoreUnknown": false,
     "includes": [
-      // "**",
       "!node_modules",
       "!.next",
       "!out",
@@ -129,7 +132,6 @@
         "useSimplifiedLogicExpression": "error",
         "useWhile": "error",
         "noUselessUndefined": "error",
-        //"useImageSize": "off",
         "useMaxParams": "off"
       },
       "correctness": {
@@ -196,37 +198,25 @@
       "nursery": {
         "noShadow": "error",
         "useExhaustiveSwitchCases": "error",
-        //"noSecrets": "off",
         "useExplicitType": "off",
         "useSortedClasses": {
           "fix": "safe",
           "level": "error",
           "options": {
-            "attributes": ["className"],
-            "functions": ["clsx", "cva", "tw", "twMerge", "cn", "twJoin"]
+            "attributes": [
+              "className"
+            ],
+            "functions": [
+              "clsx",
+              "cva",
+              "tw",
+              "twMerge",
+              "cn",
+              "twJoin"
+            ]
           }
         },
         "noFloatingPromises": "off",
-        //"noNoninteractiveElementInteractions": "off",
-        //"useIndexOf": "error",
-        //"noImportantStyles": "off",
-        //"noGlobalDirnameFilename": "error",
-        //"noNestedComponentDefinitions": "error",
-        //"noRestrictedElements": "error",
-        //"useParseIntRadix": "error",
-        //"useSingleJsDocAsterisk": "error",
-        //"noProcessGlobal": "off",
-        //"useUniqueElementIds": "off",
-        // "noUnwantedPolyfillio": "error",
-        //"useGoogleFontPreconnect": "error",
-        //"useNumericSeparators": "error",
-        //"useObjectSpread": "error",
-        //"useSymbolDescription": "error",
-        //"useExportsLast": "off",
-        //"noBitwiseOperators": "error",
-        //"noTsIgnore": "error",
-        //"noUselessEscapeInString": "error"
-        //"useIterableCallbackReturn": "error"
         "noLeakedRender": "off"
       },
       "performance": {
@@ -285,7 +275,9 @@
           "level": "off",
           "options": {
             "requireAscii": true,
-            "filenameCases": ["kebab-case"],
+            "filenameCases": [
+              "kebab-case"
+            ],
             "match": "[-?%]?(.+?)[.](.+)"
           }
         },
@@ -447,6 +439,5 @@
       "allowComments": false,
       "allowTrailingCommas": false
     }
-  },
-  "extends": ["ultracite/core", "ultracite/react", "ultracite/next"]
+  }
 }

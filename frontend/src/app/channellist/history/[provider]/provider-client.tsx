@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, RotateCcw, Tv } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { parseAsInteger, useQueryStates } from "nuqs";
 import { use, useEffect, useMemo, useRef, useState } from "react";
@@ -33,6 +34,8 @@ import { Slider } from "@/components/ui/slider";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
+  type ChannelEntry,
+  channelSpans,
   getAllProviderIds,
   // getProvidersByCategory,
   getProvidersByCountryAndCategory,
@@ -153,11 +156,11 @@ interface ChannelHistorySidebarProps {
   onGenresOpenChange: (open: boolean) => void;
   onIndicatorsOpenChange: (open: boolean) => void;
   onNetworksOpenChange: (open: boolean) => void;
-  onYearRangeOpenChange: (open: boolean) => void;
   onNetworksReset: () => void;
   onNetworkToggle: (network: string, checked: boolean) => void;
-  onYearRangeReset: () => void;
   onYearRangeChange: (value: number[]) => void;
+  onYearRangeOpenChange: (open: boolean) => void;
+  onYearRangeReset: () => void;
   selectedNetworks: Set<string>;
   selectedProvider: {
     name: string;
@@ -170,17 +173,7 @@ interface ChannelHistorySidebarProps {
         start: number;
         end: number;
       };
-      channels: Record<
-        string,
-        Array<{
-          channel_name: string;
-          channel_genre?: string;
-          channel_network?: string;
-          channel_notes?: string;
-          from: number | string;
-          to?: number | string;
-        }>
-      >;
+      channels: Record<string, ChannelEntry>;
       events?: Array<{
         when: string | number;
         label: string;
@@ -572,8 +565,8 @@ export default function ChannelHistoryClient({
     }
 
     interface ChannelItem {
-      channel_name: string;
       channel_genre?: string;
+      channel_name: string;
       channel_network?: string;
       channel_notes?: string;
       from: number | string;
@@ -581,11 +574,11 @@ export default function ChannelHistoryClient({
     }
 
     interface EventItem {
-      when: number;
-      label: string;
-      type: string;
-      note?: string;
       href?: string;
+      label: string;
+      note?: string;
+      type: string;
+      when: number;
     }
 
     // Check if no filters are applied
@@ -594,9 +587,18 @@ export default function ChannelHistoryClient({
       debouncedYearRange[1] === selectedProvider.data.axis.end;
     const hasNetworkFilter = selectedNetworks.size > 0;
 
-    // If no filters applied, return original data
+    // If no filters applied, return original data with span lists.
     if (isFullRange && !hasNetworkFilter) {
-      return selectedProvider.data;
+      const channels: Record<string, ChannelItem[]> = {};
+      for (const [channelId, history] of Object.entries(
+        selectedProvider.data.channels
+      )) {
+        channels[channelId] = channelSpans(history);
+      }
+      return {
+        ...selectedProvider.data,
+        channels,
+      };
     }
 
     // Helper: check if channel item overlaps with year range
@@ -630,10 +632,10 @@ export default function ChannelHistoryClient({
 
     // Filter channels
     const filteredChannels: Record<string, ChannelItem[]> = {};
-    for (const [channelId, items] of Object.entries(
+    for (const [channelId, history] of Object.entries(
       selectedProvider.data.channels
     )) {
-      const filtered = (items as ChannelItem[]).filter(
+      const filtered = channelSpans(history).filter(
         (item) => itemOverlapsRange(item) && itemMatchesNetwork(item)
       );
       if (filtered.length > 0) {
@@ -668,20 +670,11 @@ export default function ChannelHistoryClient({
       return new Set<string>();
     }
 
-    interface ChannelItem {
-      channel_name: string;
-      channel_genre?: string;
-      channel_network?: string;
-      channel_notes?: string;
-      from: number | string;
-      to?: number | string;
-    }
-
     const networks = new Set<string>();
 
     // Check all channels in the original provider data
-    for (const items of Object.values(selectedProvider.data.channels)) {
-      for (const item of items as ChannelItem[]) {
+    for (const history of Object.values(selectedProvider.data.channels)) {
+      for (const item of channelSpans(history)) {
         if (item.channel_network) {
           networks.add(item.channel_network);
         }
@@ -949,7 +942,11 @@ export default function ChannelHistoryClient({
         </Button>
       </div> */}
 
-      {/* Spacing selector */}
+      {providerId === "ausfta" ? (
+        <Button asChild size="sm" variant="outline">
+          <Link href="/aus-fta-history-chart">History chart</Link>
+        </Button>
+      ) : null}
       <TimelineSpacingSelector onChange={setSpacingMode} value={spacingMode} />
     </div>
   );

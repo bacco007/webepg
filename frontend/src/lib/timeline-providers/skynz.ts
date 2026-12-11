@@ -5,7 +5,7 @@ export const skynz: TimelineProvider = {
   country: "New Zealand",
   data: {
     axis: {
-      end: 2027,
+      end: 2028,
       start: 1999,
       unit: "year",
     },
@@ -15,12 +15,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "Other",
           channel_name: "Mosaic",
           from: 1999,
-          to: 2004,
+          to: 2005.2,
         },
         {
           channel_genre: "Other",
           channel_name: "Preview",
-          from: 2004,
+          from: 2005.2,
           to: 2010,
         },
         {
@@ -44,7 +44,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "FTA",
-          channel_name: "TV One HD",
+          channel_name: "TV1 HD",
           from: 2008.7,
           to: 2016.1,
         },
@@ -66,11 +66,17 @@ export const skynz: TimelineProvider = {
         { channel_genre: "FTA", channel_name: "TVNZ 2 HD", from: 2016.1 },
       ],
       "3": [
-        { channel_genre: "FTA", channel_name: "TV3", from: 1999, to: 2008.7 },
+        { channel_genre: "FTA", channel_name: "TV Three", from: 1999, to: 2008.7 },
+        {
+          channel_genre: "FTA",
+          channel_name: "TV3",
+          from: 2008.7,
+          to: 2016.1,
+        },
         {
           channel_genre: "FTA",
           channel_name: "TV3 HD",
-          from: 2008.7,
+          from: 2016.1,
           to: 2017,
         },
         { channel_genre: "FTA", channel_name: "Three HD", from: 2017 },
@@ -78,7 +84,7 @@ export const skynz: TimelineProvider = {
       "4": [
         {
           channel_genre: "Entertainment",
-          channel_name: "UKTV",
+          channel_name: "UK TV",
           from: 1999,
           to: 2008,
         },
@@ -103,14 +109,14 @@ export const skynz: TimelineProvider = {
       "5": [
         {
           channel_genre: "Entertainment",
-          channel_name: "SKY 1",
+          channel_name: "Sky 1",
           from: 1999,
-          to: 2004,
+          to: 2005.2,
         },
         {
           channel_genre: "Entertainment",
-          channel_name: "the BOX",
-          from: 2004,
+          channel_name: "The Box",
+          from: 2005.2,
           to: 2018,
         },
         {
@@ -134,20 +140,20 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Entertainment",
-          channel_name: "UK.TV",
+          channel_name: "Vibe",
           from: 2008,
-          to: 2009,
+          to: 2016,
         },
         {
           channel_genre: "Entertainment",
           channel_name: "UKTV",
-          from: 2009,
+          from: 2016,
         },
       ],
       "7": [
         {
           channel_genre: "Entertainment",
-          channel_name: "E!",
+          channel_name: "E! Entertainment Television",
           from: 1999,
           to: 2008,
         },
@@ -159,7 +165,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Entertainment",
-          channel_name: "Vibe",
+          channel_name: "BBC UKTV",
           from: 2009,
         },
       ],
@@ -167,26 +173,32 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Lifestyle",
           channel_name: "The Living Channel",
-          from: 1999,
-          to: 2012,
+          from: 2002.6,
+          to: 2016,
         },
         {
           channel_genre: "Entertainment",
           channel_name: "Jones!",
-          from: 2012,
+          from: 2016,
         },
       ],
       "9": [
         {
+          channel_genre: "Shopping",
+          channel_name: "TVSN",
+          from: 1999,
+          to: 2003.12,
+        },
+        {
           channel_genre: "Lifestyle",
           channel_name: "Food Television",
           from: 2006,
-          to: 2012,
+          to: 2016,
         },
         {
           channel_genre: "Entertainment",
           channel_name: "The Zone",
-          from: 2012,
+          from: 2016,
           to: 2020,
         },
         {
@@ -242,26 +254,26 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Entertainment",
-          channel_name: "E!",
+          channel_name: "E! Entertainment",
           from: 2009,
+          to: 2016,
+        },
+        {
+          channel_genre: "Entertainment",
+          channel_name: "Comedy Central",
+          from: 2016,
         },
       ],
       "12": [
         {
           channel_genre: "Entertainment",
-          channel_name: "TV4",
-          from: 1997.6,
-          to: "2003.10",
-        },
-        {
-          channel_genre: "Entertainment",
           channel_name: "C4",
-          from: "2003.10",
+          from: 2005.2,
           to: "2011.2",
         },
         {
           channel_genre: "Entertainment",
-          channel_name: "FOUR",
+          channel_name: "Four",
           from: "2011.2",
           to: 2016.7,
         },
@@ -282,7 +294,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Entertainment",
-          channel_name: "Fashion TV",
+          channel_name: "Jones!",
           from: 2008,
           to: 2017,
         },
@@ -305,23 +317,24 @@ export const skynz: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "TAB Trackside",
           from: 1999,
-          to: 2004,
+          to: 2005.2,
         },
         {
           channel_genre: "Entertainment",
           channel_name: "E!",
-          from: 2004,
+          from: 2005.2,
           to: 2010,
         },
         {
           channel_genre: "Music",
           channel_name: "MTV",
           from: 2010,
+          to: 2016,
         },
         {
           channel_genre: "Entertainment",
-          channel_name: "MTV",
-          from: 2012,
+          channel_name: "E!",
+          from: 2016,
           to: 2025.12,
         },
         {
@@ -347,13 +360,19 @@ export const skynz: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "Comedy Central",
           from: 2011,
+          to: 2016,
+        },
+        {
+          channel_genre: "Entertainment",
+          channel_name: "MTV",
+          from: 2016,
         },
       ],
       "16": [
         {
           channel_genre: "Entertainment",
           channel_name: "TLC",
-          from: 1999,
+          from: 2005.2,
           to: 2010,
         },
         {
@@ -362,38 +381,56 @@ export const skynz: TimelineProvider = {
           from: 2010,
           to: 2011,
         },
-        { channel_genre: "Entertainment", channel_name: "U", from: 2011 },
+        {
+          channel_genre: "Entertainment",
+          channel_name: "The Zone HD",
+          from: 2011,
+          to: 2016,
+        },
+        {
+          channel_genre: "Entertainment",
+          channel_name: "TLC",
+          from: 2016,
+          to: 2020,
+        },
+        { channel_genre: "Entertainment", channel_name: "U", from: 2020 },
       ],
       "17": [
         {
           channel_genre: "Lifestyle",
           channel_name: "Living Channel",
-          from: 1999,
+          from: 2005.2,
           to: 2010,
         },
         {
           channel_genre: "FTA",
           channel_name: "TVNZ Heartland",
           from: 2010,
+          to: 2016,
+        },
+        {
+          channel_genre: "Lifestyle",
+          channel_name: "The Living Channel",
+          from: 2016,
         },
       ],
       "18": [
         {
           channel_genre: "Lifestyle",
           channel_name: "Food TV",
-          from: 1999,
-          to: 2012,
+          from: 2005.2,
+          to: "2012.10",
         },
         {
           channel_genre: "Entertainment",
           channel_name: "The Shopping Channel",
-          from: 2012,
-          to: 2013.11,
+          from: "2012.10",
+          to: 2016,
         },
         {
           channel_genre: "Lifestyle",
           channel_name: "Food TV",
-          from: 2013.11,
+          from: 2016,
           to: 2021.3,
         },
         {
@@ -407,7 +444,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Entertainment",
           channel_name: "Maori Television",
-          from: 1999,
+          from: 2005.2,
           to: 2020,
         },
         {
@@ -420,14 +457,14 @@ export const skynz: TimelineProvider = {
       "20": [
         {
           channel_genre: "Movies",
-          channel_name: "SKY Movies 1",
+          channel_name: "Sky Movies",
           from: 1999,
-          to: 2008,
+          to: 2004,
         },
         {
           channel_genre: "Movies",
-          channel_name: "SKY Movies",
-          from: 2008,
+          channel_name: "Sky Movies 1",
+          from: 2004,
           to: 2008.7,
         },
         {
@@ -445,8 +482,14 @@ export const skynz: TimelineProvider = {
       "21": [
         {
           channel_genre: "Movies",
-          channel_name: "SKY Movies 2",
+          channel_name: "Sky MovieMax",
           from: 1999,
+          to: 2004,
+        },
+        {
+          channel_genre: "Movies",
+          channel_name: "Sky Movies 2",
+          from: 2004,
           to: 2008.7,
         },
         {
@@ -454,12 +497,6 @@ export const skynz: TimelineProvider = {
           channel_name: "Sky Movies 2 HD",
           from: 2008.7,
           to: 2013.11,
-        },
-        {
-          channel_genre: "Movies",
-          channel_name: "Sky Movies Extra HD",
-          from: 2013.11,
-          to: 2017,
         },
         {
           channel_genre: "Lifestyle",
@@ -515,6 +552,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "MGM",
           from: 2004,
+          to: 2012,
+        },
+        {
+          channel_genre: "Shopping",
+          channel_name: "Yesshop",
+          from: 2012,
           to: 2016.3,
         },
         { channel_genre: "FTA", channel_name: "TVNZ Duke", from: 2016.3 },
@@ -527,9 +570,15 @@ export const skynz: TimelineProvider = {
           to: 2013.11,
         },
         {
-          channel_genre: "Entertainment",
-          channel_name: "Choice TV",
+          channel_genre: "Shopping",
+          channel_name: "TVSN",
           from: 2013.11,
+          to: 2016,
+        },
+        {
+          channel_genre: "Lifestyle",
+          channel_name: "Choice TV",
+          from: 2016,
           to: 2022.3,
         },
         { channel_genre: "Entertainment", channel_name: "Rush", from: 2022.3 },
@@ -538,7 +587,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Other",
           channel_name: "Mosaic",
-          from: 1999,
+          from: 2005.2,
           to: 2006,
         },
         {
@@ -554,9 +603,15 @@ export const skynz: TimelineProvider = {
           to: 2013.11,
         },
         {
+          channel_genre: "Lifestyle",
+          channel_name: "The Travel Channel",
+          from: 2013.11,
+          to: 2016,
+        },
+        {
           channel_genre: "Entertainment",
           channel_name: "The Shopping Channel",
-          from: 2013.11,
+          from: 2016,
           to: 2024.11,
         },
         { channel_genre: "Music", channel_name: "Juice TV", from: 2024.11 },
@@ -565,33 +620,57 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Shopping",
           channel_name: "YesShop",
-          from: 1999,
+          from: 2005.2,
           to: 2012,
+        },
+        {
+          channel_genre: "Lifestyle",
+          channel_name: "Choice TV",
+          from: 2012,
+          to: 2016,
+        },
+        {
+          channel_genre: "Shopping",
+          channel_name: "Yesshop",
+          from: 2016,
+          to: 2017,
         },
         {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 2012,
+          from: 2017,
         },
       ],
       "27": [
         {
           channel_genre: "Shopping",
           channel_name: "TVSN",
-          from: 2004,
+          from: 2005.2,
           to: 2012,
+        },
+        {
+          channel_genre: "Arts",
+          channel_name: "The Arts Channel",
+          from: 2012,
+          to: 2016,
+        },
+        {
+          channel_genre: "Shopping",
+          channel_name: "TVSN",
+          from: 2016,
+          to: 2017,
         },
         {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 2012,
+          from: 2017,
         },
       ],
       "28": [
         {
           channel_genre: "Other",
           channel_name: "Preview",
-          from: 1999,
+          from: 2005.2,
           to: 2010,
         },
         {
@@ -610,7 +689,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "FTA",
           channel_name: "Three Life",
-          from: 1999,
+          from: 2005.2,
           to: 2010,
         },
         {
@@ -637,12 +716,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "Juice TV",
           from: 1999,
-          to: 2004,
+          to: 2005.2,
         },
         {
           channel_genre: "Movies",
           channel_name: "Sky Movies",
-          from: 2004,
+          from: 2005.2,
           to: 2007,
         },
         {
@@ -668,12 +747,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "J2",
           from: 1999,
-          to: 2004,
+          to: 2005.2,
         },
         {
           channel_genre: "Movies",
           channel_name: "Sky Movies Max",
-          from: 2004,
+          from: 2005.2,
           to: 2007,
         },
         {
@@ -705,12 +784,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "C4",
           from: 1999,
-          to: 2004,
+          to: 2005.2,
         },
         {
           channel_genre: "Movies",
           channel_name: "Sky Movies Action",
-          from: 2004,
+          from: 2005.2,
           to: 2007,
         },
         {
@@ -738,7 +817,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Movies Action HD",
+          channel_name: "Sky Movies Greats HD",
           from: 2012,
         },
       ],
@@ -746,7 +825,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Entertainment",
           channel_name: "Maori Television",
-          from: 2004,
+          from: 2002,
           to: 2007.7,
         },
         {
@@ -763,7 +842,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Movies Greats HD",
+          channel_name: "Sky Movies Classics",
           from: 2013.11,
         },
       ],
@@ -771,7 +850,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Sports",
           channel_name: "ESPN",
-          from: 1999,
+          from: 2005.2,
           to: 2008,
         },
         {
@@ -796,15 +875,15 @@ export const skynz: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "ESPN HD",
           from: 2012,
+          to: 2012,
+        },
+        {
+          channel_genre: "Movies",
+          channel_name: "Sky Movies Action",
+          from: 2012,
         },
       ],
       "35": [
-        {
-          channel_genre: "Sports",
-          channel_name: "TAB Trackside",
-          from: 1999,
-          to: 2004,
-        },
         {
           channel_genre: "Entertainment",
           channel_name: "MTV New Zealand",
@@ -836,8 +915,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Movies Pop-Up HD",
-          channel_notes: "Popup Channel",
+          channel_name: "Sky Movies Popup HD",
           from: 2012,
           to: 2019,
         },
@@ -858,19 +936,19 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Sports",
           channel_name: "The Rugby Channel",
-          from: 2002,
-          to: 2004,
-        },
-        {
-          channel_genre: "Sports",
-          channel_name: "The Rugby Channel",
-          from: 2004,
+          from: 2005.2,
           to: 2010,
         },
         {
           channel_genre: "Sports",
           channel_name: "Trackside",
           from: 2010,
+          to: 2016,
+        },
+        {
+          channel_genre: "Movies",
+          channel_name: "Sky Movies Family Popup HD",
+          from: 2016,
         },
       ],
       "37": [
@@ -904,32 +982,44 @@ export const skynz: TimelineProvider = {
           channel_genre: "PPV",
           channel_name: "SKY ARENA",
           from: 2008,
+          to: 2013.11,
+        },
+        {
+          channel_genre: "Movies",
+          channel_name: "TCM",
+          from: 2013.11,
         },
       ],
       "39": [
         {
           channel_genre: "Movies",
           channel_name: "Rialto Channel",
-          from: 2004,
-          to: 2011.3,
+          from: 2005.2,
+          to: 2016,
         },
         {
           channel_genre: "PPV",
           channel_name: "SKY ARENA HD",
-          from: 2011.3,
+          from: 2016,
         },
       ],
       "40": [
         {
+          channel_genre: "Entertainment",
+          channel_name: "Hallmark Channel",
+          from: 1999,
+          to: 2003.12,
+        },
+        {
           channel_genre: "Kids",
           channel_name: "Disney Channel",
-          from: 1999,
-          to: 2020,
+          from: 2003.12,
+          to: 2014,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office",
-          from: 2020,
+          channel_name: "Sky Box Office Movies",
+          from: 2014,
         },
       ],
       "41": [
@@ -953,7 +1043,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office",
+          channel_name: "Sky Box Office Movies",
           from: 2012,
         },
       ],
@@ -965,15 +1055,9 @@ export const skynz: TimelineProvider = {
           to: 2012,
         },
         {
-          channel_genre: "Kids",
-          channel_name: "Cartoon Network",
-          from: 2012,
-          to: 2020,
-        },
-        {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office",
-          from: 2020,
+          channel_name: "Sky Box Office Movies",
+          from: 2012,
         },
       ],
       "43": [
@@ -1012,7 +1096,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Shopping",
           channel_name: "TVSN",
-          from: 1999,
+          from: 2003.12,
           to: 2006,
         },
         {
@@ -1145,7 +1229,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Documentary",
           channel_name: "Animal Planet",
-          from: 1999,
+          from: 200,
           to: 2004,
         },
         {
@@ -1182,7 +1266,7 @@ export const skynz: TimelineProvider = {
       "54": [
         {
           channel_genre: "News",
-          channel_name: "Sky News Australia",
+          channel_name: "Sky News Australia New Zealand",
           from: 1999,
           to: 2006,
         },
@@ -1202,6 +1286,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Sky Sport 4 HD",
           from: 2008.7,
+          to: 2016,
+        },
+        {
+          channel_genre: "Sports",
+          channel_name: "Sky Sport 4",
+          from: 2016,
         },
       ],
       "55": [
@@ -1209,12 +1299,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "News",
           channel_name: "BBC World",
           from: 1999,
-          to: 2004,
+          to: 2005.2,
         },
         {
           channel_genre: "Sports",
           channel_name: "Sky Sport Pop-Up",
-          from: 2004,
+          from: 2005.2,
           to: 2008.7,
         },
         {
@@ -1240,12 +1330,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "News",
           channel_name: "CNN International",
           from: 1999,
-          to: 2004,
+          to: 2005.2,
         },
         {
           channel_genre: "Sports",
           channel_name: "Sky Sport Pop-Up",
-          from: 2004,
+          from: 2005.2,
           to: 2008.7,
         },
         {
@@ -1267,6 +1357,12 @@ export const skynz: TimelineProvider = {
         },
       ],
       "57": [
+        {
+          channel_genre: "News",
+          channel_name: "CNBC Australia",
+          from: 1999,
+          to: 2004,
+        },
         {
           channel_genre: "Sports",
           channel_name: "Sky Sport Pop-Up",
@@ -1327,7 +1423,7 @@ export const skynz: TimelineProvider = {
           channel_genre: "Arts",
           channel_name: "The Arts Channel",
           from: 1999,
-          to: 2004,
+          to: 2008,
         },
         {
           channel_genre: "Entertainment",
@@ -1350,6 +1446,12 @@ export const skynz: TimelineProvider = {
 
       "60": [
         {
+          channel_genre: "PPV",
+          channel_name: "Sky Box Office",
+          from: 1999,
+          to: 2006,
+        },
+        {
           channel_genre: "Music",
           channel_name: "MTV New Zealand",
           from: 2006,
@@ -1371,37 +1473,43 @@ export const skynz: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "MTV Hits",
           from: 2011,
+          to: 2016,
+        },
+        {
+          channel_genre: "Sports",
+          channel_name: "ESPN",
+          from: 2016,
         },
       ],
       "61": [
         {
           channel_genre: "Movies",
           channel_name: "Sky Box Office Movies",
-          from: 2006,
+          from: 1999,
           to: 2011,
         },
         {
           channel_genre: "Music",
           channel_name: "MTV Classic",
           from: 2011.6,
+          to: 2016,
+        },
+        {
+          channel_genre: "Sports",
+          channel_name: "ESPN 2 HD",
+          from: 2016,
         },
       ],
       "62": [
         {
-          channel_genre: "Music",
-          channel_name: "Juice TV",
+          channel_genre: "Movies",
+          channel_name: "Sky Box Office Movies",
           from: 1999,
-          to: 2004,
-        },
-        {
-          channel_genre: "Music",
-          channel_name: "Juice TV",
-          from: 2004,
           to: 2006,
         },
         {
-          channel_genre: "Movies",
-          channel_name: "Sky Box Office Movies",
+          channel_genre: "Music",
+          channel_name: "Juice TV",
           from: 2006,
           to: 2012,
         },
@@ -1413,27 +1521,33 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Sports",
-          channel_name: "TAB Trackside 1 HD",
+          channel_name: "TAB Trackside 1",
           from: 2014.8,
+          to: 2016,
+        },
+        {
+          channel_genre: "Sports",
+          channel_name: "TAB Trackside 1 HD",
+          from: 2016,
         },
       ],
       "63": [
         {
-          channel_genre: "Music",
-          channel_name: "J2",
+          channel_genre: "Movies",
+          channel_name: "Sky Box Office Movies",
           from: 1999,
-          to: 2004,
+          to: 2006,
         },
         {
           channel_genre: "Music",
           channel_name: "J2",
-          from: 2004,
-          to: 2006,
+          from: 2006,
+          to: 2008,
         },
         {
           channel_genre: "Movies",
           channel_name: "Sky Box Office Movies",
-          from: 2006,
+          from: 2008,
           to: 2008,
         },
         {
@@ -1450,36 +1564,42 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Sports",
-          channel_name: "TAB Trackside 2 HD",
+          channel_name: "TAB Trackside 2",
           from: 2014.8,
+          to: 2016,
+        },
+        {
+          channel_genre: "Sports",
+          channel_name: "TAB Trackside 2 HD",
+          from: 2016,
         },
       ],
       "64": [
         {
-          channel_genre: "Entertainment",
-          channel_name: "C4",
-          from: 1999,
-          to: 2004,
-        },
-        {
-          channel_genre: "Entertainment",
-          channel_name: "C4",
-          from: 2004,
-          to: 2006,
-        },
-        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office Movies",
-          from: 2006,
+          from: 1999,
           to: 2012,
         },
         {
           channel_genre: "Entertainment",
           channel_name: "C4",
           from: 2012,
+          to: 2016,
+        },
+        {
+          channel_genre: "Sports",
+          channel_name: "Rugby Channel",
+          from: 2016,
         },
       ],
       "65": [
+        {
+          channel_genre: "Movies",
+          channel_name: "Sky Box Office Movies",
+          from: 1999,
+          to: 2006,
+        },
         {
           channel_genre: "Entertainment",
           channel_name: "Alt TV",
@@ -1500,15 +1620,21 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "PPV",
-          channel_name: "Sky Arena HD",
+          channel_name: "Sky Arena PPV",
           from: 2012,
+          to: 2016,
+        },
+        {
+          channel_genre: "PPV",
+          channel_name: "Sky Arena PPV HD",
+          from: 2016,
         },
       ],
       "66": [
         {
           channel_genre: "Movies",
           channel_name: "Sky Box Office Movies",
-          from: 2006,
+          from: 1999,
           to: 2010,
         },
         {
@@ -1521,14 +1647,28 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Movies",
           channel_name: "Sky Box Office Movies",
+          from: 1999,
+          to: 2006,
+        },
+        {
+          channel_genre: "Movies",
+          channel_name: "Sky Box Office Movies",
           from: 2006,
+        },
+      ],
+      "68": [
+        {
+          channel_genre: "Movies",
+          channel_name: "Sky Box Office Movies",
+          from: 1999,
+          to: 2006,
         },
       ],
       "70": [
         {
           channel_genre: "Documentary",
           channel_name: "Discovery Channel",
-          from: 1999,
+          from: 2005.2,
           to: 2016,
         },
         {
@@ -1546,7 +1686,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Documentary",
-          channel_name: "CI",
+          channel_name: "Crime + Investigation",
           from: 2009,
           to: 2024.8,
         },
@@ -1560,7 +1700,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Documentary",
           channel_name: "National Geographic Channel",
-          from: 1999,
+          from: 2005.2,
           to: 2009,
         },
         {
@@ -1580,7 +1720,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Documentary",
           channel_name: "History",
-          from: 1999,
+          from: 2005.2,
           to: 2009,
         },
         {
@@ -1611,7 +1751,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Documentary",
           channel_name: "Documentary Channel",
-          from: 1999,
+          from: 2005.2,
           to: 2008,
         },
         {
@@ -1636,7 +1776,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Adult",
           channel_name: "Playboy TV",
-          from: 2006,
+          from: 1999,
           to: 2012,
         },
         {
@@ -1659,8 +1799,8 @@ export const skynz: TimelineProvider = {
       ],
       "76": [
         {
-          channel_genre: "Documentary",
-          channel_name: "Animal Planet",
+          channel_genre: "Adult",
+          channel_name: "Spice",
           from: 1999,
           to: 2011,
         },
@@ -1677,8 +1817,8 @@ export const skynz: TimelineProvider = {
       ],
       "77": [
         {
-          channel_genre: "Special Interest",
-          channel_name: "Garage",
+          channel_genre: "Adult",
+          channel_name: "Spice 2",
           from: 1999,
           to: 2010.5,
         },
@@ -1692,14 +1832,19 @@ export const skynz: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "TVNZ 7",
           from: 2011,
-          to: 2018.8,
+          to: 2012.6,
+        },
+        {
+          channel_genre: "Lifestyle",
+          channel_name: "Garage TV",
+          from: 2016,
         },
       ],
       "78": [
         {
           channel_genre: "Lifestyle",
-          channel_name: "ChoiceTV",
-          from: 2012,
+          channel_name: "Choice TV",
+          from: 2012.9,
         },
       ],
       "79": [
@@ -1710,7 +1855,21 @@ export const skynz: TimelineProvider = {
           to: 2016,
         },
       ],
+      "80": [
+        {
+          channel_genre: "International",
+          channel_name: "World TV - JTV",
+          from: 2000.5,
+          to: 2006.3,
+        },
+      ],
       "81": [
+        {
+          channel_genre: "International",
+          channel_name: "World TV - KTV",
+          from: 2000.5,
+          to: 2006.3,
+        },
         {
           channel_genre: "FTA",
           channel_name: "TV One +1",
@@ -1726,6 +1885,12 @@ export const skynz: TimelineProvider = {
       ],
       "82": [
         {
+          channel_genre: "International",
+          channel_name: "World TV - CTV1",
+          from: 2000.5,
+          to: 2006.3,
+        },
+        {
           channel_genre: "Entertainment",
           channel_name: "Te Reo",
           from: 2008.3,
@@ -1733,6 +1898,12 @@ export const skynz: TimelineProvider = {
         },
       ],
       "83": [
+        {
+          channel_genre: "International",
+          channel_name: "World TV - CTV2",
+          from: 2000.5,
+          to: 2006.3,
+        },
         {
           channel_genre: "FTA",
           channel_name: "TV3 +1",
@@ -1751,16 +1922,30 @@ export const skynz: TimelineProvider = {
           from: 2016,
         },
       ],
+      "84": [
+        {
+          channel_genre: "International",
+          channel_name: "World TV - CTV3",
+          from: 2000.5,
+          to: 2006.3,
+        },
+      ],
       "85": [
+        {
+          channel_genre: "International",
+          channel_name: "World TV - CTV5",
+          from: 2000.5,
+          to: 2006.3,
+        },
         {
           channel_genre: "News",
           channel_name: "Sky News New Zealand",
-          from: 1999,
+          from: 2008,
           to: 2012,
         },
         {
           channel_genre: "News",
-          channel_name: "Sky News",
+          channel_name: "Sky News New Zealand",
           from: 2012,
           to: 2016,
         },
@@ -1772,9 +1957,15 @@ export const skynz: TimelineProvider = {
       ],
       "86": [
         {
+          channel_genre: "International",
+          channel_name: "World TV - CTV4",
+          from: 2000.5,
+          to: 2006.3,
+        },
+        {
           channel_genre: "News",
           channel_name: "Parliament TV",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
@@ -1787,13 +1978,19 @@ export const skynz: TimelineProvider = {
           channel_genre: "News",
           channel_name: "Parliament TV",
           from: 2012,
+          to: 2016,
+        },
+        {
+          channel_genre: "News",
+          channel_name: "Parliament TV HD",
+          from: 2016,
         },
       ],
       "87": [
         {
           channel_genre: "News",
           channel_name: "CNN International",
-          from: 1999,
+          from: 2005.2,
           to: 2012,
         },
         {
@@ -1806,7 +2003,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "News",
           channel_name: "Fox News Channel",
-          from: 1999,
+          from: 2005.2,
           to: 2012,
         },
         {
@@ -1819,7 +2016,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "News",
           channel_name: "BBC World News",
-          from: 1999,
+          from: 2005.2,
           to: 2008,
         },
         {
@@ -1848,8 +2045,8 @@ export const skynz: TimelineProvider = {
       ],
       "90": [
         {
-          channel_genre: "News",
-          channel_name: "Sky News NZ",
+          channel_genre: "Special Interest",
+          channel_name: "Southland TV",
           from: 1999,
           to: 2006,
         },
@@ -1875,7 +2072,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "News",
           channel_name: "CNBC",
-          from: 1999,
+          from: 2005.2,
           to: 2012,
         },
         {
@@ -1887,8 +2084,8 @@ export const skynz: TimelineProvider = {
       "92": [
         {
           channel_genre: "News",
-          channel_name: "RT",
-          from: 1999,
+          channel_name: "Russia Today",
+          from: 2005.2,
           to: 2012,
         },
         {
@@ -1899,7 +2096,7 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "News",
-          channel_name: "RT",
+          channel_name: "Russia Today",
           from: 2013,
           to: 2022.2,
         },
@@ -1908,7 +2105,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "News",
           channel_name: "BBC World",
-          from: 1999,
+          from: 2005.2,
           to: 2008,
         },
         {
@@ -1925,6 +2122,12 @@ export const skynz: TimelineProvider = {
         },
       ],
       "95": [
+        {
+          channel_genre: "Special Interest",
+          channel_name: "Property TV",
+          from: 2003,
+          to: 2008,
+        },
         {
           channel_genre: "News",
           channel_name: "CNBC",
@@ -1949,6 +2152,12 @@ export const skynz: TimelineProvider = {
       ],
       "99": [
         {
+          channel_genre: "Religious",
+          channel_name: "Shine TV",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Special Interest",
           channel_name: "The Country Channel",
           from: "2008.10",
@@ -1957,8 +2166,14 @@ export const skynz: TimelineProvider = {
       "100": [
         {
           channel_genre: "Radio",
+          channel_name: "Channel Z",
+          from: 1999,
+          to: 2005.2,
+        },
+        {
+          channel_genre: "Radio",
           channel_name: "Kiwi FM",
-          from: 2005,
+          from: 2005.2,
           to: 2008,
         },
         {
@@ -1975,15 +2190,15 @@ export const skynz: TimelineProvider = {
       ],
       "101": [
         {
-          channel_genre: "Kids",
-          channel_name: "Nickelodeon",
+          channel_genre: "Radio",
+          channel_name: "National Radio",
           from: 1999,
-          to: 2011,
+          to: 2008,
         },
         {
-          channel_genre: "News",
-          channel_name: "France 24 Francais",
-          from: 2011,
+          channel_genre: "Kids",
+          channel_name: "Nickelodeon",
+          from: 2008,
           to: 2016,
         },
         {
@@ -1994,34 +2209,58 @@ export const skynz: TimelineProvider = {
       ],
       "102": [
         {
+          channel_genre: "Radio",
+          channel_name: "Concert FM",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Kids",
           channel_name: "Cartoon Network",
-          from: 1999,
+          from: 2008,
           to: 2025.12,
         },
       ],
       "103": [
         {
+          channel_genre: "Radio",
+          channel_name: "Niu FM",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Kids",
           channel_name: "Disney XD",
-          from: 1999,
+          from: 2008,
           to: 2019.11,
         },
         { channel_genre: "Kids", channel_name: "CBeebies", from: 2019.11 },
       ],
       "104": [
         {
+          channel_genre: "Radio",
+          channel_name: "George FM",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Kids",
           channel_name: "Nick Jr.",
-          from: 1999,
+          from: 2008,
           to: 2025.12,
         },
       ],
       "105": [
         {
+          channel_genre: "Radio",
+          channel_name: "Tahu FM",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Kids",
           channel_name: "Disney Junior",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
@@ -2040,17 +2279,45 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Kids",
-          channel_name: "TVNZ KidZone",
+          channel_name: "TVNZ Kidzone24",
           from: 2011.5,
+          to: 2016,
+        },
+        {
+          channel_genre: "Kids",
+          channel_name: "TVNZ Kidzone",
+          from: 2016,
           to: 2016.4,
+        },
+      ],
+      "107": [
+        {
+          channel_genre: "Radio",
+          channel_name: "UP FM",
+          from: 1999,
+          to: 2005.2,
+        },
+        {
+          channel_genre: "Radio",
+          channel_name: "Calvary Chapel Radio",
+          from: 2005.2,
+          to: 2008,
         },
       ],
       "108": [
         {
           channel_genre: "Radio",
           channel_name: "Mai FM",
-          from: 2005,
+          from: 1999,
           to: 2010,
+        },
+      ],
+      "109": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Apna FM",
+          from: 1999,
+          to: 2008,
         },
       ],
       "110": [
@@ -2064,6 +2331,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "CUE",
           from: 2010,
+          to: 2012,
+        },
+        {
+          channel_genre: "Music",
+          channel_name: "MTV Hits",
+          from: 2012,
         },
       ],
       "111": [
@@ -2071,6 +2344,12 @@ export const skynz: TimelineProvider = {
           channel_genre: "Religious",
           channel_name: "Shine TV",
           from: 2012,
+          to: 2013.11,
+        },
+        {
+          channel_genre: "Music",
+          channel_name: "MTV Classic",
+          from: 2013.11,
         },
       ],
       "112": [
@@ -2078,6 +2357,19 @@ export const skynz: TimelineProvider = {
           channel_genre: "Religious",
           channel_name: "Daystar",
           from: 2010,
+          to: 2012,
+        },
+        {
+          channel_genre: "Music",
+          channel_name: "Juice TV",
+          from: 2012,
+        },
+      ],
+      "113": [
+        {
+          channel_genre: "Entertainment",
+          channel_name: "J2",
+          from: 2012,
         },
       ],
       "114": [
@@ -2097,7 +2389,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Music",
           channel_name: "MTV Hits (NZ Edition)",
-          from: 1999,
+          from: 2005.2,
           to: 2008.7,
         },
         {
@@ -2117,7 +2409,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Music",
           channel_name: "MTV 80s",
-          from: 1999,
+          from: 2005.2,
           to: 2025.12,
         },
       ],
@@ -2125,7 +2417,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Kids",
           channel_name: "NickMusic",
-          from: 1999,
+          from: 2005.2,
           to: 2025.11,
         },
       ],
@@ -2145,44 +2437,76 @@ export const skynz: TimelineProvider = {
           to: 2022.3,
         },
       ],
+      "120": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Chart Attack",
+          from: 1999,
+          to: 2008,
+        },
+      ],
       "121": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Pop",
+          from: 1999,
+          to: 2008,
+        },
         {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "122": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Smooth",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "123": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Chill",
+          from: 1999,
+          to: 2005.2,
+        },
+        {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Groves",
+          from: 2005.2,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2018,
         },
@@ -2194,121 +2518,197 @@ export const skynz: TimelineProvider = {
       ],
       "124": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Jazz",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "125": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - House",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "126": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - 50s & 60s",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "127": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Party",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "128": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Rock",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "129": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Country",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "130": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Classical",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
         },
       ],
       "131": [
         {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Kids",
+          from: 1999,
+          to: 2008,
+        },
+        {
           channel_genre: "Movies",
           channel_name: "Sky Box Office",
-          from: 1999,
+          from: 2008,
           to: 2008.7,
         },
         {
           channel_genre: "Movies",
-          channel_name: "Sky Box Office HD",
+          channel_name: "Sky Box Office Movies HD",
           from: 2008.7,
           to: 2024.12,
+        },
+      ],
+      "132": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Blues",
+          from: 1999,
+          to: 2008,
+        },
+        {
+          channel_genre: "Movies",
+          channel_name: "Sky Box Office",
+          from: 2008,
+          to: 2008.7,
+        },
+        {
+          channel_genre: "Movies",
+          channel_name: "Sky Box Office Movies HD",
+          from: 2008.7,
+          to: 2024.12,
+        },
+      ],
+      "133": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Sky Digital Music - Special",
+          from: 1999,
+          to: 2008,
         },
       ],
       "140": [
         {
           channel_genre: "Adult",
           channel_name: "Playboy TV",
-          from: 1999,
+          from: 2008,
           to: 2018,
         },
       ],
@@ -2316,7 +2716,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Adult",
           channel_name: "Desire TV",
-          from: 1999,
+          from: 2008,
           to: 2018,
         },
       ],
@@ -2324,7 +2724,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Adult",
           channel_name: "Brazzers TV",
-          from: 1999,
+          from: 2008,
           to: 2018,
         },
       ],
@@ -2363,12 +2763,17 @@ export const skynz: TimelineProvider = {
           from: 2006,
           to: 2012,
         },
+        {
+          channel_genre: "Entertainment",
+          channel_name: "Cue TV",
+          from: 2012,
+        },
       ],
       "201": [
         {
           channel_genre: "Interactive",
-          channel_name: "Weather Channel (Interactive)",
-          from: 2005,
+          channel_name: "Sky Interaction - Weather Channel",
+          from: 2002,
           to: 2010,
         },
         {
@@ -2377,13 +2782,19 @@ export const skynz: TimelineProvider = {
           from: 2012,
           to: 2013.11,
         },
-        { channel_genre: "Religious", channel_name: "Shine", from: 2013.11 },
+        { channel_genre: "Religious", channel_name: "Shine TV", from: 2013.11 },
       ],
       "202": [
         {
           channel_genre: "Interactive",
-          channel_name: "PlayinTV Games (Interactive)",
-          from: 2005,
+          channel_name: "Sky Interaction - Games",
+          from: 2002,
+          to: 2005.2,
+        },
+        {
+          channel_genre: "Interactive",
+          channel_name: "Sky Interaction - PlayinTV",
+          from: 2005.2,
           to: 2010,
         },
         {
@@ -2394,15 +2805,15 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Religious",
-          channel_name: "Daystar Television Network",
+          channel_name: "Daystar TV Network",
           from: 2013.11,
         },
       ],
       "203": [
         {
           channel_genre: "Religious",
-          channel_name: "SonLife Broadcasting Network",
-          from: 1999,
+          channel_name: "SBN",
+          from: 2005.2,
           to: 2012,
         },
         {
@@ -2413,15 +2824,15 @@ export const skynz: TimelineProvider = {
         },
         {
           channel_genre: "Religious",
-          channel_name: "SonLife Broadcasting Network",
+          channel_name: "SBN",
           from: 2013.11,
         },
       ],
       "204": [
         {
           channel_genre: "Interactive",
-          channel_name: "Email (Interactive)",
-          from: 2005,
+          channel_name: "Sky Interaction - Email",
+          from: 2002,
           to: 2010,
         },
         {
@@ -2440,7 +2851,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Interactive",
           channel_name: "go auto tv (Interactive)",
-          from: 2005,
+          from: 2005.2,
           to: 2010,
         },
         {
@@ -2500,8 +2911,8 @@ export const skynz: TimelineProvider = {
       "210": [
         {
           channel_genre: "Interactive",
-          channel_name: "SkyBet Sport (Interactive)",
-          from: 2005,
+          channel_name: "Sky Interaction - SkyBet Sport",
+          from: 2003,
           to: 2010,
         },
         {
@@ -2555,8 +2966,8 @@ export const skynz: TimelineProvider = {
       "214": [
         {
           channel_genre: "Interactive",
-          channel_name: "SkyBet Trackside (Interactive)",
-          from: 2005,
+          channel_name: "Sky Interaction - SkyBet Trackside",
+          from: 2003,
           to: 2010,
         },
         {
@@ -2658,197 +3069,71 @@ export const skynz: TimelineProvider = {
       "300": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "KTV1",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
-          to: 2016.3,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2016.3,
+          channel_name: "World TV - KTV1 (Korean)",
+          from: 2006.3,
         },
       ],
       "301": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "KTV2",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - KTV2 (Korean)",
+          from: 2006.3,
         },
       ],
       "302": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "JTV",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - JTV (Japanese)",
+          from: 2006.3,
         },
       ],
       "303": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "CTV1",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - CTV1 (Mandarin)",
+          from: 2006.3,
         },
       ],
       "304": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "CTV2",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - CTV2 (Mandarin)",
+          from: 2006.3,
         },
       ],
       "305": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "CTV3",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - CTV3 (Taiwan, Mandarin)",
+          from: 2006.3,
         },
       ],
       "306": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "CTV4",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - CTV4 (Mandarin)",
+          from: 2006.3,
         },
       ],
       "307": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "CTV5",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - CTV5 (Cantonese)",
+          from: 2006.3,
         },
       ],
       "308": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "CTV6",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - CTV6 (Mandarin)",
+          from: 2006.3,
         },
       ],
       "309": [
         {
           channel_genre: "International",
-          channel_name: "WTV",
-          from: 1999,
-          to: 2008,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "CTV7",
-          from: 2008,
-          to: 2010,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "World TV",
-          from: 2010,
+          channel_name: "World TV - CTV7 (Mandarin)",
+          from: 2006.3,
           to: 2016.3,
         },
         {
@@ -2860,14 +3145,8 @@ export const skynz: TimelineProvider = {
       "310": [
         {
           channel_genre: "News",
-          channel_name: "CCTV News",
-          from: 1999,
-          to: 2007,
-        },
-        {
-          channel_genre: "News",
-          channel_name: "CCTV-9",
-          from: 2007,
+          channel_name: "CCTV-9 International",
+          from: 2007.8,
           to: 2017,
         },
         {
@@ -2879,14 +3158,8 @@ export const skynz: TimelineProvider = {
       "311": [
         {
           channel_genre: "Radio",
-          channel_name: "Real Good Life Chinese Radio",
-          from: 1999,
-          to: 2009,
-        },
-        {
-          channel_genre: "Radio",
-          channel_name: "Real Good Life",
-          from: 2009,
+          channel_name: "WTV Real Good Life (Cantonese Radio)",
+          from: 2006.3,
           to: 2018,
         },
         {
@@ -2898,40 +3171,22 @@ export const skynz: TimelineProvider = {
       "312": [
         {
           channel_genre: "Radio",
-          channel_name: "New Supreme Chinese Radio",
-          from: 1999,
-          to: 2009,
-        },
-        {
-          channel_genre: "Radio",
-          channel_name: "New Supremo",
-          from: 2009,
-          to: 2018,
-        },
-        {
-          channel_genre: "Radio",
-          channel_name: "New Supremo AM936",
-          from: 2018,
+          channel_name: "WTV New Supremo (Mandarin Radio)",
+          from: 2006.3
         },
       ],
       "313": [
         {
           channel_genre: "Radio",
           channel_name: "FM 104.2",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "315": [
         {
           channel_genre: "International",
-          channel_name: "Star Plus",
-          from: 1999,
-          to: 2012,
-        },
-        {
-          channel_genre: "International",
-          channel_name: "STAR Plus Hindi",
-          from: 2012,
+          channel_name: "Star Plus (Hindi)",
+          from: 2006.3,
           to: 2018.8,
         },
       ],
@@ -2958,119 +3213,147 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - NZ Chart",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "401": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Pop",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "402": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Smooth",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "403": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Grooves",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "404": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Jazz",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "405": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - House",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "406": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - 50s & 60s",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "407": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Party",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "408": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Rock",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "409": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Country",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "410": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Classical",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "411": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Kids",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "412": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Blues",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "413": [
         {
           channel_genre: "Radio",
           channel_name: "Sky Digital Music - Theme",
-          from: 1999,
+          from: 2005.2,
         },
       ],
       "420": [
         {
           channel_genre: "Radio",
           channel_name: "The Edge FM",
-          from: 1999,
+          from: 2005.2,
           to: 2012,
         },
         {
           channel_genre: "Radio",
-          channel_name: "The Edge",
+          channel_name: "The Edge Radio",
           from: 2012,
           to: 2016,
+        },
+      ],
+      "421": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Radio New Zealand National",
+          from: 2012.7,
+        },
+      ],
+      "422": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Radio New Zealand Concert",
+          from: 2013.9,
+        },
+      ],
+      "423": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Tahu FM",
+          from: 2012,
+        },
+      ],
+      "424": [
+        {
+          channel_genre: "Radio",
+          channel_name: "Calvary Chapel Radio",
+          from: 2005.2,
         },
       ],
       "500": [
         {
           channel_genre: "Radio",
           channel_name: "KIWI",
-          from: 2005,
+          from: 2005.2,
           to: 2009,
         },
         {
@@ -3089,12 +3372,12 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Radio",
           channel_name: "Radio New Zealand National",
-          from: 1999,
+          from: 2005.2,
           to: 2012.7,
         },
         {
           channel_genre: "FTA",
-          channel_name: "One +1",
+          channel_name: "TV One +1",
           from: 2012.7,
           to: 2016.1,
         },
@@ -3104,7 +3387,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Radio",
           channel_name: "Radio New Zealand Concert",
-          from: 1999,
+          from: 2005.2,
           to: 2013.9,
         },
         {
@@ -3116,7 +3399,7 @@ export const skynz: TimelineProvider = {
         { channel_genre: "FTA", channel_name: "TVNZ 2 +1", from: 2016.1 },
       ],
       "503": [
-        { channel_genre: "FTA", channel_name: "TV3 +1", from: 1999, to: 2017 },
+        { channel_genre: "FTA", channel_name: "TV3 +1", from: 2005.2, to: 2017 },
         { channel_genre: "FTA", channel_name: "Three +1", from: 2017 },
       ],
       "504": [
@@ -3126,7 +3409,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Radio",
           channel_name: "Tahu FM",
-          from: 1999,
+          from: 2005.2,
           to: 2012,
         },
         { channel_genre: "FTA", channel_name: "Eden +1", from: 2012 },
@@ -3135,7 +3418,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Radio",
           channel_name: "Calvary Chapel Radio",
-          from: 1999,
+          from: 2005.2,
           to: 2018,
         },
       ],
@@ -3165,7 +3448,7 @@ export const skynz: TimelineProvider = {
         {
           channel_genre: "Sports",
           channel_name: "Sky Sport Popup 1",
-          from: 1999,
+          from: 2005.2,
           to: 2008.7,
         },
         {

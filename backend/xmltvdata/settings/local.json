@@ -846,6 +846,63 @@
       "dark": "https://i.imgur.com/idLxwyp.png"
     }
   },
+
+  {
+    "id": "xmlepg_IPTVCAN",
+    "group": "XMLEPG",
+    "subgroup": "FTA Streaming",
+    "location": "Canberra",
+    "url": "local"
+  },
+  {
+    "id": "xmlepg_IPTVNT",
+    "group": "XMLEPG",
+    "subgroup": "FTA Streaming",
+    "location": "Northern Territory",
+    "url": "local"
+  },
+  {
+    "id": "xmlepg_IPTVQLD",
+    "group": "XMLEPG",
+    "subgroup": "FTA Streaming",
+    "location": "Queensland",
+    "url": "local"
+  },
+  {
+    "id": "xmlepg_IPTVSA",
+    "group": "XMLEPG",
+    "subgroup": "FTA Streaming",
+    "location": "South Australia",
+    "url": "local"
+  },
+  {
+    "id": "xmlepg_IPTVTAS",
+    "group": "XMLEPG",
+    "subgroup": "FTA Streaming",
+    "location": "Tasmania",
+    "url": "local"
+  },
+  {
+    "id": "xmlepg_IPTVVIC",
+    "group": "XMLEPG",
+    "subgroup": "FTA Streaming",
+    "location": "Victoria",
+    "url": "local"
+  },
+  {
+    "id": "xmlepg_IPTVWA",
+    "group": "XMLEPG",
+    "subgroup": "FTA Streaming",
+    "location": "Western Australia",
+    "url": "local"
+  },
+  {
+    "id": "xmlepg_IPTVSYD",
+    "group": "XMLEPG",
+    "subgroup": "FTA Streaming",
+    "location": "New South Wales",
+    "url": "local"
+  },
   {
     "id": "FOXTEL2",
     "group": "Testing",
@@ -870,5 +927,11 @@
     "subgroup": "Australia",
     "location": "EPGShare",
     "url": "https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz"
-  }
+  },
+  {
+    "id": "epgshare_8kiptv",
+    "group": "Testing",
+    "subgroup": "Australia",
+    "location": "8k IPTV",
+    "url": "https://github.com/ferteque/Curated-M3U-Repository/raw/refs/heads/main/epg6.xml.gz"}
 ]

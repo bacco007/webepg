@@ -5,7 +5,7 @@ export const austar: TimelineProvider = {
   country: "Australia",
   data: {
     axis: {
-      end: 2007,
+      end: 2008,
       start: 1995,
       unit: "year",
     },
@@ -27,7 +27,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "TV1",
           from: 1998,
-          to: 2007,
+          to: 2008,
         },
       ],
       "2": [
@@ -41,7 +41,7 @@ export const austar: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "ABC Television",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "3": [
@@ -55,7 +55,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "Arena",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "4": [
@@ -75,7 +75,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Lifestyle",
           channel_name: "The LifeStyle Channel",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "5": [
@@ -89,7 +89,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "The Comedy Channel",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "6": [
@@ -115,7 +115,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "W",
           from: 2003,
-          to: 2007,
+          to: 2008,
         },
       ],
       "7": [
@@ -135,7 +135,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "UK.TV",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "8": [
@@ -149,7 +149,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "FOX8",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "9": [
@@ -177,6 +177,12 @@ export const austar: TimelineProvider = {
           from: 2003,
           to: 2003,
         },
+        {
+          channel_genre: "Interactive",
+          channel_name: "GamesWorld - PlayinTV",
+          from: 2003,
+          to: 2008,
+        },
       ],
       "10": [
         {
@@ -201,7 +207,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Documentary",
           channel_name: "Discovery Channel",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "11": [
@@ -221,7 +227,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Documentary",
           channel_name: "National Geographic Channel",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "12": [
@@ -241,7 +247,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Documentary",
           channel_name: "The History Channel",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "13": [
@@ -267,7 +273,7 @@ export const austar: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "SBS Television",
           from: 2003,
-          to: 2007,
+          to: 2008,
         },
       ],
       "14": [
@@ -288,6 +294,12 @@ export const austar: TimelineProvider = {
           channel_name: "ABC Kids/Fly TV",
           from: "2001.10",
           to: 2003.7,
+        },
+        {
+          channel_genre: "Documentary",
+          channel_name: "Animal Planet",
+          from: "2003.7",
+          to: 2008,
         },
       ],
       "15": [
@@ -313,7 +325,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Kids",
           channel_name: "Nickelodeon",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "16": [
@@ -327,7 +339,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Kids",
           channel_name: "The Disney Channel",
           from: 1999.1,
-          to: 2007,
+          to: 2008,
         },
       ],
       "17": [
@@ -341,7 +353,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Kids",
           channel_name: "Cartoon Network",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "18": [
@@ -361,7 +373,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Shopping",
           channel_name: "TVSN: Television Shopping Network",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "19": [
@@ -381,7 +393,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Shopping",
           channel_name: "Expo",
           from: 2002.4,
-          to: 2007,
+          to: 2008,
         },
       ],
       "20": [
@@ -413,7 +425,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Fox Sports 1",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "21": [
@@ -445,7 +457,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Fox Sports 2",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "22": [
@@ -465,7 +477,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Sky Racing",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "23": [
@@ -505,7 +517,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "ESPN",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "25": [
@@ -523,9 +535,15 @@ export const austar: TimelineProvider = {
         },
         {
           channel_genre: "PPV",
-          channel_name: "MainEvent / Fashion TV / Adults only",
+          channel_name: "MainEvent / Fashion TV / Adults Only",
           from: "2001.10",
-          to: 2007,
+          to: 2004,
+        },
+        {
+          channel_genre: "PPV",
+          channel_name: "MainEvent / Adults Only",
+          from: 2004,
+          to: 2008,
         },
       ],
       "26": [
@@ -553,7 +571,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "Channel [V]",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "28": [
@@ -573,7 +591,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "Max",
           from: 2004,
-          to: 2007,
+          to: 2008,
         },
       ],
       "29": [
@@ -593,7 +611,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Music",
           channel_name: "CMC",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       "30": [
@@ -607,7 +625,7 @@ export const austar: TimelineProvider = {
           channel_genre: "News",
           channel_name: "Sky News Australia",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "31": [
@@ -621,7 +639,7 @@ export const austar: TimelineProvider = {
           channel_genre: "News",
           channel_name: "The Weather Channel",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "32": [
@@ -641,7 +659,7 @@ export const austar: TimelineProvider = {
           channel_genre: "News",
           channel_name: "CNN International",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "33": [
@@ -655,7 +673,7 @@ export const austar: TimelineProvider = {
           channel_genre: "News",
           channel_name: "CNBC Asia",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "34": [
@@ -669,7 +687,7 @@ export const austar: TimelineProvider = {
           channel_genre: "News",
           channel_name: "Bloomberg",
           from: "2001.3",
-          to: 2007,
+          to: 2008,
         },
       ],
       "35": [
@@ -684,7 +702,7 @@ export const austar: TimelineProvider = {
           channel_genre: "News",
           channel_name: "BBC World",
           from: 2003,
-          to: 2007,
+          to: 2008,
         },
       ],
       "36": [
@@ -699,7 +717,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "TCM",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "37": [
@@ -707,7 +725,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Entertainment",
           channel_name: "Hallmark Channel",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "38": [
@@ -715,7 +733,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Movie One",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "39": [
@@ -723,7 +741,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Movie Extra",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "40": [
@@ -731,7 +749,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Movie Greats",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
 
@@ -740,7 +758,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Showtime",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "43": [
@@ -748,7 +766,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "Encore",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "44": [
@@ -756,7 +774,15 @@ export const austar: TimelineProvider = {
           channel_genre: "Movies",
           channel_name: "World Movies",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
+        },
+      ],
+      "45": [
+        {
+          channel_genre: "Entertainment",
+          channel_name: "Fashion TV",
+          from: "2004",
+          to: 2008,
         },
       ],
       "49": [
@@ -764,21 +790,21 @@ export const austar: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "iTV64 (Darwin Only)",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       "50": [
         {
           channel_genre: "Sports",
           channel_name: "Fox Footy Channel (Qld)",
-          from: 2002,
+          from: 2002.3,
           to: 2003,
         },
         {
           channel_genre: "Sports",
           channel_name: "Fox Footy Extra (Qld)",
           from: 2003,
-          to: 2007,
+          to: "2006.10",
         },
       ],
 
@@ -786,42 +812,42 @@ export const austar: TimelineProvider = {
         {
           channel_genre: "Sports",
           channel_name: "Fox Footy Channel (NSW)",
-          from: 2002,
+          from: 2002.3,
           to: 2003,
         },
         {
           channel_genre: "Sports",
           channel_name: "Fox Footy Extra (NSW)",
           from: 2003,
-          to: 2007,
+          to: "2006.10",
         },
       ],
       "52": [
         {
           channel_genre: "Sports",
           channel_name: "Fox Footy Channel (Vic/Tas)",
-          from: 2002,
+          from: 2002.3,
           to: 2003,
         },
         {
           channel_genre: "Sports",
           channel_name: "Fox Footy Extra (Vic/Tas)",
           from: 2003,
-          to: 2007,
+          to: "2006.10",
         },
       ],
       "53": [
         {
           channel_genre: "Sports",
           channel_name: "Fox Footy Channel (SA/NT)",
-          from: 2002,
+          from: 2002.3,
           to: 2003,
         },
         {
           channel_genre: "Sports",
           channel_name: "Fox Footy Extra (SA/NT)",
           from: 2003,
-          to: 2007,
+          to: "2006.10",
         },
       ],
       "54": [
@@ -829,7 +855,15 @@ export const austar: TimelineProvider = {
           channel_genre: "Sports",
           channel_name: "Fox Footy Channel",
           from: 2003,
-          to: 2007,
+          to: "2006.10",
+        },
+      ],
+      "55": [
+        {
+          channel_genre: "Community",
+          channel_name: "Aurora Community Channel",
+          from: 2005,
+          to: 2008,
         },
       ],
       "90": [
@@ -837,7 +871,7 @@ export const austar: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "SBS (Darwin Only)",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       "91": [
@@ -845,7 +879,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Information",
           channel_name: "INFO",
           from: "2001.10",
-          to: 2007,
+          to: 2008,
         },
       ],
       "97": [
@@ -853,7 +887,7 @@ export const austar: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "Seven Darwin (Darwin Only)",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       "98": [
@@ -861,7 +895,7 @@ export const austar: TimelineProvider = {
           channel_genre: "FTA",
           channel_name: "Nine Darwin (Darwin Only)",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
         {
           channel_genre: "Information",
@@ -876,7 +910,13 @@ export const austar: TimelineProvider = {
           channel_genre: "Information",
           channel_name: "FYI: For Your Information",
           from: 2002,
-          to: 2007,
+          to: 2006,
+        },
+        {
+          channel_genre: "Information",
+          channel_name: "Austar Service Station",
+          from: 2006,
+          to: 2008,
         },
       ],
       R1: [
@@ -890,7 +930,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Light Classical",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R2: [
@@ -904,7 +944,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "New Age",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R3: [
@@ -918,7 +958,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Radio Italia",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R4: [
@@ -932,7 +972,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "SPORT 927",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R5: [
@@ -946,7 +986,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "News and More",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R6: [
@@ -966,7 +1006,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Rhythm Digital",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R7: [
@@ -980,7 +1020,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Country",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R8: [
@@ -994,7 +1034,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Top 100",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R9: [
@@ -1014,7 +1054,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Smooth Cafe",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R10: [
@@ -1034,7 +1074,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Beautiful Moods",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R11: [
@@ -1054,7 +1094,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Classic Gold",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R12: [
@@ -1074,7 +1114,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Special Events",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R13: [
@@ -1088,7 +1128,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "AUSTAR Radio",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R14: [
@@ -1102,7 +1142,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Retro Beat",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R15: [
@@ -1110,7 +1150,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Underground Sounds",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R16: [
@@ -1124,7 +1164,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "JustRock",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R17: [
@@ -1132,7 +1172,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Latin Heat",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R18: [
@@ -1146,7 +1186,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Blues",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R19: [
@@ -1154,7 +1194,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Soul Train",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R20: [
@@ -1162,7 +1202,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Cocktail Lounge",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R21: [
@@ -1170,7 +1210,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Hottest Hits",
           from: 2001,
-          to: 2007,
+          to: 2008,
         },
       ],
       R22: [
@@ -1184,7 +1224,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Urban Pulse",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R23: [
@@ -1198,7 +1238,7 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Adult Contemporary",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
       R24: [
@@ -1212,15 +1252,15 @@ export const austar: TimelineProvider = {
           channel_genre: "Radio",
           channel_name: "Eurobeat",
           from: 2002,
-          to: 2007,
+          to: 2008,
         },
       ],
     },
-    description: "Austar's Analogue Service - 1995 to 2007",
+    description: "Austar's Analogue Service - 1995 to 2008",
     events: [
       {
-        label: "Austar Launches",
-        note: "Austar Launches",
+        label: "Austar Launches (as CETV)",
+        note: "Austar Launches (as CETV)",
         type: "Launch",
         when: 1995.8,
       },
@@ -1231,21 +1271,27 @@ export const austar: TimelineProvider = {
         when: 1998.7,
       },
       {
-        label: "Channel restructure",
-        note: "Major channel renumbering",
+        label: "Interactive Service Launches",
+        note: "Interactive Service Launches",
         type: "Launch",
-        when: "2001.10",
+        when: "2000",
       },
       {
-        label: "Austar Digital Launches",
-        note: "Austar Digital Launches",
+        label: "Austar Digital Launches (Satellite)",
+        note: "Austar Digital Launches (Satellite)",
         type: "Launch",
         when: 2004.3,
+      },
+      {
+        label: "Austar Digital Launches (Cable)",
+        note: "Austar Digital Launches (Cable)",
+        type: "Launch",
+        when: "2004.10",
       },
     ],
     title: "Freeview Australia History (2008-2024)",
   },
-  description: "Austar's Analogue Service - 1995 to 2007",
+  description: "Austar's Analogue Service - 1995 to 2008",
   id: "austar",
   name: "Austar (Analogue)",
 };

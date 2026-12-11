@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 
 interface BreadcrumbItem {
-  title: string;
   link: string;
+  title: string;
 }
 
 // Regex patterns defined at top level for performance
@@ -17,6 +17,7 @@ const DATE_SEGMENT_REGEX = /^\d{8}$/;
  * This allows automatic breadcrumb generation from any path
  */
 const segmentTitles: Record<string, string> = {
+  "aus-fta-history-chart": "Australian FTA History Chart",
   austar: "Austar",
   channel: "Weekly EPG",
   channellist: "Channels by Service",

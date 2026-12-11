@@ -26,13 +26,45 @@ import { timelineProviders } from "@/lib/timeline-data";
 import { cn } from "@/lib/utils";
 
 interface TimelineRoute {
-  title: string;
+  actionLabel: string;
+  badge?: string;
   description: string;
+  features?: string[];
   href: string;
   icon: React.ReactNode;
-  badge?: string;
-  features?: string[];
+  id: string;
   period?: string;
+  title: string;
+}
+
+function routeHref(providerId: string): string {
+  if (providerId === "ausfta") {
+    return "/aus-fta-history-chart";
+  }
+  return `/channellist/history/${providerId}`;
+}
+
+function routeAction(providerId: string): string {
+  if (providerId === "ausfta") {
+    return "View chart";
+  }
+  return "View Timeline";
+}
+
+function routeTitle(provider: (typeof timelineProviders)[string]): string {
+  if (provider.id === "ausfta") {
+    return "Australian FTA History Chart";
+  }
+  return provider.name;
+}
+
+function routeDescription(
+  provider: (typeof timelineProviders)[string]
+): string {
+  if (provider.id === "ausfta") {
+    return "Australian free-to-air stations, callsigns, and network affiliations from 1956.";
+  }
+  return provider.description;
 }
 
 // Helper function to generate features from provider data
@@ -69,13 +101,15 @@ function getIcon(endYear: number): React.ReactNode {
 // Convert timeline providers to route data
 function getTimelineRoutes(): TimelineRoute[] {
   return Object.values(timelineProviders).map((provider) => ({
+    actionLabel: routeAction(provider.id),
     badge: `${provider.country} - ${provider.category}`,
-    description: provider.description,
+    description: routeDescription(provider),
     features: generateFeatures(provider),
-    href: `/channellist/history/${provider.id}`,
+    href: routeHref(provider.id),
     icon: getIcon(provider.data.axis.end),
+    id: provider.id,
     period: `${provider.data.axis.start}-${provider.data.axis.end}`,
-    title: provider.name,
+    title: routeTitle(provider),
   }));
 }
 
@@ -137,7 +171,7 @@ const TimelineCard = memo(({ route }: { route: TimelineRoute }) => (
             className="w-full transition-colors group-hover:bg-primary/90"
           >
             <div>
-              View Timeline
+              {route.actionLabel}
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </div>
           </Button>
@@ -197,9 +231,7 @@ function TimelineContent() {
           route.description.toLowerCase().includes(filterText.toLowerCase());
 
         // Get the provider for this route
-        const provider = Object.values(timelineProviders).find(
-          (p) => p.id === route.href.split("/").pop()
-        );
+        const provider = timelineProviders[route.id];
 
         // Country filter
         const matchesCountry = provider && provider.country === country;
@@ -225,9 +257,7 @@ function TimelineContent() {
           route.description.toLowerCase().includes(filterText.toLowerCase());
 
         // Get the provider for this route
-        const provider = Object.values(timelineProviders).find(
-          (p) => p.id === route.href.split("/").pop()
-        );
+        const provider = timelineProviders[route.id];
 
         // Category filter
         const matchesCategory = provider && provider.category === category;
@@ -252,9 +282,7 @@ function TimelineContent() {
         route.description.toLowerCase().includes(filterText.toLowerCase());
 
       // Country filter
-      const provider = Object.values(timelineProviders).find(
-        (p) => p.id === route.href.split("/").pop()
-      );
+      const provider = timelineProviders[route.id];
       const matchesCountry =
         selectedCountries.length === 0 ||
         (provider && selectedCountries.includes(provider.country));
@@ -377,7 +405,7 @@ function TimelineContent() {
         {/* Timeline Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredTimelineRoutes.map((route) => (
-            <TimelineCard key={route.href} route={route} />
+            <TimelineCard key={route.id} route={route} />
           ))}
         </div>
         <div aria-hidden="true" className="h-24" /> {/* Spacer element */}

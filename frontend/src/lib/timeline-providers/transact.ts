@@ -13,7 +13,7 @@ export const transact: TimelineProvider = {
       "1": [
         {
           channel_genre: "Information",
-          channel_name: "TransACT",
+          channel_name: "TransACT Channel One",
           from: 2002,
           to: 2017.4,
         },
@@ -21,7 +21,7 @@ export const transact: TimelineProvider = {
       "2": [
         {
           channel_genre: "FTA",
-          channel_name: "ABC Canberra",
+          channel_name: "ABC TelevisionCanberra",
           from: 2002,
           to: 2017.4,
         },
@@ -33,12 +33,18 @@ export const transact: TimelineProvider = {
           from: 2002,
           to: 2003,
         },
-        { channel_genre: "FTA", channel_name: "SBS", from: 2004.4, to: 2017.4 },
+        {
+          channel_genre: "FTA",
+          channel_name: "SBS Television",
+          from: 2004.4,
+          to: 2017.4,
+        },
       ],
       "4": [
         {
           channel_genre: "Information",
-          channel_name: "TransACT Promo Channel",
+          channel_name:
+            "TransACT Promo Channel / Video on Demand Preview Channel",
           from: 2002,
           to: 2017.4,
         },
@@ -66,7 +72,7 @@ export const transact: TimelineProvider = {
       "6": [
         {
           channel_genre: "Kids",
-          channel_name: "The Disney Channel",
+          channel_name: "Disney Channel",
           from: 2002,
           to: 2008,
         },
@@ -80,16 +86,21 @@ export const transact: TimelineProvider = {
       "7": [
         {
           channel_genre: "FTA",
-          channel_name: "Prime Canberra",
+          channel_name: "Prime Television Canberra",
           from: 2002,
           to: 2008,
         },
       ],
       "8": [
-        { channel_genre: "FTA", channel_name: "SBS", from: 2002, to: 2004.4 },
         {
           channel_genre: "FTA",
-          channel_name: "WIN Television",
+          channel_name: "SBS Television",
+          from: 2002,
+          to: 2004.4,
+        },
+        {
+          channel_genre: "FTA",
+          channel_name: "WIN Television Canberra",
           from: 2008,
           to: 2017.4,
         },
@@ -97,7 +108,7 @@ export const transact: TimelineProvider = {
       "9": [
         {
           channel_genre: "FTA",
-          channel_name: "WIN Canberra",
+          channel_name: "WIN Television Canberra",
           from: 2002,
           to: 2008,
         },
@@ -105,7 +116,7 @@ export const transact: TimelineProvider = {
       "10": [
         {
           channel_genre: "FTA",
-          channel_name: "Southern Cross TEN",
+          channel_name: "Southern Cross Ten",
           from: 2002,
           to: 2008,
         },
@@ -175,7 +186,12 @@ export const transact: TimelineProvider = {
         },
       ],
       "16": [
-        { channel_genre: "News", channel_name: "CNBC", from: 2002, to: 2004.4 },
+        {
+          channel_genre: "News",
+          channel_name: "CNBC Australia",
+          from: 2002,
+          to: 2004.4,
+        },
         {
           channel_genre: "International",
           channel_name: "Deutsche Welle (German)",
@@ -202,7 +218,7 @@ export const transact: TimelineProvider = {
       "19": [
         {
           channel_genre: "International",
-          channel_name: "TV5Monde (French)",
+          channel_name: "TV5Monde Asie (French)",
           from: 2002,
           to: 2008,
         },
@@ -227,7 +243,7 @@ export const transact: TimelineProvider = {
       "23": [
         {
           channel_genre: "Sports",
-          channel_name: "ESPN",
+          channel_name: "ESPN Australia",
           from: 2004.5,
           to: 2008,
         },
@@ -451,6 +467,12 @@ export const transact: TimelineProvider = {
       ],
       // —— Existing 2011+ entries that remain unchanged ——
       "50": [
+        {
+          channel_genre: "Information",
+          channel_name: "ChannelVision",
+          from: 2006,
+          to: 2006,
+        },
         {
           channel_genre: "FTA",
           channel_name: "One HD",

@@ -7,6 +7,15 @@ import { parseISODate } from "@/lib/date-utils";
 
 type DensityOption = "compact" | "normal" | "detailed";
 
+const TIME_BLOCKS = [
+  { end: 6, name: "Early Morning", start: 0 },
+  { end: 12, name: "Morning", start: 6 },
+  { end: 17, name: "Afternoon", start: 12 },
+  { end: 20, name: "Evening", start: 17 },
+  { end: 23, name: "Prime Time", start: 20 },
+  { end: 24, name: "Late Night", start: 23 },
+] as const;
+
 interface UseChannelWeeklyDataProps {
   channelSlug: string;
   dataSource?: string;
@@ -395,16 +404,6 @@ export function useChannelWeeklyData({
     debouncedSearchTerm,
   ]);
 
-  // Time block definitions for grouping programs
-  const timeBlocks = [
-    { end: 6, name: "Early Morning", start: 0 },
-    { end: 12, name: "Morning", start: 6 },
-    { end: 17, name: "Afternoon", start: 12 },
-    { end: 20, name: "Evening", start: 17 },
-    { end: 23, name: "Prime Time", start: 20 },
-    { end: 24, name: "Late Night", start: 23 },
-  ];
-
   // Group programs by time blocks
   const groupedPrograms = useMemo(() => {
     if (!showTimeBlocks) {
@@ -413,7 +412,7 @@ export function useChannelWeeklyData({
 
     const grouped: Record<string, Program[]> = {};
 
-    for (const block of timeBlocks) {
+    for (const block of TIME_BLOCKS) {
       grouped[block.name] = filteredPrograms.filter((program) => {
         const hour = parseISODate(program.start_time).getHours();
         return hour >= block.start && hour < block.end;

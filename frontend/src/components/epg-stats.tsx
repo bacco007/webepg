@@ -1,11 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import NumberFlow from "@number-flow/react";
 import { CalendarDays, Film, Globe, Loader2, Tv } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Channel } from "@/components/channel/types";
 import { Card } from "@/components/ui/card";
-import { SlidingNumber } from "@/components/ui/sliding-number";
 import { getCookie } from "@/lib/cookies";
 import { ErrorAlert } from "@/lib/error-handling";
 
@@ -13,61 +12,45 @@ import { ErrorAlert } from "@/lib/error-handling";
 const DEFAULT_DATA_SOURCE = "xmlepg_FTASYD";
 const DEFAULT_TIMEZONE = "UTC";
 const STAT_CARDS_CONFIG = [
-  {
-    delay: 0,
-    icon: Globe,
-    title: "Total Sources Available",
-  },
-  {
-    delay: 0.1,
-    icon: CalendarDays,
-    title: "Selected Source: Days",
-  },
-  {
-    delay: 0.2,
-    icon: Tv,
-    title: "Selected Source: Channels",
-  },
-  {
-    delay: 0.3,
-    icon: Film,
-    title: "Selected Source: Programs",
-  },
+  { icon: Globe, title: "Total Sources Available" },
+  { icon: CalendarDays, title: "Selected Source: Days" },
+  { icon: Tv, title: "Selected Source: Channels" },
+  { icon: Film, title: "Selected Source: Programs" },
 ] as const;
 
 interface EPGStats {
-  days: number;
   channels: number;
+  days: number;
   programs: number;
   sources: number;
 }
 
 interface ApiResponse {
-  date_pulled: string;
-  query: string;
-  source: string;
   data: {
     channels: Channel[];
   };
+  date_pulled: string;
+  query: string;
+  source: string;
 }
 
 interface DatesResponse {
+  data: string[];
   date: string;
   query: string;
   source: string;
-  data: string[];
 }
 
 interface Source {
-  id: string;
   group: string;
-  subgroup: string;
+  id: string;
   location: string;
-  url: string;
   logo?: {
-    light: string;
     dark: string;
+    light: string;
   };
+  subgroup: string;
+  url: string;
 }
 
 // Helper function to validate API response
@@ -155,6 +138,7 @@ function calculateStats(
 
 export function EPGStats() {
   const [stats, setStats] = useState<EPGStats | null>(null);
+  const [displayStats, setDisplayStats] = useState<EPGStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -175,6 +159,12 @@ export function EPGStats() {
           sourcesData as Source[]
         );
         setStats(calculatedStats);
+        setDisplayStats({
+          channels: 0,
+          days: 0,
+          programs: 0,
+          sources: 0,
+        });
       } catch (fetchError) {
         const errorMessage =
           fetchError instanceof Error
@@ -189,6 +179,22 @@ export function EPGStats() {
     fetchStats();
   }, []);
 
+  // Animate from 0 to real values on next frame so NumberFlow sees a value change
+  useEffect(() => {
+    const hasStatsToAnimate = stats !== null && displayStats !== null;
+    if (!hasStatsToAnimate) {
+      return;
+    }
+    const isStillZeros = Object.values(displayStats).every((n) => n === 0);
+    if (!isStillZeros) {
+      return;
+    }
+    const id = requestAnimationFrame(() => {
+      setDisplayStats(stats);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [stats, displayStats]);
+
   if (isLoading) {
     return (
       <div className="flex h-40 items-center justify-center">
@@ -201,57 +207,43 @@ export function EPGStats() {
     return <ErrorAlert message={error} />;
   }
 
-  if (!stats) {
+  const hasStats = stats !== null && displayStats !== null;
+  if (!hasStats) {
     return null;
   }
 
   const statCards = STAT_CARDS_CONFIG.map((config, index) => ({
     ...config,
-    value: [stats.sources, stats.days, stats.channels, stats.programs][index],
+    value: [
+      displayStats.sources,
+      displayStats.days,
+      displayStats.channels,
+      displayStats.programs,
+    ][index],
   }));
 
   return (
-    <motion.section
-      animate={{ opacity: 1, y: 0 }}
+    <section
       aria-label="EPG Statistics Overview"
-      className="fade-in-up"
-      initial={{ opacity: 0, y: 20 }}
-      transition={{ duration: 0.5 }}
+      className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {statCards.map((stat) => (
-          <motion.article
-            animate={{ opacity: 1, y: 0 }}
-            className="group relative"
-            initial={{ opacity: 0, y: 20 }}
-            key={stat.title}
-            transition={{ delay: stat.delay, duration: 0.5 }}
-          >
-            <Card className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-lg text-muted-foreground">{stat.title}</p>
-                  <p className="font-bold text-2xl">
-                    <SlidingNumber
-                      inView
-                      number={stat.value}
-                      padStart
-                      transition={{
-                        damping: 20,
-                        mass: 0.8,
-                        stiffness: 200,
-                      }}
-                    />
-                  </p>
-                </div>
-                <div className="w-fit rounded-full bg-primary/10 p-3">
-                  <stat.icon className="h-8 w-8 text-primary" />
-                </div>
+      {statCards.map((stat) => (
+        <article className="group relative" key={stat.title}>
+          <Card className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-lg text-muted-foreground">{stat.title}</p>
+                <p className="font-bold text-2xl tabular-nums">
+                  <NumberFlow animated value={stat.value} />
+                </p>
               </div>
-            </Card>
-          </motion.article>
-        ))}
-      </div>
-    </motion.section>
+              <div className="w-fit rounded-full bg-primary/10 p-3">
+                <stat.icon className="h-8 w-8 text-primary" />
+              </div>
+            </div>
+          </Card>
+        </article>
+      ))}
+    </section>
   );
 }

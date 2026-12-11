@@ -162,6 +162,11 @@ const data = {
           title: "Transmitter Map (TV/Radio)",
           url: "/transmitters",
         },
+        {
+          icon: HistoryIcon,
+          title: "Australian FTA History Chart",
+          url: "/aus-fta-history-chart",
+        },
       ],
       title: "Australia",
       url: "/australia",
