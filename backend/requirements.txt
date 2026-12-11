@@ -21,7 +21,7 @@ apscheduler==3.11.3
     # via webepg-backend
 attrs==26.1.0
     # via aiohttp
-certifi==2026.6.17
+certifi==2026.11.20
     # via
     #   httpcore
     #   httpx
