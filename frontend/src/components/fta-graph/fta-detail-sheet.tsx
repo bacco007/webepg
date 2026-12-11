@@ -63,6 +63,18 @@ function StationEvents({ events }: { events: FtaStationEvent[] }) {
   );
 }
 
+function LinkParties({ link }: { link: FtaStationLink }) {
+  if (link.to.length === 0) {
+    return <p className="text-muted-foreground">{link.from.join(", ")}</p>;
+  }
+  return (
+    <>
+      <p className="text-muted-foreground">{`From ${link.from.join(", ")}`}</p>
+      <p className="text-muted-foreground">{`To ${link.to.join(", ")}`}</p>
+    </>
+  );
+}
+
 function StationLinks({ links }: { links: FtaStationLink[] }) {
   if (links.length === 0) {
     return null;
@@ -74,9 +86,8 @@ function StationLinks({ links }: { links: FtaStationLink[] }) {
         {links.map((link) => (
           <li className="text-sm" key={link.id}>
             <p>{`${link.label} (${link.type})`}</p>
-            <p className="text-muted-foreground">
-              {`${formatLinkRange(link)} · ${link.stations.join(", ")}`}
-            </p>
+            <p className="text-muted-foreground">{formatLinkRange(link)}</p>
+            <LinkParties link={link} />
             {link.note ? (
               <p className="text-muted-foreground">{link.note}</p>
             ) : null}

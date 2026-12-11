@@ -163,7 +163,7 @@ export const ausfta: TimelineProvider = {
             to: "1987-12-27",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "ADS-10",
             from: "1987-12-27",
           },
@@ -299,7 +299,7 @@ export const ausfta: TimelineProvider = {
           },
           {
             approximate: true,
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2018",
           },
@@ -339,14 +339,14 @@ export const ausfta: TimelineProvider = {
             to: "2021-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2021-07-01",
             owner: "Southern Cross Austereo",
             to: "2025-03-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2025-03-01",
             owner: "Network 10",
@@ -384,7 +384,7 @@ export const ausfta: TimelineProvider = {
         original_market: "Brisbane",
         spans: [
           {
-            channel_genre: "Independent / mixed programming",
+            channel_genre: "Independent",
             channel_name: "BTQ-7",
             from: "1959-11-01",
           },
@@ -417,41 +417,20 @@ export const ausfta: TimelineProvider = {
         affiliation: "Seven",
         coverage: "Regional",
         market: "Regional - WA",
-        note: "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
+        note: "",
         original_market: "Bunbury",
         spans: [
           {
             channel_genre: "Independent",
             channel_name: "BTW-3",
             from: "1967-03-10",
-            to: "1980",
+            to: "1979",
           },
           {
-            approximate: true,
-            channel_genre: "Mixed commercial programming",
+            channel_genre: "Golden West Network",
             channel_name: "Golden West Network",
-            from: "1980",
-            to: "1999",
-          },
-          {
-            approximate: true,
-            channel_genre: "Seven Network",
-            channel_name: "Golden West Network",
-            from: "1999",
-            to: "2011",
-          },
-          {
-            approximate: true,
-            channel_genre: "Seven Network",
-            channel_name: "GWN7",
-            from: "2011",
-            to: "2022",
-          },
-          {
-            approximate: true,
-            channel_genre: "Seven Network",
-            channel_name: "Seven Regional WA",
-            from: "2022",
+            from: "1979",
+            to: "1990-04-01",
           },
         ],
         state: "WA",
@@ -514,7 +493,7 @@ export const ausfta: TimelineProvider = {
         spans: [
           {
             approximate: true,
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "Central Digital Television",
             from: "2010",
           },
@@ -554,14 +533,14 @@ export const ausfta: TimelineProvider = {
             to: "2021-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2021-07-01",
             owner: "Southern Cross Austereo",
             to: "2025-03-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2025-03-01",
             owner: "Network 10",
@@ -644,7 +623,7 @@ export const ausfta: TimelineProvider = {
             to: "2016-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "WIN Television",
             from: "2016-07-01",
             to: "2021-07-01",
@@ -665,14 +644,14 @@ export const ausfta: TimelineProvider = {
         original_market: "Darwin",
         spans: [
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "Ten",
             from: "2008-04-28",
-            to: "2025-07-01",
             owner: "Nine Entertainment / Southern Cross Austereo",
+            to: "2025-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "Ten",
             from: "2025-07-01",
             owner: "Nine Entertainment / Seven Media Group",
@@ -771,14 +750,14 @@ export const ausfta: TimelineProvider = {
             to: "2021-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2021-07-01",
             owner: "Southern Cross Austereo",
             to: "2025-03-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2025-03-01",
             owner: "Network 10",
@@ -826,14 +805,14 @@ export const ausfta: TimelineProvider = {
             to: "2021-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2021-07-01",
             owner: "Southern Cross Austereo",
             to: "2025-03-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2025-03-01",
             owner: "Network 10",
@@ -878,7 +857,7 @@ export const ausfta: TimelineProvider = {
           },
           {
             approximate: true,
-            channel_genre: "Mixed commercial programming",
+            channel_genre: "Independent",
             channel_name: "Golden West Network",
             from: "1980",
             to: "1999",
@@ -977,7 +956,7 @@ export const ausfta: TimelineProvider = {
           },
           {
             approximate: true,
-            channel_genre: "Mixed commercial programming",
+            channel_genre: "Independent",
             channel_name: "Golden West Network",
             from: "1980",
             to: "1999",
@@ -1063,7 +1042,7 @@ export const ausfta: TimelineProvider = {
         original_market: "Remote central and eastern Australia",
         spans: [
           {
-            channel_genre: "Mixed commercial programming",
+            channel_genre: "Independent",
             channel_name: "Imparja Television",
             from: "1988-01-02",
             to: "2008",
@@ -1120,7 +1099,7 @@ export const ausfta: TimelineProvider = {
         spans: [
           {
             approximate: true,
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "Mildura Digital Television",
             from: "2006",
             to: "2024-07-01",
@@ -1271,36 +1250,31 @@ export const ausfta: TimelineProvider = {
             to: "1971",
           },
           {
-            approximate: true,
             channel_genre: "Independent",
             channel_name: "NEN/ECN",
             from: "1971",
             to: "1975",
           },
           {
-            approximate: true,
             channel_genre: "Great Eastland Television",
             channel_name: "NEN/ECN",
             from: "1975",
             to: "1984",
           },
           {
-            approximate: true,
             channel_genre: "Great Eastland Television",
             channel_name: "9-8 Television",
             from: "1984",
             to: "1987",
           },
           {
-            approximate: true,
             channel_genre: "Independent",
             channel_name: "9-8 Television",
             from: "1987",
             to: "1989",
           },
           {
-            approximate: true,
-            channel_genre: "Independent",
+            channel_genre: "Prime Television",
             channel_name: "Prime Television",
             from: "1989",
             to: "1991-12-31",
@@ -1341,7 +1315,7 @@ export const ausfta: TimelineProvider = {
           },
           {
             approximate: true,
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2018",
           },
@@ -1461,7 +1435,7 @@ export const ausfta: TimelineProvider = {
         original_market: "Adelaide",
         spans: [
           {
-            channel_genre: "Independent / mixed programming",
+            channel_genre: "Independent",
             channel_name: "NWS-9",
             from: "1959-09-05",
           },
@@ -1477,7 +1451,7 @@ export const ausfta: TimelineProvider = {
         spans: [
           {
             approximate: true,
-            channel_genre: "Mixed commercial programming",
+            channel_genre: "Independent",
             channel_name: "QSTV",
             from: "1988",
             to: "2008",
@@ -1502,13 +1476,25 @@ export const ausfta: TimelineProvider = {
         affiliation: "Nine",
         coverage: "Metro",
         market: "Metro - Brisbane",
-        note: "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
+        note: "",
         original_market: "Brisbane",
         spans: [
           {
-            channel_genre: "Independent / mixed programming",
+            channel_genre: "National Television Network",
             channel_name: "QTQ-9",
             from: "1959-08-16",
+            to: "1967",
+          },
+          {
+            channel_genre: "National Nine Network",
+            channel_name: "QTQ-9",
+            from: "1967",
+            to: "1988",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "QTQ-9",
+            from: "1988",
           },
         ],
         state: "QLD",
@@ -1517,7 +1503,7 @@ export const ausfta: TimelineProvider = {
         affiliation: "Ten",
         coverage: "Regional",
         market: "Regional - NSW (Northern)",
-        note: "Early combined branding dates approximate; NRN launch date differs across secondary chronologies.",
+        note: "",
         original_market: "Lismore",
         spans: [
           {
@@ -1562,7 +1548,7 @@ export const ausfta: TimelineProvider = {
             to: "2016-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "WIN Television",
             from: "2016-07-01",
             to: "2021-07-01",
@@ -1704,7 +1690,7 @@ export const ausfta: TimelineProvider = {
             to: "2016-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "WIN Television",
             from: "2016-07-01",
             to: "2021-07-01",
@@ -1731,6 +1717,39 @@ export const ausfta: TimelineProvider = {
           },
         ],
         state: "SA",
+      },
+      SSW: {
+        affiliation: "Seven",
+        coverage: "Regional",
+        market: "Regional - WA",
+        note: "",
+        original_market: "Bunbury",
+        spans: [
+          {
+            channel_genre: "Golden West Network",
+            channel_name: "Golden West Network",
+            from: "1990-04-01",
+            to: "1999",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Golden West Network",
+            from: "1999",
+            to: "2011",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "GWN7",
+            from: "2011",
+            to: "2022",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven Regional WA",
+            from: "2022",
+          },
+        ],
+        state: "WA",
       },
       STQ: {
         affiliation: "Seven",
@@ -1776,7 +1795,7 @@ export const ausfta: TimelineProvider = {
           },
           {
             approximate: true,
-            channel_genre: "Mixed commercial programming",
+            channel_genre: "Independent",
             channel_name: "WIN Television",
             from: "1994",
             to: "1997",
@@ -1789,7 +1808,7 @@ export const ausfta: TimelineProvider = {
             to: "2016-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "WIN Television",
             from: "2016-07-01",
             to: "2021-07-01",
@@ -1806,13 +1825,19 @@ export const ausfta: TimelineProvider = {
         affiliation: "Nine",
         coverage: "Metro",
         market: "Metro - Perth",
-        note: "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
+        note: "",
         original_market: "Perth",
         spans: [
           {
-            channel_genre: "Independent / mixed programming",
+            channel_genre: "Independent",
             channel_name: "STW-9",
             from: "1965-06-12",
+            to: "1978",
+          },
+          {
+            channel_genre: "Nine Network",
+            channel_name: "Nine",
+            from: "1978",
           },
         ],
         state: "WA",
@@ -1861,7 +1886,7 @@ export const ausfta: TimelineProvider = {
         spans: [
           {
             approximate: true,
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "Tasmanian Digital Television",
             from: "2003",
           },
@@ -1889,7 +1914,7 @@ export const ausfta: TimelineProvider = {
           },
           {
             approximate: true,
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2018",
           },
@@ -1970,14 +1995,14 @@ export const ausfta: TimelineProvider = {
             to: "2021-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2021-07-01",
             owner: "Southern Cross Austereo",
             to: "2025-03-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2025-03-01",
             owner: "Network 10",
@@ -2062,7 +2087,7 @@ export const ausfta: TimelineProvider = {
           },
           {
             approximate: true,
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "10",
             from: "2018",
           },
@@ -2096,7 +2121,7 @@ export const ausfta: TimelineProvider = {
             to: "2016-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "WIN Television",
             from: "2016-07-01",
             to: "2021-07-01",
@@ -2113,13 +2138,26 @@ export const ausfta: TimelineProvider = {
         affiliation: "Seven",
         coverage: "Metro",
         market: "Metro - Perth",
-        note: "Launch verified; exact affiliation and branding transition dates unresolved. First entry is launch evidence only, not a claim of continued independence.",
+        note: "",
         original_market: "Perth",
         spans: [
           {
-            channel_genre: "Independent / mixed programming",
+            channel_genre: "Independent",
             channel_name: "TVW-7",
             from: "1959-10-16",
+            to: "1977",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "TVW-7",
+            from: "1978",
+            to: "1991",
+          },
+          {
+            channel_genre: "Seven Network",
+            channel_name: "Seven",
+            from: "1991",
+            to: "1998",
           },
         ],
         state: "WA",
@@ -2128,41 +2166,37 @@ export const ausfta: TimelineProvider = {
         affiliation: "Seven",
         coverage: "Regional",
         market: "Regional - WA",
-        note: "1980 is approximate GWN-era boundary, not verified station-specific adoption date.",
+        note: "",
         original_market: "Kalgoorlie",
         spans: [
           {
             channel_genre: "Independent",
             channel_name: "VEW-8",
             from: "1971-06-18",
-            to: "1980",
+            to: "1985-11-01",
           },
           {
-            approximate: true,
-            channel_genre: "Mixed commercial programming",
+            channel_genre: "Golden West Network",
             channel_name: "Golden West Network",
-            from: "1980",
+            from: "1985-11-01",
             to: "1999",
           },
           {
-            approximate: true,
             channel_genre: "Seven Network",
             channel_name: "Golden West Network",
             from: "1999",
             to: "2011",
           },
           {
-            approximate: true,
             channel_genre: "Seven Network",
             channel_name: "GWN7",
             from: "2011",
-            to: "2022",
+            to: "2022-07-25",
           },
           {
-            approximate: true,
             channel_genre: "Seven Network",
-            channel_name: "Seven Regional WA",
-            from: "2022",
+            channel_name: "Seven",
+            from: "2022-07-25",
           },
         ],
         state: "WA",
@@ -2247,7 +2281,7 @@ export const ausfta: TimelineProvider = {
         spans: [
           {
             approximate: true,
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "West Digital Television",
             from: "2011",
           },
@@ -2273,7 +2307,7 @@ export const ausfta: TimelineProvider = {
             to: "2016-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "WIN Television",
             from: "2016-07-01",
             to: "2021-07-01",
@@ -2300,7 +2334,7 @@ export const ausfta: TimelineProvider = {
             to: "2016-07-01",
           },
           {
-            channel_genre: "Network 10",
+            channel_genre: "Network Ten",
             channel_name: "WIN Television",
             from: "2016-07-01",
             to: "2021-07-01",
@@ -2473,19 +2507,11 @@ export const ausfta: TimelineProvider = {
         when: "1989-03-31",
       },
       {
-        from: ["ECN"],
-        id: "northern-nsw-nen",
-        label: "Northern NSW aggregation",
-        note: "ECN continued under NEN branding.",
-        to: ["NEN"],
-        type: "merge",
-        when: "1991-12-31",
-      },
-      {
         from: ["RTN"],
         id: "northern-nsw-nrn",
         label: "Northern NSW aggregation",
-        note: "RTN continued under NRN branding.",
+        note: "RTN continued under NRN branding",
+        showEvent: true,
         to: ["NRN"],
         type: "merge",
         when: "1991-12-31",
@@ -2542,7 +2568,6 @@ export const ausfta: TimelineProvider = {
         note: "NEN and ECN shared branding from 1971 (NEN/ECN, then 9-8 Television) until northern NSW aggregation. The start year follows the station history.",
         to: [],
         type: "link",
-        until: "1991-12-31",
         when: "1971",
       },
       {
@@ -2552,7 +2577,6 @@ export const ausfta: TimelineProvider = {
         note: "NRN and RTN shared Northern Rivers Television branding from 1971 until northern NSW aggregation.",
         to: [],
         type: "link",
-        until: "1991-12-31",
         when: "1971",
       },
       {
@@ -2562,25 +2586,34 @@ export const ausfta: TimelineProvider = {
         note: "Partnership launched 19 October 1975 and closed in 1987. NEN, ECN, NRN and RTN shared it with DDQ and SDQ.",
         to: [],
         type: "link",
-        until: "1987",
         when: "1975-10-19",
       },
       {
         from: ["MTN"],
         id: "mtn-amn-launch",
         label: "AMN Launches",
+        showEvent: true,
         to: ["AMN"],
         type: "link",
         when: "1997-10-05",
       },
-    ],
-    station_events: [
       {
-        id: "ecn-callsign-nen",
-        label: "ECN callsign changed to NEN",
+        from: ["BTW"],
+        id: "btw-change-callsign-ssw",
+        label: "BTW changes callsign to SSW",
+        showEvent: true,
+        to: ["SSW"],
+        type: "link",
+        when: "1990-04-01",
+      },
+      {
+        from: ["ECN"],
+        id: "ecn-change-callsign-nen",
+        label: "ECN changes callsign to NEN",
         note: "ECN adopted the NEN callsign in 1989. The year follows the end of the ECN callsign in the station history.",
-        stations: ["ECN"],
-        type: "Callsign",
+        showEvent: true,
+        to: ["NEN"],
+        type: "link",
         when: "1989",
       },
     ],

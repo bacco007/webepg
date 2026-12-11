@@ -7,6 +7,20 @@ interface FtaLinkOverlayProps {
   width: number;
 }
 
+function markerEnd(directed: boolean): string | undefined {
+  if (directed) {
+    return "url(#fta-link-arrow)";
+  }
+  return undefined;
+}
+
+function strokeDash(type: FtaLinkCurve["type"]): string | undefined {
+  if (type === "split") {
+    return "5 4";
+  }
+  return undefined;
+}
+
 export function FtaLinkOverlay({ curves, height, width }: FtaLinkOverlayProps) {
   if (curves.length === 0 || height <= 0) {
     return null;
@@ -20,15 +34,30 @@ export function FtaLinkOverlay({ curves, height, width }: FtaLinkOverlayProps) {
       width={width}
     >
       <title>Merges and splits between stations</title>
+      <defs>
+        <marker
+          id="fta-link-arrow"
+          markerHeight="8"
+          markerUnits="userSpaceOnUse"
+          markerWidth="8"
+          orient="auto"
+          refX="7"
+          refY="4"
+        >
+          <title>Direction from the source station to the destination</title>
+          <path d="M0 0 L8 4 L0 8 Z" fill="context-stroke" />
+        </marker>
+      </defs>
       {curves.map((curve) => (
         <path
           d={curve.d}
           fill={curve.fill}
           fillOpacity={curve.fillOpacity}
           key={curve.id}
+          markerEnd={markerEnd(curve.directed)}
           pointerEvents="none"
           stroke={curve.hot ? "var(--primary)" : "var(--foreground)"}
-          strokeDasharray={curve.type === "split" ? "5 4" : undefined}
+          strokeDasharray={strokeDash(curve.type)}
           strokeLinecap="round"
           strokeOpacity={curve.opacity}
           strokeWidth={curve.strokeWidth}

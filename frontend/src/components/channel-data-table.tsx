@@ -3,19 +3,11 @@
 import type {
   ColumnDef,
   ColumnFiltersState,
+  ColumnVisibilityState,
   GroupingState,
   SortingState,
-  VisibilityState,
 } from "@tanstack/react-table";
-import {
-  flexRender,
-  getCoreRowModel,
-  getExpandedRowModel,
-  getFilteredRowModel,
-  getGroupedRowModel,
-  getSortedRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
+import { flexRender, useTable } from "@tanstack/react-table";
 import {
   ArrowDown,
   ArrowUp,
@@ -74,6 +66,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useDebounce } from "@/hooks/use-debounce";
+import { channelTableFeatures } from "@/lib/channel-table-features";
 import { cn } from "@/lib/utils";
 
 // Regex patterns for channel number parsing
@@ -214,7 +207,7 @@ export interface Channel {
 // Define the props for the ChannelDataTable component
 interface ChannelDataTableProps {
   dataExtractor?: (data: unknown) => Channel[];
-  defaultColumnVisibility?: VisibilityState;
+  defaultColumnVisibility?: ColumnVisibilityState;
   fetchUrl: string;
   initialSorting?: SortingState;
   renderCustomActions?: () => React.ReactNode;
@@ -225,7 +218,9 @@ interface ChannelDataTableProps {
 }
 
 // Default column definitions that will be used across all tables
-const defaultColumns: ColumnDef<Channel>[] = [
+type ChannelColumnDef = ColumnDef<typeof channelTableFeatures, Channel>;
+
+const defaultColumns: ChannelColumnDef[] = [
   {
     accessorKey: "channel_number",
     cell: ({ row }) => {
@@ -253,7 +248,7 @@ const defaultColumns: ColumnDef<Channel>[] = [
         {getSortingIcon(column.getIsSorted())}
       </Button>
     ),
-    sortingFn: (a, b) =>
+    sortFn: (a, b) =>
       sortChannelNumbers(
         a.getValue("channel_number"),
         b.getValue("channel_number")
@@ -531,9 +526,8 @@ export function ChannelDataTable({
   const [error, setError] = useState<string | null>(null);
   const [sorting, setSorting] = useState<SortingState>(initialSorting);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
-    defaultColumnVisibility
-  );
+  const [columnVisibility, setColumnVisibility] =
+    useState<ColumnVisibilityState>(defaultColumnVisibility);
   const [globalFilter, setGlobalFilter] = useState("");
   const [totalCount, setTotalCount] = useState(0);
   const [grouping, setGrouping] = useState<GroupingState>([]);
@@ -840,14 +834,10 @@ export function ChannelDataTable({
   ]);
 
   // Create table instance
-  const table = useReactTable({
+  const table = useTable({
     columns: defaultColumns,
     data: filteredData,
-    getCoreRowModel: getCoreRowModel(),
-    getExpandedRowModel: getExpandedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getGroupedRowModel: getGroupedRowModel(),
-    getSortedRowModel: getSortedRowModel(),
+    features: channelTableFeatures,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onGlobalFilterChange: setGlobalFilter,

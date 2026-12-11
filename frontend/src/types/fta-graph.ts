@@ -55,10 +55,13 @@ export interface FtaStation {
 }
 
 export interface FtaStationLink {
+  from: string[];
   id: string;
   label: string;
   note?: string;
+  showEvent: boolean;
   stations: string[];
+  to: string[];
   type: "link" | "merge" | "split";
   until?: string;
   untilDecimal?: number;
@@ -85,6 +88,7 @@ export interface FtaRowPlacement {
 
 export interface FtaLinkCurve {
   d: string;
+  directed: boolean;
   fill: string;
   fillOpacity: number;
   hot: boolean;

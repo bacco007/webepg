@@ -51,6 +51,8 @@ export interface StationLink {
   id: string;
   label: string;
   note?: string;
+  /** When true, the link is also drawn as a station event on each From station. */
+  showEvent?: boolean;
   to: string[];
   type: "licence_grant" | "link" | "merge" | "split";
   until?: string;

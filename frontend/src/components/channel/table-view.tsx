@@ -1,16 +1,10 @@
 import type {
   ColumnDef,
   ColumnFiltersState,
+  ColumnVisibilityState,
   SortingState,
-  VisibilityState,
 } from "@tanstack/react-table";
-import {
-  flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getSortedRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
+import { flexRender, useTable } from "@tanstack/react-table";
 import { ArrowRight, ChevronDown, ChevronUp, Sliders } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -30,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { channelTableFeatures } from "@/lib/channel-table-features";
 import type { Channel } from "./types";
 import {
   getChannelDisplayNameWithAbbreviations,
@@ -46,11 +41,12 @@ interface TableViewProps {
   xmltvDataSource: string;
 }
 
-// Define table columns using TanStack Table
+type ChannelColumnDef = ColumnDef<typeof channelTableFeatures, Channel>;
+
 function getColumns(
   xmltvDataSource: string,
   hasNameGroups: boolean
-): ColumnDef<Channel>[] {
+): ChannelColumnDef[] {
   return [
     {
       accessorFn: (row) => {
@@ -90,7 +86,7 @@ function getColumns(
         );
       },
       id: "number",
-      sortingFn: (rowA, rowB, columnId) => {
+      sortFn: (rowA, rowB, columnId) => {
         const aValue = rowA.getValue(columnId) as string;
         const bValue = rowB.getValue(columnId) as string;
 
@@ -268,7 +264,7 @@ function getColumns(
             },
             header: "Name Group",
             id: "nameGroup",
-          } as ColumnDef<Channel>,
+          } as ChannelColumnDef,
         ]
       : []),
     {
@@ -340,29 +336,28 @@ export function TableView({
     { desc: false, id: "number" },
   ]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    actions: true,
-    group: true,
-    logo: true,
-    name: true,
-    nameGroup: true,
-    number: true,
-    programs: true,
-    specs: true,
-    type: true,
-  });
+  const [columnVisibility, setColumnVisibility] =
+    useState<ColumnVisibilityState>({
+      actions: true,
+      group: true,
+      logo: true,
+      name: true,
+      nameGroup: true,
+      number: true,
+      programs: true,
+      specs: true,
+      type: true,
+    });
 
   const columns = useMemo(
     () => getColumns(xmltvDataSource, hasNameGroups),
     [xmltvDataSource, hasNameGroups]
   );
 
-  const table = useReactTable({
+  const table = useTable({
     columns,
     data: filteredChannels,
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getSortedRowModel: getSortedRowModel(),
+    features: channelTableFeatures,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onSortingChange: setSorting,

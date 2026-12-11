@@ -452,12 +452,17 @@ function parseLinks(
       : undefined;
     const untilIsValid =
       untilDecimal === undefined || Number.isFinite(untilDecimal);
+    const from = uniqueKnownStations(link.from, known);
+    const to = uniqueKnownStations(link.to, known);
     if (stations.length >= 2 && Number.isFinite(whenDecimal) && untilIsValid) {
       parsed.push({
+        from,
         id: link.id,
         label: link.label,
         note: link.note,
+        showEvent: link.showEvent ?? false,
         stations,
+        to,
         type: link.type,
         until: link.until,
         untilDecimal,
@@ -467,6 +472,43 @@ function parseLinks(
     }
   }
   return parsed;
+}
+
+function stationEventType(type: FtaStationLink["type"]): string {
+  if (type === "merge") {
+    return "Merge";
+  }
+  if (type === "split") {
+    return "Split";
+  }
+  return "Link";
+}
+
+function appendLinkStationEvents(
+  byStation: Map<string, FtaStationEvent[]>,
+  links: readonly FtaStationLink[]
+): void {
+  for (const link of links) {
+    if (link.showEvent) {
+      const marker: FtaStationEvent = {
+        id: `link-${link.id}`,
+        label: link.label,
+        note: link.note,
+        stations: link.from,
+        type: stationEventType(link.type),
+        when: link.when,
+        whenDecimal: link.whenDecimal,
+      };
+      for (const stationId of link.from) {
+        const list = byStation.get(stationId) ?? [];
+        list.push(marker);
+        byStation.set(stationId, list);
+      }
+    }
+  }
+  for (const list of byStation.values()) {
+    list.sort((left, right) => left.whenDecimal - right.whenDecimal);
+  }
 }
 
 export function buildFtaGraph(provider: TimelineProvider): FtaGraphModel {
@@ -492,10 +534,12 @@ export function buildFtaGraph(provider: TimelineProvider): FtaGraphModel {
   for (const station of stations) {
     known.add(station.id);
   }
+  const links = parseLinks(provider.data.links, known);
   const eventsByStation = parseStationEvents(
     provider.data.station_events,
     known
   );
+  appendLinkStationEvents(eventsByStation, links);
   const stationsWithEvents = stations.map((station) => ({
     ...station,
     events: eventsByStation.get(station.id) ?? [],
@@ -507,7 +551,7 @@ export function buildFtaGraph(provider: TimelineProvider): FtaGraphModel {
     description: provider.data.description,
     events: parseEvents(provider.data.events),
     genres: collectGenres(stationsWithEvents),
-    links: parseLinks(provider.data.links, known),
+    links,
     stations: stationsWithEvents,
   };
 }
@@ -856,6 +900,14 @@ export function formatLinkRange(link: FtaStationLink): string {
   return formatPoint(link.when);
 }
 
+export function formatLinkParties(link: FtaStationLink): string {
+  const from = link.from.join(", ");
+  if (link.to.length === 0) {
+    return from;
+  }
+  return `${from} → ${link.to.join(", ")}`;
+}
+
 export function linkedStationIds(
   links: readonly FtaStationLink[],
   stations: readonly FtaStation[],
@@ -942,24 +994,26 @@ function rowsForLink(
 function pushConnector(
   curves: FtaLinkCurve[],
   link: FtaStationLink,
-  upper: FtaPlacedRow,
-  lower: FtaPlacedRow,
+  source: FtaPlacedRow,
+  target: FtaPlacedRow,
   x: number,
   bow: number,
   hot: boolean,
   hasSelection: boolean,
-  suffix: string
+  suffix: string,
+  directed: boolean
 ): void {
-  const y1 = upper.top + upper.height / 2;
-  const y2 = lower.top + lower.height / 2;
+  const y1 = source.top + source.height / 2;
+  const y2 = target.top + target.height / 2;
   const style = curveStyle(hot, hasSelection);
   curves.push({
     ...style,
     d: connectorPath(x, y1, y2, bow),
+    directed,
     hot,
-    id: `${link.id}-${upper.stationId}-${lower.stationId}-${suffix}`,
+    id: `${link.id}-${source.stationId}-${target.stationId}-${suffix}`,
     label: link.label,
-    title: `${link.label} (${link.type}): ${link.stations.join(", ")}`,
+    title: `${link.label} (${link.type}): ${formatLinkParties(link)}`,
     type: link.type,
   });
 }
@@ -978,33 +1032,45 @@ function pushDuration(
   curves.push({
     ...style,
     d: `M ${x1} ${y} L ${x2} ${y}`,
+    directed: false,
     hot,
     id: `${link.id}-${row.stationId}-span`,
     label: link.label,
     strokeWidth: hot ? 4 : style.strokeWidth,
-    title: `${link.label}, ${formatLinkRange(link)}: ${link.stations.join(", ")}`,
+    title: `${link.label}, ${formatLinkRange(link)}: ${formatLinkParties(link)}`,
     type: link.type,
   });
 }
 
-function appendLinkCurves(
+function appendDurations(
   curves: FtaLinkCurve[],
   link: FtaStationLink,
-  visible: readonly FtaPlacedRow[],
+  rows: readonly FtaPlacedRow[],
   x1: number,
   x2: number | null,
   hot: boolean,
   hasSelection: boolean
 ): void {
-  const bow = linkBow(link.id);
-  const ranged = x2 !== null && x2 > x1;
-  for (const row of visible) {
-    if (ranged && x2 !== null) {
-      pushDuration(curves, link, row, x1, x2, hot, hasSelection);
-    }
+  if (x2 === null || x2 <= x1) {
+    return;
   }
-  for (const [index, lower] of visible.entries()) {
-    const upper = index === 0 ? undefined : visible.at(index - 1);
+  for (const row of rows) {
+    pushDuration(curves, link, row, x1, x2, hot, hasSelection);
+  }
+}
+
+function appendPeerConnectors(
+  curves: FtaLinkCurve[],
+  link: FtaStationLink,
+  rows: readonly FtaPlacedRow[],
+  x1: number,
+  x2: number | null,
+  bow: number,
+  hot: boolean,
+  hasSelection: boolean
+): void {
+  for (const [index, lower] of rows.entries()) {
+    const upper = index === 0 ? undefined : rows.at(index - 1);
     if (upper) {
       pushConnector(
         curves,
@@ -1015,9 +1081,10 @@ function appendLinkCurves(
         bow,
         hot,
         hasSelection,
-        "start"
+        "start",
+        false
       );
-      if (ranged && x2 !== null) {
+      if (x2 !== null && x2 > x1) {
         pushConnector(
           curves,
           link,
@@ -1027,11 +1094,99 @@ function appendLinkCurves(
           bow,
           hot,
           hasSelection,
-          "end"
+          "end",
+          false
         );
       }
     }
   }
+}
+
+function appendDirectedConnectors(
+  curves: FtaLinkCurve[],
+  link: FtaStationLink,
+  fromRows: readonly FtaPlacedRow[],
+  toRows: readonly FtaPlacedRow[],
+  x1: number,
+  x2: number | null,
+  bow: number,
+  hot: boolean,
+  hasSelection: boolean
+): void {
+  for (const source of fromRows) {
+    for (const target of toRows) {
+      pushConnector(
+        curves,
+        link,
+        source,
+        target,
+        x1,
+        bow,
+        hot,
+        hasSelection,
+        "start",
+        true
+      );
+      if (x2 !== null && x2 > x1) {
+        pushConnector(
+          curves,
+          link,
+          source,
+          target,
+          x2,
+          bow,
+          hot,
+          hasSelection,
+          "end",
+          true
+        );
+      }
+    }
+  }
+}
+
+function appendLinkCurves(
+  curves: FtaLinkCurve[],
+  link: FtaStationLink,
+  fromRows: readonly FtaPlacedRow[],
+  toRows: readonly FtaPlacedRow[],
+  x1: number,
+  x2: number | null,
+  hot: boolean,
+  hasSelection: boolean
+): void {
+  const bow = linkBow(link.id);
+  if (link.to.length > 0) {
+    if (fromRows.length === 0 || toRows.length === 0) {
+      return;
+    }
+    appendDurations(
+      curves,
+      link,
+      fromRows.concat(toRows),
+      x1,
+      x2,
+      hot,
+      hasSelection
+    );
+    appendDirectedConnectors(
+      curves,
+      link,
+      fromRows,
+      toRows,
+      x1,
+      x2,
+      bow,
+      hot,
+      hasSelection
+    );
+    return;
+  }
+  if (fromRows.length < 2) {
+    return;
+  }
+  appendDurations(curves, link, fromRows, x1, x2, hot, hasSelection);
+  appendPeerConnectors(curves, link, fromRows, x1, x2, bow, hot, hasSelection);
 }
 
 export function linkCurves(
@@ -1046,17 +1201,16 @@ export function linkCurves(
   const hasSelection = selectedStationId !== null;
   const curves: FtaLinkCurve[] = [];
   for (const link of links) {
-    const visible = rowsForLink(link.stations, byId);
-    if (visible.length >= 2) {
-      const x1 = clampedX(link.whenDecimal, axisStart, axisEnd, pxPerYear);
-      const x2 =
-        link.untilDecimal === undefined
-          ? null
-          : clampedX(link.untilDecimal, axisStart, axisEnd, pxPerYear);
-      const hot =
-        selectedStationId !== null && link.stations.includes(selectedStationId);
-      appendLinkCurves(curves, link, visible, x1, x2, hot, hasSelection);
-    }
+    const fromRows = rowsForLink(link.from, byId);
+    const toRows = rowsForLink(link.to, byId);
+    const x1 = clampedX(link.whenDecimal, axisStart, axisEnd, pxPerYear);
+    const x2 =
+      link.untilDecimal === undefined
+        ? null
+        : clampedX(link.untilDecimal, axisStart, axisEnd, pxPerYear);
+    const hot =
+      selectedStationId !== null && link.stations.includes(selectedStationId);
+    appendLinkCurves(curves, link, fromRows, toRows, x1, x2, hot, hasSelection);
   }
   curves.sort((a, b) => {
     if (a.hot === b.hot) {
